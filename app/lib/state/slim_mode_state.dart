@@ -28,11 +28,6 @@ enum SlimFeature {
   /// she share: it has its own switch).
   pets,
 
-  /// 鲸屿's card at the top of 设置 (关于 keeps its own).
-  whaleIsland,
-
-  /// 社区: the forum and the groups.
-  community,
 }
 
 class SlimModeState {
@@ -44,11 +39,7 @@ class SlimModeState {
 
   bool get on => hidden.isNotEmpty;
 
-  bool shows(SlimFeature feature) => switch (feature) {
-    // DSHOS 晨雾流光: 鲸屿（3D 小屋）与社区模块已从本 App 移除。
-    SlimFeature.whaleIsland || SlimFeature.community => false,
-    _ => !hidden.contains(feature),
-  };
+  bool shows(SlimFeature feature) => !hidden.contains(feature);
 
   /// 工作 always; 伙伴 and 酒馆 while they show.
   bool showsMode(AppMode mode) => switch (mode) {

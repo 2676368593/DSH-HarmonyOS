@@ -17,10 +17,8 @@ enum DshosLightStrength { weak, balanced, strong }
 
 /// Applies the DSHOS strength to the surfaces that theme building already has.
 ///
-/// Only the existing glass tiers are tuned: no new BackdropFilter is added,
-/// no persistent blur area grows, and cards/pills stay unblurred. The blur
-/// sigma cap is deliberately modest because this is a glass *accent*, not a
-/// full-screen effect.
+/// Only the existing glass tiers are tuned: The same tune now reaches the card and pill tiers: cards get a modest
+/// backdrop blur so every list/settings surface reads as liquid glass.
 DshSurfaces dshosWithLightStrength(DshSurfaces base, DshosLightStrength strength) {
   if (strength == DshosLightStrength.balanced) return base;
   final strong = strength == DshosLightStrength.strong;
@@ -52,5 +50,7 @@ DshSurfaces dshosWithLightStrength(DshSurfaces base, DshosLightStrength strength
     glowSecondary: base.glowSecondary.withValues(alpha: clampA(base.glowSecondary.a * glow)),
     chrome: tune(base.chrome),
     sheet: tune(base.sheet),
+    card: tune(base.card),
+    pill: tune(base.pill),
   );
 }

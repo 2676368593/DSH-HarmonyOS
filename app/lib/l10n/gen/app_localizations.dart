@@ -38222,7 +38222,7 @@ abstract class L10n {
   /// No description provided for @phoneAccentMist.
   ///
   /// In zh, this message translates to:
-  /// **'雾蓝'**
+  /// **'晨雾流光'**
   String get phoneAccentMist;
 
   /// No description provided for @phoneAccentDaiqing.
@@ -51314,7 +51314,7 @@ abstract class L10n {
   /// No description provided for @shellAccentMist.
   ///
   /// In zh, this message translates to:
-  /// **'雾蓝'**
+  /// **'晨雾流光'**
   String get shellAccentMist;
 
   /// No description provided for @shellAccentDaiqing.
@@ -55184,7 +55184,7 @@ abstract class L10n {
   /// No description provided for @stateIconMist.
   ///
   /// In zh, this message translates to:
-  /// **'雾蓝'**
+  /// **'晨雾流光'**
   String get stateIconMist;
 
   /// No description provided for @stateIconNight.

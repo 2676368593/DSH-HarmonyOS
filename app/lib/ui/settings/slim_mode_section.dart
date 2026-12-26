@@ -17,16 +17,12 @@ extension SlimFeatureText on SlimFeature {
     SlimFeature.companion => AppIcons.companionRoom,
     SlimFeature.tavern => AppIcons.tavern,
     SlimFeature.pets => AppIcons.pet,
-    SlimFeature.whaleIsland => AppIcons.whaleIsland,
-    SlimFeature.community => AppIcons.community,
   };
 
   String title(L10n l10n) => switch (this) {
     SlimFeature.companion => l10n.companionTitle,
     SlimFeature.tavern => l10n.tavernTitle,
     SlimFeature.pets => l10n.slimPets,
-    SlimFeature.whaleIsland => l10n.slimWhaleIsland,
-    SlimFeature.community => l10n.hubSettingsCommunity,
   };
 
   /// One line on what goes with it.
@@ -34,8 +30,6 @@ extension SlimFeatureText on SlimFeature {
     SlimFeature.companion => l10n.slimCompanionDetail,
     SlimFeature.tavern => l10n.slimTavernDetail,
     SlimFeature.pets => l10n.slimPetsDetail,
-    SlimFeature.whaleIsland => l10n.slimWhaleIslandDetail,
-    SlimFeature.community => l10n.slimCommunityDetail,
   };
 }
 
@@ -64,18 +58,17 @@ class SlimModeSection extends ConsumerWidget {
       footer: Text(l10n.slimFooter),
       children: [
         for (final feature in SlimFeature.values)
-          if (feature != SlimFeature.whaleIsland && feature != SlimFeature.community)
-            SettingsSwitchTile(
-              key: ValueKey('slim-${feature.name}'),
-              icon: feature.icon,
-              tinted: false,
-              title: feature.title(l10n),
-              subtitle: feature.detail(l10n),
-              value: slim.shows(feature),
-              onChanged: slim.loaded
-                  ? (shown) => unawaited(ref.read(slimModeProvider.notifier).show(feature, shown))
-                  : null,
-            ),
+          SettingsSwitchTile(
+            key: ValueKey('slim-${feature.name}'),
+            icon: feature.icon,
+            tinted: false,
+            title: feature.title(l10n),
+            subtitle: feature.detail(l10n),
+            value: slim.shows(feature),
+            onChanged: slim.loaded
+                ? (shown) => unawaited(ref.read(slimModeProvider.notifier).show(feature, shown))
+                : null,
+          ),
       ],
     );
   }

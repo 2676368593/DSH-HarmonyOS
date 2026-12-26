@@ -2030,7 +2030,6 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
       showPostcardSheet(
         sheetContext,
         postcard: postcard,
-        onVisitIsland: (card) => openNeighborIsland(sheetContext, card),
         onVisitBack: (neighbor) {
           Navigator.of(sheetContext).pop();
           unawaited(showVisitSendSheet(sheetContext, neighbor));
