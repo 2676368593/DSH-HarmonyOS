@@ -302,13 +302,14 @@ class _LiquidGlassSwitchPainter extends CustomPainter {
     }
     c.restore();
 
-    // The big word behind the glass: white at 26% fill, 52% hairline stroke.
+    // Make the word legible through the glass: fill at 55% and a hairline
+    // stroke at 70% (the design's 26% / 52% is for a 1440 px wide stage).
     final font = TextStyle(
-      fontSize: h * 0.33,
+      fontSize: h * 0.37,
       fontWeight: FontWeight.w900,
-      letterSpacing: 1.1,
+      letterSpacing: 0.4,
       height: 1.0,
-      color: Colors.white.withValues(alpha: 0.28),
+      color: Colors.white.withValues(alpha: 0.55),
     );
     final tp = TextPainter(
       text: TextSpan(text: 'LIQUID', style: font),
@@ -316,6 +317,26 @@ class _LiquidGlassSwitchPainter extends CustomPainter {
       maxLines: 1,
     )..layout(maxWidth: w);
     tp.paint(c, Offset((w - tp.width) / 2, (h - tp.height) / 2));
+    tp.dispose();
+    final strokeTp = TextPainter(
+      text: TextSpan(
+        text: 'LIQUID',
+        style: TextStyle(
+          fontSize: h * 0.37,
+          fontWeight: FontWeight.w900,
+          letterSpacing: 0.4,
+          height: 1.0,
+          foreground: Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.8
+            ..color = Colors.white.withValues(alpha: 0.70),
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    )..layout(maxWidth: w);
+    strokeTp.paint(c, Offset((w - strokeTp.width) / 2, (h - strokeTp.height) / 2));
+    strokeTp.dispose();
     final picture = recorder.endRecording();
     final image = picture.toImageSync((w * dpr).ceil(), (h * dpr).ceil());
     picture.dispose();
