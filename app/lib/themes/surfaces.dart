@@ -236,7 +236,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
       blurEnabled: blurEnabled,
       hasWallpaper: hasWallpaper,
       chrome: GlassStyle(
-        fill: white.withValues(alpha: 0.70),
+        fill: white.withValues(alpha: 0.44),
         fallbackFill: n.mistLowest.withValues(alpha: 0.96),
         hairline: ink.withValues(alpha: 0.08),
         rim: white.withValues(alpha: 0.85),
@@ -248,7 +248,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         ],
       ),
       sheet: GlassStyle(
-        fill: n.mistLow.withValues(alpha: 0.82),
+        fill: n.mistLow.withValues(alpha: 0.58),
         fallbackFill: n.mistLow,
         hairline: ink.withValues(alpha: 0.07),
         rim: white.withValues(alpha: 0.90),
@@ -257,14 +257,14 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         shadows: [BoxShadow(color: ink.withValues(alpha: 0.10), blurRadius: 32, offset: const Offset(0, 8))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.50),
+        fill: white.withValues(alpha: 0.38),
         fallbackFill: white.withValues(alpha: 0.84),
         hairline: ink.withValues(alpha: 0.12),
         rim: white.withValues(alpha: 0.92),
         shadows: [BoxShadow(color: ink.withValues(alpha: 0.06), blurRadius: 18, offset: const Offset(0, 4))],
       ),
       pill: GlassStyle(
-        fill: white.withValues(alpha: 0.38),
+        fill: white.withValues(alpha: 0.30),
         fallbackFill: white.withValues(alpha: 0.78),
         hairline: ink.withValues(alpha: 0.10),
         rim: white.withValues(alpha: 0.90),
@@ -291,7 +291,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
       blurEnabled: blurEnabled,
       hasWallpaper: hasWallpaper,
       chrome: GlassStyle(
-        fill: smoke.withValues(alpha: 0.72),
+        fill: smoke.withValues(alpha: 0.46),
         fallbackFill: smoke.withValues(alpha: 0.97),
         hairline: white.withValues(alpha: 0.09),
         rim: white.withValues(alpha: 0.12),
@@ -303,7 +303,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         ],
       ),
       sheet: GlassStyle(
-        fill: n.sheetDark.withValues(alpha: 0.86),
+        fill: n.sheetDark.withValues(alpha: 0.60),
         fallbackFill: n.sheetDark,
         hairline: white.withValues(alpha: 0.08),
         rim: white.withValues(alpha: 0.10),
@@ -312,14 +312,14 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         shadows: [BoxShadow(color: black.withValues(alpha: 0.40), blurRadius: 32, offset: const Offset(0, 8))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.065),
+        fill: white.withValues(alpha: 0.055),
         fallbackFill: white.withValues(alpha: 0.14),
         hairline: white.withValues(alpha: 0.14),
         rim: white.withValues(alpha: 0.16),
         shadows: [BoxShadow(color: black.withValues(alpha: 0.22), blurRadius: 18, offset: const Offset(0, 4))],
       ),
       pill: GlassStyle(
-        fill: white.withValues(alpha: 0.075),
+        fill: white.withValues(alpha: 0.060),
         fallbackFill: white.withValues(alpha: 0.15),
         hairline: white.withValues(alpha: 0.14),
         rim: white.withValues(alpha: 0.16),

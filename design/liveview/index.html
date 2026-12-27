@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DSHOS · 实况窗接入方案 · 运行环境更新</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { width: 1920px; height: 1200px; overflow: hidden; background: #edf5ff; }
+  .sheet {
+    position: relative; width: 1920px; height: 1200px; overflow: hidden;
+    padding: 34px 56px 28px; display: flex; flex-direction: column; gap: 16px;
+    font-family: "Microsoft YaHei UI", "HarmonyOS Sans SC", "Segoe UI", sans-serif;
+    color: #12243f;
+    background:
+      radial-gradient(1180px 760px at 104% -8%, #a9d5ff 0%, rgba(169,213,255,0) 62%),
+      radial-gradient(980px 620px at -8% 104%, #c9bcff 0%, rgba(201,188,255,0) 64%),
+      radial-gradient(820px 480px at 42% 30%, #ffffff 0%, rgba(255,255,255,0) 72%),
+      linear-gradient(135deg, #f4f9ff 0%, #e9f3ff 42%, #f0ebff 100%);
+  }
+  .sheet::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background-image: radial-gradient(rgba(255,255,255,.9) .7px, transparent .7px);
+    background-size: 5px 5px; mix-blend-mode: soft-light;
+  }
+  .sheet > * { position: relative; z-index: 1; }
+
+  /* ───── header ───── */
+  header { height: 38px; display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 4px 10px rgba(24,52,108,.18); }
+  .brand b { font-size: 22px; letter-spacing: .06em; font-weight: 800; }
+  .brand small { font-size: 11px; color: #5b6f8d; letter-spacing: .04em; margin-left: 2px; }
+  .doc-type {
+    margin-left: 20px; padding: 5px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    letter-spacing: .1em; color: #2d5bd2; background: rgba(255,255,255,.62);
+    border: 1px solid rgba(255,255,255,.95); box-shadow: 0 4px 14px rgba(36,74,148,.08);
+  }
+  .doc-meta { margin-left: auto; text-align: right; font-size: 11.5px; color: #5a6e8b; letter-spacing: .04em; }
+  .doc-meta b { display: block; font-size: 13px; color: #1c3356; letter-spacing: .05em; margin-top: 1px; }
+
+  /* ───── intro ───── */
+  .intro { height: 116px; display: flex; align-items: center; gap: 30px; }
+  .intro-main { flex: 1; min-width: 0; }
+  .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; color: #2e5dcc; letter-spacing: .1em; }
+  .eyebrow span { font-weight: 500; color: #6e82a1; letter-spacing: .16em; }
+  h1 { margin: 4px 0 4px; font-size: 42px; line-height: 1.14; letter-spacing: -.025em; font-weight: 700; }
+  h1 em { font-style: normal; background: linear-gradient(100deg, #1f63f0, #7a57ea 68%, #21b4df); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p { margin: 0; font-size: 14px; line-height: 1.6; color: #516681; max-width: 880px; }
+  .facts { width: 740px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex: none; }
+  .fact {
+    height: 86px; padding: 11px 12px; border-radius: 16px;
+    background: linear-gradient(155deg, rgba(255,255,255,.68), rgba(255,255,255,.30));
+    border: 1px solid rgba(255,255,255,.88);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 22px -16px rgba(31,60,120,.4);
+  }
+  .fact i { display: block; width: 6px; height: 6px; border-radius: 50%; margin-bottom: 8px; background: #5e8dff; box-shadow: 0 0 0 4px rgba(94,141,255,.14); }
+  .fact b { display: block; font-size: 11px; letter-spacing: .1em; color: #6f83a1; font-weight: 600; }
+  .fact span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #1c3458; font-weight: 600; }
+
+  /* ───── showcase ───── */
+  .showcase { height: 548px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .shot {
+    border-radius: 25px; padding: 12px 14px 11px; min-width: 0;
+    background: linear-gradient(155deg, rgba(255,255,255,.70), rgba(255,255,255,.28));
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 18px 44px -24px rgba(27,57,116,.45);
+    display: flex; flex-direction: column;
+  }
+  .shot-head { display: flex; align-items: center; justify-content: space-between; height: 20px; flex: none; }
+  .shot-head .num { font-size: 10.5px; color: #6e81a0; letter-spacing: .12em; font-weight: 700; }
+  .shot-head .ttl { font-size: 12.5px; font-weight: 700; color: #1c3558; letter-spacing: .04em; }
+  .shot-head .tag { font-size: 9.5px; color: #5370a5; background: rgba(255,255,255,.6); border-radius: 999px; padding: 3px 8px; border: 1px solid rgba(255,255,255,.85); }
+  .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  .caption { height: 45px; flex: none; padding-top: 6px; font-size: 10.4px; line-height: 1.45; color: #566c8b; text-align: center; }
+  .caption b { color: #274a86; font-weight: 700; }
+
+  /* desktop tablet mock */
+  .device {
+    width: 274px; height: 418px; flex: none; position: relative; overflow: hidden;
+    border-radius: 25px; background: #dcecff;
+    border: 1px solid rgba(255,255,255,.96);
+    box-shadow: 0 24px 40px -20px rgba(20,46,96,.55), 0 0 0 1px rgba(34,63,118,.10);
+  }
+  .device > img.screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .device .shine { position: absolute; inset: 0; pointer-events: none; border-radius: 24px; box-shadow: inset 1px 1px 0 rgba(255,255,255,.65), inset -2px -2px 6px rgba(37,68,121,.12); }
+  .capsule {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    height: 25px; display: flex; align-items: center; gap: 5px; padding: 0 10px 0 5px;
+    border-radius: 999px; background: #0c1119; color: #fff; white-space: nowrap;
+    box-shadow: 0 5px 13px rgba(6,14,30,.34), inset 0 1px 0 rgba(255,255,255,.22);
+    font-size: 9.5px; z-index: 5;
+  }
+  .capsule img { width: 17px; height: 17px; border-radius: 8px; }
+  .capsule .nm { font-weight: 600; letter-spacing: .01em; }
+  .capsule .cbar { width: 29px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .capsule .cbar i { display: block; width: 68%; height: 100%; border-radius: 4px; background: linear-gradient(90deg,#4ecbff,#7d86ff); }
+  .capsule .pct { font-size: 9.5px; font-weight: 700; color: #d8ebff; margin-left: 1px; }
+
+  .veil { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(9,23,48,.44), rgba(11,26,55,.28) 48%, rgba(10,20,45,.48)); backdrop-filter: blur(2px) saturate(.9); }
+
+  /* floating live view card */
+  .floatcard {
+    position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -51%);
+    width: 238px; border-radius: 21px; padding: 12px 13px 10px;
+    background: linear-gradient(155deg, rgba(255,255,255,.91), rgba(242,248,255,.74));
+    border: 1px solid rgba(255,255,255,.96);
+    box-shadow: 0 20px 42px rgba(4,14,36,.46), inset 0 1px 0 #fff, inset 0 -1px 0 rgba(117,148,211,.26);
+    backdrop-filter: blur(24px) saturate(1.25);
+  }
+  .fc-top { display: flex; align-items: center; gap: 8px; }
+  .fc-top img { width: 27px; height: 27px; border-radius: 8px; flex: none; box-shadow: 0 3px 8px rgba(23,53,108,.25); }
+  .fc-tit { flex: 1; min-width: 0; }
+  .fc-tit b { display: block; font-size: 12px; line-height: 1.25; color: #102648; font-weight: 700; white-space: nowrap; }
+  .fc-tit span { display: block; font-size: 9.3px; line-height: 1.3; color: #5b7192; white-space: nowrap; }
+  .fc-tit em { font-style: normal; color: #1e66ed; font-weight: 700; }
+  .fc-x { flex: none; font-size: 9px; color: #425c84; border-radius: 999px; padding: 4px 8px; background: rgba(255,255,255,.6); border: 1px solid rgba(112,140,186,.22); font-weight: 600; }
+  .fc-progress { display: flex; align-items: center; margin: 11px 1px 4px; }
+  .fc-step { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 26px; flex: none; font-size: 7.4px; color: #7184a0; }
+  .fc-step i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid rgba(109,134,171,.34); background: rgba(255,255,255,.5); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 7px; color: #7c8fa9; }
+  .fc-step.done { color: #2d4f8b; }
+  .fc-step.done i { background: #3372f4; border-color: #3372f4; color: #fff; box-shadow: 0 3px 8px rgba(46,102,235,.36); }
+  .fc-step.now { color: #1e5de8; font-weight: 700; }
+  .fc-step.now i { background: #e6efff; border-color: #4b85ff; color: #2760df; box-shadow: 0 0 0 3px rgba(78,133,255,.14); }
+  .fc-line { flex: 1; height: 2px; margin-bottom: 12px; border-radius: 2px; background: rgba(106,134,175,.25); }
+  .fc-line.done { background: linear-gradient(90deg, #4079f5, #5e9dff); }
+  .fc-foot { display: flex; justify-content: space-between; font-size: 8.4px; color: #607593; margin-top: 1px; }
+  .fc-foot b { color: #1e5de8; font-weight: 700; }
+  .fc-hint { margin-top: 5px; border-top: 1px solid rgba(97,124,168,.16); padding-top: 5px; text-align: center; font-size: 7.4px; letter-spacing: .04em; color: #8095af; }
+
+  /* notification centre */
+  .notif-center { width: 314px; height: 405px; border-radius: 26px; position: relative; overflow: hidden; padding: 17px 15px;
+    background: radial-gradient(120% 80% at 20% 0%, #dbe7ff 0%, #ecf2ff 46%, #f7f7ff 100%);
+    border: 1px solid rgba(255,255,255,.95); box-shadow: 0 20px 36px -20px rgba(24,52,104,.42);
+  }
+  .nc-clock { font-size: 42px; line-height: 1; font-weight: 600; letter-spacing: -.04em; color: #203654; text-align: center; margin-top: 7px; }
+  .nc-date { text-align: center; font-size: 10px; color: #5e7393; margin-top: 5px; letter-spacing: .05em; }
+  .nc-label { font-size: 9.5px; letter-spacing: .08em; color: #6e83a1; margin: 20px 4px 7px; }
+  .nc-card { border-radius: 21px; padding: 13px 13px 11px; background: linear-gradient(160deg, rgba(255,255,255,.80), rgba(249,252,255,.60)); border: 1px solid rgba(255,255,255,.98); box-shadow: 0 12px 25px -15px rgba(25,50,96,.35), inset 0 1px 0 #fff; }
+  .nc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .nc-top img { width: 23px; height: 23px; border-radius: 7px; }
+  .nc-top span { font-size: 10px; color: #687d99; font-weight: 600; }
+  .nc-top span b { color: #2f4b74; }
+  .nc-top i { margin-left: auto; font-style: normal; font-size: 10px; color: #768ba7; letter-spacing: 2px; }
+  .nc-main { font-size: 15px; font-weight: 700; color: #102644; line-height: 1.25; }
+  .nc-sub { font-size: 11px; color: #526b8d; margin-top: 3px; }
+  .nc-bar { height: 5px; border-radius: 5px; background: rgba(80,116,173,.16); overflow: hidden; margin-top: 11px; }
+  .nc-bar i { width: 68%; display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg,#2e6dff,#55c5ff); }
+  .nc-foot { display: flex; justify-content: space-between; font-size: 9px; color: #617a9c; margin-top: 6px; }
+  .nc-foot b { color: #1d5de5; }
+  .nc-other { margin-top: 8px; border-radius: 16px; padding: 10px 13px; background: rgba(255,255,255,.42); border: 1px solid rgba(255,255,255,.7); display: flex; gap: 8px; align-items: center; font-size: 9.5px; color: #5c7290; }
+  .nc-other img { width: 20px; height: 20px; border-radius: 6px; opacity: .8; }
+  .nc-other b { display: block; color: #344e75; font-size: 10.5px; }
+
+  /* lock screen */
+  .lock { width: 314px; height: 405px; border-radius: 26px; position: relative; overflow: hidden; padding: 21px 16px 14px; color: #f4f8ff;
+    background: radial-gradient(110% 84% at 25% 0%, #3c6896 0%, #1d365d 38%, #0a1629 74%, #050c16 100%);
+    border: 1px solid rgba(181,220,255,.25); box-shadow: 0 24px 46px -22px rgba(5,15,34,.8);
+  }
+  .lock::before { content:""; position:absolute; width: 190px; height: 190px; border-radius: 50%; right: -64px; top: 20px; background: radial-gradient(circle, rgba(90,191,255,.42), rgba(90,191,255,0) 68%); filter: blur(2px); }
+  .lock::after { content:""; position:absolute; width: 210px; height: 210px; border-radius: 50%; left: -70px; bottom: -70px; background: radial-gradient(circle, rgba(145,115,255,.36), rgba(145,115,255,0) 70%); }
+  .lk-lock { display: flex; justify-content: center; opacity: .65; font-size: 13px; }
+  .lk-clock { text-align: center; font-size: 57px; line-height: 1; font-weight: 500; letter-spacing: -.045em; margin-top: 13px; text-shadow: 0 6px 24px rgba(130,197,255,.28); }
+  .lk-date { text-align: center; font-size: 11px; opacity: .8; letter-spacing: .05em; margin-top: 8px; }
+  .lk-cap { position: absolute; left: 50%; transform: translateX(-50%); top: 248px; min-width: 228px; height: 35px; border-radius: 999px; padding: 0 13px 0 7px; display: flex; align-items: center; gap: 7px; background: rgba(13,21,33,.68); border: 1px solid rgba(192,219,255,.25); box-shadow: 0 8px 20px rgba(0,5,15,.42); backdrop-filter: blur(20px); z-index: 3; font-size: 10.5px; white-space: nowrap; }
+  .lk-cap img { width: 22px; height: 22px; border-radius: 7px; }
+  .lk-cap .lk-bar { width: 44px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .lk-cap .lk-bar i { display: block; width: 68%; height: 100%; border-radius: 4px; background: linear-gradient(90deg,#6ad4ff,#9188ff); }
+  .lk-cap b { font-weight: 700; color: #d8e9ff; margin-left: auto; font-size: 10px; }
+  .lk-hint { position: absolute; bottom: 35px; left: 0; right: 0; text-align: center; font-size: 9px; letter-spacing: .09em; color: rgba(211,230,255,.62); }
+  .lk-bottom { position: absolute; bottom: 13px; left: 50%; width: 90px; height: 4px; transform: translateX(-50%); border-radius: 5px; background: rgba(255,255,255,.28); }
+
+  /* ───── status node strip ───── */
+  .states { height: 148px; display: flex; flex-direction: column; gap: 7px; }
+  .sec-head { display: flex; align-items: baseline; gap: 9px; height: 20px; }
+  .sec-head b { font-size: 13px; color: #1d3658; letter-spacing: .04em; }
+  .sec-head span { font-size: 10.5px; color: #6c81a0; }
+  .sec-head i { margin-left: auto; font-style: normal; font-size: 10px; color: #6c81a0; }
+  .node-row { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .node { border-radius: 16px; padding: 9px 12px 8px; background: linear-gradient(155deg, rgba(255,255,255,.66), rgba(255,255,255,.35)); border: 1px solid rgba(255,255,255,.86); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 8px 20px -16px rgba(26,55,103,.35); display: flex; flex-direction: column; }
+  .node.now { background: linear-gradient(155deg, rgba(238,247,255,.9), rgba(220,236,255,.62)); border-color: rgba(113,167,255,.7); box-shadow: 0 0 0 1px rgba(78,133,255,.12), 0 10px 24px -16px rgba(30,95,226,.45); }
+  .node .n-h { display: flex; align-items: center; gap: 6px; }
+  .node .n-no { font-size: 9px; font-weight: 800; letter-spacing: .06em; color: #7e93b0; width: 16px; }
+  .node.now .n-no { color: #2f6cf2; }
+  .node .n-main { font-size: 11.5px; color: #1a355b; font-weight: 700; white-space: nowrap; }
+  .node .n-pct { margin-left: auto; font-size: 11px; font-weight: 800; color: #376ddd; }
+  .node .n-sub { font-size: 9px; color: #617897; margin-top: 3px; white-space: nowrap; }
+  .node .n-track { height: 4px; border-radius: 4px; background: rgba(70,107,166,.14); margin-top: 8px; overflow: hidden; }
+  .node .n-track i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg,#3775ff,#5ec8ff); }
+  .node .n-time { font-size: 8px; color: #7b90ad; margin-top: 4px; letter-spacing: .02em; }
+
+  /* ───── footer ───── */
+  footer { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.05fr 1.15fr 1.3fr; gap: 14px; }
+  .box { border-radius: 18px; padding: 11px 15px 10px; background: linear-gradient(155deg, rgba(255,255,255,.62), rgba(255,255,255,.28)); border: 1px solid rgba(255,255,255,.88); box-shadow: inset 0 1px 0 rgba(255,255,255,.92); }
+  .box h3 { margin: 0 0 4px; font-size: 11.5px; color: #1f3b62; letter-spacing: .04em; }
+  .box p { margin: 0; font-size: 10.1px; line-height: 1.65; color: #576e8e; }
+  .box p b { color: #2a4e85; }
+  .box .sep { color: #93a7c0; margin: 0 4px; }
+  .checkline { margin-top: 5px; font-size: 9.8px; color: #456287; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .checkline span::before { content: "✓"; color: #2a80d9; font-weight: 800; margin-right: 4px; }
+  .footnote { position: absolute; left: 56px; right: 56px; bottom: 6px; display: flex; justify-content: space-between; font-size: 8.3px; color: #778ca8; letter-spacing: .03em; }
+  .footnote b { color: #48658e; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="brand">
+      <img src="dshos-icon.png" alt="">
+      <b>DSHOS</b><small>DeepSeek Harness · HarmonyOS</small>
+    </div>
+    <div class="doc-type">LIVE VIEW KIT · 实况窗接入方案</div>
+    <div class="doc-meta"><b>申请附件 · 方案设计稿</b>进度类型场景 · 2026.12.27</div>
+  </header>
+
+  <section class="intro">
+    <div class="intro-main">
+      <div class="eyebrow">进度类型场景 <span>PROGRESS SCENARIO</span></div>
+      <h1>运行环境更新，<em>桌面一眼可见。</em></h1>
+      <p>用户在 DSHOS 内主动点击「更新运行环境」后，状态栏胶囊实时同步进度；点击胶囊展开悬浮卡片，通知中心与锁屏同步可见。完成、失败或取消后立即结束。</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><i></i><b>触发</b><span>点击「更新运行环境」</span></div>
+      <div class="fact"><i></i><b>主要节点</b><span>准备·下载·校验·安装</span></div>
+      <div class="fact"><i></i><b>结束条件</b><span>完成 / 失败 / 取消</span></div>
+      <div class="fact"><i></i><b>生命周期</b><span>≤ 8 小时 · 单任务单实况窗</span></div>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <article class="shot">
+      <div class="shot-head"><span class="num">01</span><span class="ttl">桌面 · 胶囊态</span><span class="tag">状态栏常驻</span></div>
+      <div class="stage">
+        <div class="device">
+          <img class="screen" src="home-screen.png" alt="DSHOS 桌面">
+          <div class="capsule">
+            <img src="dshos-icon.png" alt="">
+            <span class="nm">运行环境更新</span>
+            <span class="cbar"><i></i></span>
+            <span class="pct">68%</span>
+          </div>
+          <div class="shine"></div>
+        </div>
+      </div>
+      <div class="caption"><b>用户发起更新后立即出现</b><br>胶囊实时同步百分比；点击胶囊展开为悬浮卡片</div>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head"><span class="num">02</span><span class="ttl">桌面 · 悬浮卡片</span><span class="tag">点击胶囊展开</span></div>
+      <div class="stage">
+        <div class="device">
+          <img class="screen" src="home-screen.png" alt="DSHOS 桌面">
+          <div class="veil"></div>
+          <div class="floatcard">
+            <div class="fc-top">
+              <img src="dshos-icon.png" alt="">
+              <div class="fc-tit"><b>运行环境更新</b><span>正在下载组件 · <em>68%</em></span></div>
+              <div class="fc-x">取消</div>
+            </div>
+            <div class="fc-progress">
+              <div class="fc-step done"><i>✓</i><span>准备</span></div>
+              <div class="fc-line done"></div>
+              <div class="fc-step now"><i>↓</i><span>下载</span></div>
+              <div class="fc-line"></div>
+              <div class="fc-step"><i>·</i><span>校验</span></div>
+              <div class="fc-line"></div>
+              <div class="fc-step"><i>·</i><span>安装</span></div>
+            </div>
+            <div class="fc-foot"><span>已用 01:12</span><span>预计还需 <b>00:40</b></span></div>
+            <div class="fc-hint">点击卡片空白处进入 DSHOS 运行环境更新</div>
+          </div>
+          <div class="shine"></div>
+        </div>
+      </div>
+      <div class="caption"><b>展开后显示当前节点、进度与快捷取消</b><br>卡片与桌面胶囊始终显示同一任务状态</div>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head"><span class="num">03</span><span class="ttl">通知中心 · 卡片态</span><span class="tag">顶部置顶</span></div>
+      <div class="stage">
+        <div class="notif-center">
+          <div class="nc-clock">20:04</div>
+          <div class="nc-date">12月27日 · 周日</div>
+          <div class="nc-label">通知中心 · 实况窗</div>
+          <div class="nc-card">
+            <div class="nc-top"><img src="dshos-icon.png" alt=""><span><b>DSHOS</b> · 现在</span><i>···</i></div>
+            <div class="nc-main">运行环境更新</div>
+            <div class="nc-sub">正在下载组件 · <b style="color:#1d5de5">68%</b></div>
+            <div class="nc-bar"><i></i></div>
+            <div class="nc-foot"><span>下载中 · 预计还需 40 秒</span><b>68%</b></div>
+          </div>
+          <div class="nc-other"><img src="dshos-icon.png" alt=""><div><b>运行环境已就绪</b>更新完成后，这条实况窗自动收起</div></div>
+        </div>
+      </div>
+      <div class="caption"><b>通知中心顶部展示全量实况卡片</b><br>与桌面、锁屏保持同一任务与进度</div>
+    </article>
+
+    <article class="shot">
+      <div class="shot-head"><span class="num">04</span><span class="ttl">锁屏 · 胶囊态</span><span class="tag">锁屏可见</span></div>
+      <div class="stage">
+        <div class="lock">
+          <div class="lk-lock">⌑</div>
+          <div class="lk-clock">20:04</div>
+          <div class="lk-date">12月27日 · 周日</div>
+          <div class="lk-cap">
+            <img src="dshos-icon.png" alt="">
+            <span>正在下载组件</span>
+            <span class="lk-bar"><i></i></span>
+            <b>68%</b>
+          </div>
+          <div class="lk-hint">锁屏胶囊态 · 点击可展开悬浮卡片</div>
+          <div class="lk-bottom"></div>
+        </div>
+      </div>
+      <div class="caption"><b>锁屏保持同一进度</b><br>点亮屏幕即可看到当前任务，无需先进入应用</div>
+    </article>
+  </section>
+
+  <section class="states">
+    <div class="sec-head"><b>状态节点</b><span>每个节点只保留主文本 + 关键进度；节点推进时卡片、胶囊、通知中心同步更新</span><i>示例任务：更新运行环境 · 约 02:30 完成</i></div>
+    <div class="node-row">
+      <div class="node">
+        <div class="n-h"><span class="n-no">01</span><span class="n-main">准备更新</span><span class="n-pct">0%</span></div>
+        <div class="n-sub">正在准备运行环境…</div>
+        <div class="n-track"><i style="width:4%"></i></div>
+        <div class="n-time">用户点击后立即创建 · 0–2 秒</div>
+      </div>
+      <div class="node now">
+        <div class="n-h"><span class="n-no">02</span><span class="n-main">正在下载组件</span><span class="n-pct">68%</span></div>
+        <div class="n-sub">已下载 4.8 / 7.1 MB · 还需 40 秒</div>
+        <div class="n-track"><i style="width:68%"></i></div>
+        <div class="n-time">下载过程中持续更新 · 当前节点</div>
+      </div>
+      <div class="node">
+        <div class="n-h"><span class="n-no">03</span><span class="n-main">正在校验组件</span><span class="n-pct">92%</span></div>
+        <div class="n-sub">校验完整性，确认组件可用</div>
+        <div class="n-track"><i style="width:92%"></i></div>
+        <div class="n-time">下载完成后切换 · 约 3–5 秒</div>
+      </div>
+      <div class="node">
+        <div class="n-h"><span class="n-no">04</span><span class="n-main">正在安装更新</span><span class="n-pct">100%</span></div>
+        <div class="n-sub">正在应用运行环境更新…</div>
+        <div class="n-track"><i style="width:100%"></i></div>
+        <div class="n-time">校验通过后进入 · 接近完成</div>
+      </div>
+      <div class="node">
+        <div class="n-h"><span class="n-no">05</span><span class="n-main">运行环境已更新</span><span class="n-pct">完成</span></div>
+        <div class="n-sub">更新完成，可以在新环境中继续</div>
+        <div class="n-track"><i style="width:100%"></i></div>
+        <div class="n-time">完成态展示 ≤ 5 秒后自动结束</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="box">
+      <h3>展示时机</h3>
+      <p><b>创建：</b>用户在本机主动点击「更新运行环境」后立即创建。<br>
+      <b>更新：</b>下载、校验、安装阶段切换时同步刷新所有入口。<br>
+      <b>结束：</b>完成态展示 ≤ 5 秒后结束；失败 / 用户取消立即结束。</p>
+      <div class="checkline"><span>仅一个实时任务对应一个实况窗</span><span>与页内进度一致</span></div>
+    </div>
+    <div class="box">
+      <h3>特殊场景</h3>
+      <p><b>退后台 / 锁屏：</b>继续展示实况窗，回到应用时进度仍一致。<span class="sep">|</span><br>
+      <b>断网：</b>显示「等待网络」提示，恢复后继续；超时则结束。<br>
+      <b>取消 / 失败：</b>立即结束并移除；重新开始的新任务重新创建。</p>
+      <div class="checkline"><span>无营销、无广告</span><span>不展示用户隐私</span><span>不超过 8 小时</span></div>
+    </div>
+    <div class="box">
+      <h3>申请前自检</h3>
+      <div class="checkline" style="font-size:10.2px; line-height:1.55">
+        <span>上传截图满足《实况窗设计规范》</span>
+        <span>每个创建的实况窗活动均有结束事件</span>
+        <span>实况窗与应用内任务进度、信息一致</span>
+        <span>同一实时任务不存在多个实况窗</span>
+        <span>已考虑并提供主要特殊场景方案</span>
+        <span>已完成实况窗场景测试</span>
+      </div>
+    </div>
+  </footer>
+  <div class="footnote">
+    <span><b>DSHOS · Live View Kit 接入方案</b> · 进度类型场景 · 运行环境更新 · 设计稿</span>
+    <span>依据 HarmonyOS《实况窗设计规范》《申请实况窗正式权限》 · Live View 设备：Phone / Tablet</span>
+  </div>
+</div>
+</body>
+</html>
