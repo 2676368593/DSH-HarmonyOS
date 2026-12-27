@@ -27,6 +27,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import 'builtin_launch.dart';
 import 'custom_launch.dart';
 import 'launch_media.dart';
 import 'startup_trace.dart';
@@ -206,6 +207,7 @@ class LaunchController extends ChangeNotifier {
   LaunchController({
     required this.snapshot,
     this.custom,
+    this.builtin,
     this.channel = const LaunchChannel(),
     this.handOverWait = const Duration(milliseconds: 700),
     this.native = true,
@@ -218,6 +220,11 @@ class LaunchController extends ChangeNotifier {
 
   /// The user's own launch screen, if any (its media opens while the system picture shows).
   final CustomLaunch? custom;
+
+  /// DSHOS's built-in launch film (the default cold-start animation), used
+  /// when the user has no launch screen of their own. This is not a
+  /// user-picked custom screen: it is the app's own default motion.
+  final CustomLaunch? builtin;
 
   final LaunchChannel channel;
 
@@ -243,6 +250,8 @@ class LaunchController extends ChangeNotifier {
   bool _skipped = false;
   LaunchMedia? _media;
   bool _mediaFailed = false;
+  LaunchMedia? _builtinMedia;
+  bool _builtinFailed = false;
 
   /// The custom launch screen's picture, once it can be shown; null before (or without).
   LaunchMedia? get media => _media;
@@ -252,6 +261,14 @@ class LaunchController extends ChangeNotifier {
 
   /// The custom launch screen will show (set, and not failed).
   bool get showsCustom => custom != null && !_mediaFailed;
+
+  /// The built-in launch film is open and showing.
+  bool get showsBuiltin => builtin != null && _builtinMedia != null;
+
+  /// The built-in launch film is still opening (don't start the whale meanwhile).
+  bool get builtinPending => builtin != null && !_builtinFailed && _builtinMedia == null;
+
+  LaunchMedia? get builtinMedia => _builtinMedia;
 
   final _mediaDone = Completer<void>();
 
@@ -295,9 +312,23 @@ class LaunchController extends ChangeNotifier {
         snapshot.icon?.dispose();
         return null;
       }
-      final controller = LaunchController(snapshot: snapshot, custom: custom, channel: channel);
+      // DSHOS: with no launch screen of their own, the built-in launch film
+      // is the default motion (no launch_custom preference is written).
+      final builtin = custom == null ? await BuiltinLaunch.prepare() : null;
+      if (_gaveUp) {
+        snapshot.icon?.dispose();
+        return null;
+      }
+      final controller = LaunchController(snapshot: snapshot, custom: custom, builtin: builtin, channel: channel);
       channel.listen(controller.handOver);
-      if (custom != null) unawaited(controller.openMedia(screen ?? _screen()));
+      if (custom != null) {
+        unawaited(controller.openMedia(screen ?? _screen()));
+      } else if (builtin != null) {
+        // Open the poster before the first frame: otherwise the first Flutter
+        // frame is the bare launch background (white) while MediaKit warms up,
+        // which is the white flash between the native start window and the film.
+        await controller.openBuiltin(screen ?? _screen());
+      }
       active.value = controller;
       return controller;
     } catch (_) {
@@ -327,6 +358,24 @@ class LaunchController extends ChangeNotifier {
     }
     notifyListeners();
     // Unreadable: the default motion's rules from now on.
+    _leaveIfDone();
+  }
+
+  /// Opens the built-in launch film ([screen] in physical pixels), off the first frame.
+  Future<void> openBuiltin(Size screen) async {
+    final b = builtin;
+    if (b == null) return;
+    final media = await LaunchMedia.open(b, screen: screen);
+    if (_phase == LaunchPhase.gone) {
+      media?.dispose();
+      return;
+    }
+    if (media == null) {
+      _builtinFailed = true;
+    } else {
+      _builtinMedia = media;
+    }
+    notifyListeners();
     _leaveIfDone();
   }
 
@@ -476,6 +525,8 @@ class LaunchController extends ChangeNotifier {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _media?.dispose();
       _media = null;
+      _builtinMedia?.dispose();
+      _builtinMedia = null;
       snapshot.icon?.dispose();
     });
   }

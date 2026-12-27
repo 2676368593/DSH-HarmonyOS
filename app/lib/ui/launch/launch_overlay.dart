@@ -158,6 +158,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
   late final Animation<double> _shown = ReverseAnimation(CurvedAnimation(parent: _leave, curve: AppMotion.std));
   late final Animation<double> _customShown = CurvedAnimation(parent: _custom, curve: AppMotion.std);
   bool _mediaPlaying = false;
+  bool _builtinPlaying = false;
   bool _hushed = false;
   WhaleScene? _whale;
 
@@ -167,6 +168,10 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
   void initState() {
     super.initState();
     _c.addListener(_sync);
+    // The built-in film is opened before the first frame (LaunchController.begin
+    // awaits its poster), so its poster can be the very first Flutter frame —
+    // no blank page / white flash between the native start window and the film.
+    if (_c.showsBuiltin) _custom.value = 1;
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _c.firstFrame();
@@ -206,6 +211,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     if (!mounted) return;
     switch (_c.phase) {
       case LaunchPhase.cover:
+        if (_c.showsBuiltin && _custom.value != 1) _custom.value = 1;
         break;
       case LaunchPhase.gone:
         // Gone without fading (a preview closed): its sound and haptic go too.
@@ -213,7 +219,9 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
       case LaunchPhase.playing:
         if (_c.showsCustom) {
           _startCustom();
-        } else if (!_reduced && !_play.isAnimating && _play.value == 0) {
+        } else if (_c.showsBuiltin) {
+          _startBuiltin();
+        } else if (!_c.builtinPending && !_reduced && !_play.isAnimating && _play.value == 0) {
           unawaited(_play.forward().then((_) => _c.motionDone()));
           // Felt and heard on the whale's timeline (whale_motion.dart), once: a layer remounted
           // mid-motion plays the picture again, not the haptic and sound.
@@ -265,6 +273,32 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     }
   }
 
+  /// The built-in launch film: the default cold-start motion when no launch
+  /// screen was chosen. Played through the native MediaKit launch clip; with
+  /// 减少动画 its first frame stays and the launch screen leaves as soon as
+  /// the app is ready.
+  void _startBuiltin() {
+    final media = _c.builtinMedia;
+    if (media == null || _builtinPlaying) return;
+    _builtinPlaying = true;
+    if (_reduced) {
+      _custom.value = 1;
+      _c.mediaFinished();
+      _c.motionDone();
+    } else {
+      media.play(
+        onDone: () {
+          _c.mediaFinished();
+          _c.motionDone();
+        },
+      );
+      // The built-in film replaces the old whale: go straight to its poster
+      // and playing texture. Fading from the blank page caused a white flash
+      // between the native start window and the clip.
+      _custom.value = 1;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_c.phase == LaunchPhase.gone) return const SizedBox.shrink();
@@ -288,7 +322,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     final custom = _c.custom;
     // The default motion, once the system has handed over: the whale. Before it, with 减少动画, or
     // under the user's own picture: the system's icon, still.
-    final whale = !cover && !_c.showsCustom && !reduced;
+    final whale = !cover && !_c.showsCustom && !_c.showsBuiltin && !_c.builtinPending && !reduced;
     final scene = whale
         ? (_whale ??= WhaleScene(
             dark: snapshot.dark,
@@ -336,8 +370,14 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                           iconOpacity: _c.systemIcon
                               ? 1
                               : cover || _c.showsCustom
+                              || _c.showsBuiltin
                               ? 0
                               : 1,
+                        ),
+                      if (_c.builtinMedia != null && _c.builtin != null)
+                        FadeTransition(
+                          opacity: _customShown,
+                          child: CustomLaunchView(custom: _c.builtin!, media: _c.builtinMedia!, dark: snapshot.dark),
                         ),
                       if (custom != null && _c.media != null)
                         FadeTransition(

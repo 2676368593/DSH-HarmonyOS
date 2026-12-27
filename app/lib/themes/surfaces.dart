@@ -227,8 +227,8 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     return DshSurfaces(
       backdropTop: n.mistTop,
       backdropBottom: n.mistBottom,
-      glowPrimary: accent.glow.withValues(alpha: 0.42),
-      glowSecondary: accent.haze.withValues(alpha: 0.38),
+      glowPrimary: const Color(0xFF47C4FF).withValues(alpha: 0.58),
+      glowSecondary: const Color(0xFF9D7CFF).withValues(alpha: 0.44),
       userBubble: accent.bubble,
       onUserBubble: n.ink,
       scrim: n.scrim.withValues(alpha: 0.32),
@@ -257,10 +257,12 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         shadows: [BoxShadow(color: ink.withValues(alpha: 0.10), blurRadius: 32, offset: const Offset(0, 8))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.50),
+        fill: white.withValues(alpha: 0.42),
         fallbackFill: white.withValues(alpha: 0.80),
         hairline: ink.withValues(alpha: 0.10),
         rim: white.withValues(alpha: 0.92),
+        blurSigma: 16,
+        saturation: 1.3,
         shadows: [BoxShadow(color: ink.withValues(alpha: 0.06), blurRadius: 18, offset: const Offset(0, 4))],
       ),
       pill: GlassStyle(
@@ -282,8 +284,8 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     return DshSurfaces(
       backdropTop: n.nightTop,
       backdropBottom: n.nightBottom,
-      glowPrimary: accent.glowDark.withValues(alpha: 0.28),
-      glowSecondary: accent.hazeDark.withValues(alpha: 0.24),
+      glowPrimary: const Color(0xFF3FC3FF).withValues(alpha: 0.40),
+      glowSecondary: const Color(0xFF9C7CFF).withValues(alpha: 0.34),
       userBubble: accent.bubbleDark,
       onUserBubble: n.paper,
       scrim: black.withValues(alpha: 0.48),
@@ -312,10 +314,12 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         shadows: [BoxShadow(color: black.withValues(alpha: 0.40), blurRadius: 32, offset: const Offset(0, 8))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.09),
+        fill: white.withValues(alpha: 0.075),
         fallbackFill: white.withValues(alpha: 0.14),
-        hairline: white.withValues(alpha: 0.13),
-        rim: white.withValues(alpha: 0.16),
+        hairline: white.withValues(alpha: 0.16),
+        rim: white.withValues(alpha: 0.20),
+        blurSigma: 16,
+        saturation: 1.25,
         shadows: [BoxShadow(color: black.withValues(alpha: 0.22), blurRadius: 18, offset: const Offset(0, 4))],
       ),
       pill: GlassStyle(

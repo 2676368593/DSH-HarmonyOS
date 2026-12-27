@@ -223,6 +223,10 @@ class GlassSurface extends StatelessWidget {
           ? BackdropFilter.grouped(filterConfig: config, enabled: sampling, child: content)
           : BackdropFilter(filterConfig: config, enabled: sampling, child: content);
       content = _clip(content, shape);
+      // One layer per glass card: without this, a BackdropFilter inside the
+      // scrolling settings list leaked a cyan→purple light line at a row
+      // boundary. The boundary isolates the sampled backdrop per card.
+      content = RepaintBoundary(child: content);
     }
 
     if (finish.shadow case final painter?) {
