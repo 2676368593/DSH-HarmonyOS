@@ -4079,7 +4079,7 @@ class L10nJa extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      '先にShizukuをインストールして起動してから、ここをタップしてdsh-Goを承認してください。この画面を開いたり更新したりしても自動ではポップアップしません。';
+      '先にShizukuをインストールして起動してから、ここをタップしてDSHOSを承認してください。この画面を開いたり更新したりしても自動ではポップアップしません。';
 
   @override
   String get androidShellStatus => '実行状態';
@@ -8391,7 +8391,7 @@ class L10nJa extends L10n {
   String get companionMemoryUnsupported => 'このホストはまだ彼女のメモリ保存に対応していません';
 
   @override
-  String get companionMemoryUnsupportedHint => 'DSH Remoteリレーでは未対応か、このホストのdsh-goブリッジが古すぎます。';
+  String get companionMemoryUnsupportedHint => 'DSH Remoteリレーでは未対応か、このホストのdshosブリッジが古すぎます。';
 
   @override
   String get companionMemoryLoadFailed => '読み込めませんでした';
@@ -27310,7 +27310,7 @@ class L10nJa extends L10n {
   String get searchKwPrivacy => 'プライバシー,データ,ログ,共有,統計';
 
   @override
-  String get searchKwAbout => 'アプリについて,バージョン,更新,ライセンス,dsh-go';
+  String get searchKwAbout => 'アプリについて,バージョン,更新,ライセンス,dshos';
 
   @override
   String get searchKwPhoneConfirmEntry => '確認方法,スマホ操作,確認不要';

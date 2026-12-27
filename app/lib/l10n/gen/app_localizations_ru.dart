@@ -9264,7 +9264,7 @@ class L10nRu extends L10n {
   String get companionMemoryUnsupported => 'Этот хост пока не умеет хранить её память';
 
   @override
-  String get companionMemoryUnsupportedHint => 'Недоступно через реле DSH Remote или мост dsh-go на хосте устарел.';
+  String get companionMemoryUnsupportedHint => 'Недоступно через реле DSH Remote или мост dshos на хосте устарел.';
 
   @override
   String get companionMemoryLoadFailed => 'Не удалось загрузить';
@@ -19412,7 +19412,7 @@ class L10nRu extends L10n {
   String get marketInstallRefused => 'Этот движок не поддерживает установку плагинов из каталога';
 
   @override
-  String get localEnvChooseUseTitle => 'Как вы хотите использовать dsh-Go?';
+  String get localEnvChooseUseTitle => 'Как вы хотите использовать DSHOS?';
 
   @override
   String get localEnvTavernTitle => 'Общаться с персонажами';
@@ -29664,7 +29664,7 @@ class L10nRu extends L10n {
   String get searchKwPrivacy => 'приватность,данные,журналы,обмен,статистика';
 
   @override
-  String get searchKwAbout => 'о приложении,версия,обновление,лицензии,dsh-go';
+  String get searchKwAbout => 'о приложении,версия,обновление,лицензии,dshos';
 
   @override
   String get searchKwPhoneConfirmEntry => 'подтверждение,управление телефоном,без подтверждения';

@@ -4075,7 +4075,7 @@ class L10nZh extends L10n {
   String get androidShellAuthorize => '申请 Shizuku 授权';
 
   @override
-  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。';
+  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 DSHOS；打开或刷新本页不会自动弹窗。';
 
   @override
   String get androidShellStatus => '执行状态';
@@ -8379,7 +8379,7 @@ class L10nZh extends L10n {
   String get companionMemoryUnsupported => '这台主机还不能保存她的记忆';
 
   @override
-  String get companionMemoryUnsupportedHint => 'DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。';
+  String get companionMemoryUnsupportedHint => 'DSH Remote 中继暂不支持，或这台主机的 dshos 桥接太旧。';
 
   @override
   String get companionMemoryLoadFailed => '没读到';
@@ -17809,7 +17809,7 @@ class L10nZh extends L10n {
   String get marketInstallRefused => '这个引擎不能安装市场插件';
 
   @override
-  String get localEnvChooseUseTitle => '想怎么用 dsh-Go？';
+  String get localEnvChooseUseTitle => '想怎么用 DSHOS？';
 
   @override
   String get localEnvTavernTitle => '和角色聊天';
@@ -27225,7 +27225,7 @@ class L10nZh extends L10n {
   String get searchKwPrivacy => '隐私,数据,日志,分享,统计';
 
   @override
-  String get searchKwAbout => '关于,版本,更新,许可,dsh-go';
+  String get searchKwAbout => '关于,版本,更新,许可,dshos';
 
   @override
   String get searchKwPhoneConfirmEntry => '确认方式,手机操控,免确认';
