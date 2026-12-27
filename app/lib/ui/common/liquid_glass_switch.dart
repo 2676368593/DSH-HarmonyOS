@@ -69,7 +69,7 @@ class _LiquidGlassSwitchState extends State<LiquidGlassSwitch> with TickerProvid
   double _from = 0;
   double _to = 0;
   bool _reduce = false;
-  ui.FragmentProgram? _program;
+  ui.FragmentShader? _shader;
 
   @override
   void initState() {
@@ -78,10 +78,14 @@ class _LiquidGlassSwitchState extends State<LiquidGlassSwitch> with TickerProvid
     _from = _to;
     _ambient = AnimationController(vsync: this, duration: const Duration(seconds: 6));
     _motion = AnimationController(vsync: this, duration: const Duration(milliseconds: _motionMs))..value = 1;
-    _program = _LiquidGlassProgram.value;
-    if (_program == null) {
+    final program = _LiquidGlassProgram.value;
+    if (program != null) {
+      _shader = program.fragmentShader();
+    } else {
       unawaited(_LiquidGlassProgram.ensure().then((p) {
-        if (p != null && mounted) setState(() => _program = p);
+        // Keep the shader for the widget's lifetime: disposing it right after
+        // drawRect corrupts Impeller's deferred rasterisation (tan streaks).
+        if (p != null && mounted) setState(() => _shader = p.fragmentShader());
       }));
     }
   }
@@ -117,6 +121,7 @@ class _LiquidGlassSwitchState extends State<LiquidGlassSwitch> with TickerProvid
 
   @override
   void dispose() {
+    _shader?.dispose();
     _ambient.dispose();
     _motion.dispose();
     super.dispose();
@@ -175,7 +180,7 @@ class _LiquidGlassSwitchState extends State<LiquidGlassSwitch> with TickerProvid
                         pos: pos,
                         on: on,
                         t: t,
-                        program: _program,
+                        shader: _shader,
                         dpr: MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0,
                       ),
                     ),
@@ -195,14 +200,14 @@ class _LiquidGlassSwitchPainter extends CustomPainter {
     required this.pos,
     required this.on,
     required this.t,
-    required this.program,
+    required this.shader,
     required this.dpr,
   });
 
   final double pos;
   final double on;
   final double t;
-  final ui.FragmentProgram? program;
+  final ui.FragmentShader? shader;
   final double dpr;
 
   // Geometry: the design's 580×264 track scaled to 84×38; the 248×216 knob
@@ -226,8 +231,8 @@ class _LiquidGlassSwitchPainter extends CustomPainter {
     final image = _backdropImage(size, t, on, dpr);
     final rect = Offset.zero & size;
 
-    if (program != null) {
-      final shader = program!.fragmentShader();
+    final shader = this.shader;
+    if (shader != null) {
       shader
         ..setFloat(0, w)
         ..setFloat(1, h)
@@ -243,7 +248,6 @@ class _LiquidGlassSwitchPainter extends CustomPainter {
         ..setFloat(11, _scale)
         ..setImageSampler(0, image, filterQuality: FilterQuality.low);
       canvas.drawRect(rect, Paint()..shader = shader);
-      shader.dispose();
     } else {
       canvas.drawImageRect(image, rect, rect, Paint());
       _paintFallbackGlass(canvas, size);
@@ -452,5 +456,5 @@ class _LiquidGlassSwitchPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _LiquidGlassSwitchPainter old) =>
-      old.pos != pos || old.t != t || old.on != on || old.program != program || old.dpr != dpr;
+      old.pos != pos || old.t != t || old.on != on || old.shader != shader || old.dpr != dpr;
 }
