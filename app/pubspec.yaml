@@ -183,6 +183,8 @@ flutter:
     # The Mac's menu bar icon (tooling/desktop/make-macos-icons.py).
     - path: assets/brand/menu_bar.png
       platforms: [macos]
+    # DSHOS v2 whale-infinity mark, used in-app by BrandMark (home hero, drawer, about).
+    - assets/brand/dshos_icon_v2.png
     - assets/licenses/streaming-asr-model-APACHE-2.0.txt
     # Full upstream WebRTC Android release notices, shown by LicenseRegistry.
     - assets/licenses/webrtc-150.7871.04.md

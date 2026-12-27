@@ -168,10 +168,6 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
   void initState() {
     super.initState();
     _c.addListener(_sync);
-    // The built-in film is opened before the first frame (LaunchController.begin
-    // awaits its poster), so its poster can be the very first Flutter frame —
-    // no blank page / white flash between the native start window and the film.
-    if (_c.showsBuiltin) _custom.value = 1;
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _c.firstFrame();
@@ -211,7 +207,6 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     if (!mounted) return;
     switch (_c.phase) {
       case LaunchPhase.cover:
-        if (_c.showsBuiltin && _custom.value != 1) _custom.value = 1;
         break;
       case LaunchPhase.gone:
         // Gone without fading (a preview closed): its sound and haptic go too.
@@ -292,10 +287,10 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
           _c.motionDone();
         },
       );
-      // The built-in film replaces the old whale: go straight to its poster
-      // and playing texture. Fading from the blank page caused a white flash
-      // between the native start window and the clip.
-      _custom.value = 1;
+      // Fade the film's true first frame in over the system launch page. The
+      // poster is now frame 0 (not the end card), so the fade leads straight
+      // into the playing clip without a jump or a blank frame.
+      unawaited(_custom.forward());
     }
   }
 

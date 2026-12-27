@@ -23,7 +23,7 @@ abstract final class BuiltinLaunch {
   static const videoAsset = 'assets/launch/dahos_liquid_glass_launch.mp4';
   static const posterAsset = 'assets/launch/dahos_liquid_glass_launch_poster.png';
   static const videoBytes = 2905824;
-  static const posterBytes = 464295;
+  static const posterBytes = 105061;
   static const width = 1080;
   static const height = 1920;
   static const durationMs = 5800;

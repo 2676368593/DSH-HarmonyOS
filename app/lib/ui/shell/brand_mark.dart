@@ -3,12 +3,11 @@ import 'package:flutter/rendering.dart';
 
 import '../../state/app_info.dart';
 import '../theme/theme.dart';
-/// The DSHOS mark: a glass tile with a white D and a spark of light.
+/// The DSHOS mark: the v2 液态玻璃鲸形 ∞ 图标 (assets/brand/dshos_icon_v2.png).
 ///
-/// Replaces the previous fish-tail lockup painting, while keeping the public
-/// [BrandMark]/[BrandLockup] API. Drawn from DSHOS「晨雾流光」tokens: an aurora
-/// blue → violet glass tile, one 1px rim, a white D and a light sparkle.
-/// The launcher icon files are independent and keep their own artwork.
+/// Keeping the public [BrandMark]/[BrandLockup] API, the widget now paints the
+/// same artwork as the launcher icon, so the home hero, drawer, about page,
+/// QR logo and onboarding all show the updated whale-infinity mark.
 ///
 /// - By default the coloured tile. It reads on both light and dark pages.
 /// - [color]: the flat D + sparkle only (for a quiet footer or a white mark).
@@ -20,128 +19,46 @@ class BrandMark extends StatelessWidget {
   /// [tile] is true.
   final double size;
 
-  /// A flat tint instead of the colour glyph. Ignored on a tile.
+  /// Quiet contexts (footers): the mark is shown faded instead of a flat tint.
   final Color? color;
 
-  /// Draw the launcher tile (splash, about, update).
+  /// The launcher tile (splash, about, update).
   final bool tile;
 
   /// Width / height of the mark. DSHOS's mark is a square glass tile.
   static const aspect = 1.0;
 
-  /// The glyph's visual centre, the area centroid of its ink, as fractions of its
-  /// width and height from the top left. A little below the box's centre: the body
-  /// carries the weight.
+  /// The glyph's visual centre, as fractions of its width and height from the top left.
   static const visualCentre = Offset(0.5, 0.5);
 
-  /// How far to move a glyph of height [size] so its visual centre, not its box,
-  /// sits on the centre of the space it is centred in.
+  /// DSHOS v2 液态玻璃鲸形 ∞ 图标（1024，透明圆角），全应用统一使用这张图：
+  /// 首页 hero、抽屉品牌行、关于页、设置底栏等都由本组件绘制。
+  static const asset = 'assets/brand/dshos_icon_v2.png';
+
+  /// How far to move a glyph of height [size] so its visual centre, not its box, sits on
+  /// the centre of the space it is centred in.
   static Offset opticalShift(double size) =>
       Offset((0.5 - visualCentre.dx) * size * aspect, (0.5 - visualCentre.dy) * size);
 
   @override
   Widget build(BuildContext context) {
-    final style = tile
-        ? _Style.tile
-        : color != null
-        ? _Style.mono
-        : Theme.of(context).brightness == Brightness.dark
-        ? _Style.dark
-        : _Style.light;
+    final mark = Image.asset(
+      asset,
+      width: size * aspect,
+      height: size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      gaplessPlayback: true,
+      excludeFromSemantics: true,
+    );
     return Semantics(
       label: AppInfo.wordmark,
       image: true,
-      child: CustomPaint(
-        size: tile ? Size.square(size) : Size(size * aspect, size),
-        painter: _BrandPainter(style, color),
-      ),
+      // Footer/footnote uses pass a muted `color`: keep the icon's colours and
+      // simply let it recede instead of replacing the artwork with a flat D.
+      child: color != null ? Opacity(opacity: 0.55, child: mark) : mark,
     );
   }
-}
-
-enum _Style { light, dark, mono, tile }
-
-class _BrandPainter extends CustomPainter {
-  const _BrandPainter(this.style, this.color);
-
-  final _Style style;
-  final Color? color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final scale = size.shortestSide / 48.0;
-    canvas.save();
-    canvas.scale(scale);
-    const tile = Rect.fromLTWH(0, 0, 48, 48);
-    final rounded = Path()
-      ..addRRect(RRect.fromRectAndRadius(
-        const Rect.fromLTWH(1.2, 1.2, 45.6, 45.6),
-        const Radius.circular(15),
-      ));
-    if (style == _Style.mono) {
-      _paintD(canvas, color ?? const Color(0xFFFFFFFF), 1.0);
-      _paintSpark(canvas, color ?? const Color(0xFFFFFFFF));
-    } else {
-      canvas.drawPath(
-        rounded,
-        Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF7AD2FF), Color(0xFF4A80FF), Color(0xFF8067FF)],
-            stops: [0.0, 0.42, 1.0],
-          ).createShader(tile),
-      );
-      canvas.drawPath(
-        rounded,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..shader = const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xCCFFFFFF), Color(0x33FFFFFF), Color(0x44FFFFFF)],
-          ).createShader(tile),
-      );
-      _paintD(canvas, const Color(0xFFFFFFFF), 1.0);
-      _paintSpark(canvas, const Color(0xFFFFFFFF));
-    }
-    canvas.restore();
-  }
-
-  static void _paintD(Canvas canvas, Color color, double opacity) {
-    final stroke = Paint()
-      ..color = color.withValues(alpha: opacity)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4.2
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawLine(const Offset(13.6, 13.6), const Offset(13.6, 34.4), stroke);
-    final bowl = Path()
-      ..moveTo(13.6, 13.6)
-      ..lineTo(20.8, 13.6)
-      ..cubicTo(28.6, 13.6, 33.2, 17.9, 33.2, 24.0)
-      ..cubicTo(33.2, 30.1, 28.6, 34.4, 20.8, 34.4)
-      ..lineTo(13.6, 34.4);
-    canvas.drawPath(bowl, stroke);
-  }
-
-  static void _paintSpark(Canvas canvas, Color color) {
-    final star = Path()
-      ..moveTo(38.5, 8.7)
-      ..lineTo(39.75, 11.8)
-      ..lineTo(42.85, 13.05)
-      ..lineTo(39.75, 14.3)
-      ..lineTo(38.5, 17.4)
-      ..lineTo(37.25, 14.3)
-      ..lineTo(34.15, 13.05)
-      ..lineTo(37.25, 11.8)
-      ..close();
-    canvas.drawPath(star, Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(_BrandPainter old) => old.style != style || old.color != color;
 }
 
 /// The glyph and a wordmark on one line.
