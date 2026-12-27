@@ -203,6 +203,12 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
   bool get _systemReduced =>
       widget.reduceMotion ?? WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
 
+  /// True while the launch film (user-picked or built-in) is the motion in play.
+  /// The app's own 减少动效 only quiets the app UI; the launch film is a
+  /// branded intro and follows the system accessibility setting instead.
+  bool get _launchFilmChosen => _c.showsCustom || _c.showsBuiltin || _c.builtinPending;
+  bool get _launchReduced => _launchFilmChosen ? _systemReduced : _reduced;
+
   void _sync() {
     if (!mounted) return;
     switch (_c.phase) {
@@ -229,7 +235,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
         if (_leave.isAnimating || _leave.isCompleted) break;
         _play.stop();
         _hush();
-        if (_reduced) {
+        if (_launchReduced) {
           _c.gone();
         } else {
           unawaited(_leave.forward().then((_) => _c.gone()));
@@ -276,7 +282,10 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     final media = _c.builtinMedia;
     if (media == null || _builtinPlaying) return;
     _builtinPlaying = true;
-    if (_reduced) {
+    // The built-in launch film follows the system accessibility setting only.
+    // A stored `performance.animations == false` (app 减少动效) must not hide
+    // the startup film: it is part of the brand's cold-start experience.
+    if (_systemReduced) {
       _custom.value = 1;
       _c.mediaFinished();
       _c.motionDone();
@@ -300,7 +309,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     // 减少动画 (the system's, or the app's own on a light phone, which can arrive a moment
     // late): the controller then waits for nothing. The user's own picture still plays on a light
     // phone.
-    final reduced = _c.showsCustom ? _systemReduced : _reduced;
+    final reduced = _launchReduced;
     if (_c.reduced != reduced) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
