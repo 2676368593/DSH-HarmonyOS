@@ -28,9 +28,9 @@ float sdRoundedBox(vec2 p, vec2 b, float r) {
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
+// The original JS reads bytes 0..255; Flutter's texture() returns 0..1.
 vec3 tap(vec2 p) {
-  vec4 c = texture(uTex, p / uSize);
-  return c.rgb;
+  return texture(uTex, p / uSize).rgb * 255.0;
 }
 
 void main() {
@@ -39,7 +39,7 @@ void main() {
 
   float dtTrack = sdRoundedBox(p, uTrack.xy, uTrack.z);
   if (dtTrack > 2.0) {
-    fragColor = vec4(tap(pc), 1.0);
+    fragColor = texture(uTex, pc / uSize);
     return;
   }
 
