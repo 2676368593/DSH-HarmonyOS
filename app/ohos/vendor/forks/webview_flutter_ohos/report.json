@@ -1,0 +1,1294 @@
+{
+  "schema": 1,
+  "package": "webview_flutter_ohos",
+  "upstream": {
+    "url": "https://atomgit.com/oh-flutter/flutter_packages.git",
+    "ref": "webview_flutter-v4.13.1-ohos-1.0.2",
+    "commit": "89476bb7432938a54e5b09b449d1d031e85f0e5c",
+    "subdir": "packages/webview_flutter/webview_flutter_ohos"
+  },
+  "inputTreeSha256": "0c440a901fa45ff34d46782ee86f6eba7ec64d40d3e7f10fb23c99f1badcd869",
+  "outputTreeSha256": "5dd073f6735bc07fd5f4fd4b07a293f75bd0965018bfee6cf33373c82d5d8ce6",
+  "configSha256": "06add4d4b04c050273460edf512920dc2ecfbb5043c771de5e3410a8ab386de8",
+  "patchSha256": "e8c66e36f34606575fca4ea427a571299881346c749a5e8268751ab2a239d36f",
+  "preparerSha256": "ec95e6552bc6f45da9adb134693c9a9296fdffd446680da7f086909386103068",
+  "before": [
+    {
+      "path": ".gitignore",
+      "bytes": 742,
+      "sha256": "3b416f04addb7dbcb858b91457043c7a6dee42adb058ff1bcf718414a3d77ff1"
+    },
+    {
+      "path": "AUTHORS",
+      "bytes": 2561,
+      "sha256": "fb4eeda7b8c6cad9746f4ff4269f41da4b0197bf45c4782ca44f815fc0f9df23"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 8711,
+      "sha256": "071985a40bc0c5defdca5069f8d1d3a36973c505ff13f29e753d0a2059bce555"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1520,
+      "sha256": "f04955f34f0906f51d5a7665a90f9c02489e321fcf8b040f3146f6d99119c0fb"
+    },
+    {
+      "path": "README.en.md",
+      "bytes": 41794,
+      "sha256": "86787a2589c430fc1dd261e74d90ad35d5e049030c3ca054ff62eac57eef6ab4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 39872,
+      "sha256": "fb446f6d0d3b927aa996d3174d2875ccb5bee1b281c1d1eb1c6902fb9c014d3b"
+    },
+    {
+      "path": "example/.gitignore",
+      "bytes": 701,
+      "sha256": "63c8760d93c6f8c4298506f86255aa29d47cc91a009b33c5e8092b3ea5bef86a"
+    },
+    {
+      "path": "example/README.md",
+      "bytes": 563,
+      "sha256": "1a4a664c3e1c6e14fc22317fbd8e58257e13fd5a2d4c0ab03d79d1c9924d8b42"
+    },
+    {
+      "path": "example/assets/sample_audio.ogg",
+      "bytes": 36870,
+      "sha256": "cfd1f4e97a166c3523fba697e44dac65e72c3ce23354fd9ecb8c2b8a2717bde4"
+    },
+    {
+      "path": "example/assets/sample_video.mp4",
+      "bytes": 1053651,
+      "sha256": "ce4bfdc8fda0c1a3393dbb6850de2bee1f44e9be6839a377499009dde493a1f8"
+    },
+    {
+      "path": "example/assets/www/index.html",
+      "bytes": 549,
+      "sha256": "ec7927ca5e77a2ffc52216a3b99b701ae85acc63918ebb68689ed9f31f5ced7c"
+    },
+    {
+      "path": "example/assets/www/styles/style.css",
+      "bytes": 23,
+      "sha256": "a53baa4b81925f2cd104dffd362390e979811b7793c8a577ada9270d0a9d5f07"
+    },
+    {
+      "path": "example/assets/www/video.html",
+      "bytes": 265,
+      "sha256": "f857ad39b8d83d12010b15237f38ff0b73d2e2ee26190fdeac86aa65bb900fd9"
+    },
+    {
+      "path": "example/integration_test/webview_flutter_test.dart",
+      "bytes": 64685,
+      "sha256": "1cd4ccd0883418c4b880d264a47d05cb4f7306a6f3dc60a22511386e02121d8a"
+    },
+    {
+      "path": "example/integration_test/webview_flutter_test_legacy.dart",
+      "bytes": 60509,
+      "sha256": "cfbf3011f19d3fd4dff35a4741b04345474a158f44da2e8e1eb0ac1b61e2ce49"
+    },
+    {
+      "path": "example/lib/legacy/navigation_decision.dart",
+      "bytes": 339,
+      "sha256": "6fa611542cfcc78ad264aa28b95d71f4c79bd9523046d626cca3b1cc77569888"
+    },
+    {
+      "path": "example/lib/legacy/navigation_request.dart",
+      "bytes": 621,
+      "sha256": "f46640a77b466fe460a2f3a6344f18143c69a8897a80c6f9a51957a49fbc61d6"
+    },
+    {
+      "path": "example/lib/legacy/web_view.dart",
+      "bytes": 25606,
+      "sha256": "b0d6e9a5dd9c0a743c69ce6cb6f80d23a6983cfdc3c115a806ed2cb9be3752d6"
+    },
+    {
+      "path": "example/lib/main.dart",
+      "bytes": 27048,
+      "sha256": "e71e52d0a98a139745b284f83871510a361b620306fd5646e005b0639b6f4d3c"
+    },
+    {
+      "path": "example/lib/readme_excerpts.dart",
+      "bytes": 1658,
+      "sha256": "c420a8b8fe111a2274ea202746a79195f6f2756c14ee8a6c8738693488d0ea4a"
+    },
+    {
+      "path": "example/ohos/.gitignore",
+      "bytes": 147,
+      "sha256": "983b5ff2ac763579440a43df5916456319e6068363b7478b8ae7ba95af7d8cda"
+    },
+    {
+      "path": "example/ohos/AppScope/app.json5",
+      "bytes": 216,
+      "sha256": "9400a12a05e29f5cf782fb82aec4e644549b7ebfd3ba469d6ec3562bede2bd60"
+    },
+    {
+      "path": "example/ohos/AppScope/resources/base/element/string.json",
+      "bytes": 98,
+      "sha256": "d08696e49f73afdb865ac805820b42eaedc358dc74f9b36478765dc2e27f4c08"
+    },
+    {
+      "path": "example/ohos/AppScope/resources/base/media/app_icon.png",
+      "bytes": 6790,
+      "sha256": "53ce1f45f81705a84f05aa0d6956a64180d1fd6984a79b7a784f3931a311bd6f"
+    },
+    {
+      "path": "example/ohos/build-profile.json5",
+      "bytes": 612,
+      "sha256": "9f49640fe9d451b1de6e8950621a4fe0cbd1396a49d34853cad111989db70885"
+    },
+    {
+      "path": "example/ohos/entry/.gitignore",
+      "bytes": 105,
+      "sha256": "e0d74c68fc25422e0d9fc82a57cdd4276f83c47857415ee181c7127a460b0f4f"
+    },
+    {
+      "path": "example/ohos/entry/build-profile.json5",
+      "bytes": 179,
+      "sha256": "dfd3a7e0a10144f5baa05e5fe295780e21f67f2e594af79683e4efe9ef35ce64"
+    },
+    {
+      "path": "example/ohos/entry/hvigorfile.ts",
+      "bytes": 160,
+      "sha256": "26740709d4d8e042a5d4239d81a5f884b96f410cf29ab1b94d8fc826948e8594"
+    },
+    {
+      "path": "example/ohos/entry/oh-package.json5",
+      "bytes": 311,
+      "sha256": "b315284ca729b0d500eb53e7b701c0034e4c37f6f7e44ddc6a0d46e90fd26723"
+    },
+    {
+      "path": "example/ohos/entry/src/main/ets/entryability/EntryAbility.ets",
+      "bytes": 1233,
+      "sha256": "8de08d7dc76f11633b08b682c7954d229f9cf9a9d069f53a0fb9ca4ba5e49c5b"
+    },
+    {
+      "path": "example/ohos/entry/src/main/ets/pages/Index.ets",
+      "bytes": 1154,
+      "sha256": "1dde8c792ca6f280d13054c963e23ae37c2230bc9d161a5c4d795f52d0e8bfe7"
+    },
+    {
+      "path": "example/ohos/entry/src/main/module.json5",
+      "bytes": 1152,
+      "sha256": "4b561c3a636451b1b2c0661395d686058da19f71e8d68a472f31064ff436a926"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/element/color.json",
+      "bytes": 98,
+      "sha256": "4e028f6e8a847f8a98cfee6d37309def0e7e2e7290041d89e22ba3ac38a802b8"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/element/string.json",
+      "bytes": 247,
+      "sha256": "81bbf40885bba06ac0693ce6de7a48cff51c0a01ff6c00cdb32ecda53709e3f3"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/media/icon.png",
+      "bytes": 6790,
+      "sha256": "53ce1f45f81705a84f05aa0d6956a64180d1fd6984a79b7a784f3931a311bd6f"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/profile/main_pages.json",
+      "bytes": 37,
+      "sha256": "f21984fb1d5096f0db41314da0bb94c573e7ad018e5afae3044f8d5ff71b0bfc"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/en_US/element/string.json",
+      "bytes": 247,
+      "sha256": "81bbf40885bba06ac0693ce6de7a48cff51c0a01ff6c00cdb32ecda53709e3f3"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/zh_CN/element/string.json",
+      "bytes": 251,
+      "sha256": "ac5636b431f9736fcb0da550bcb3d29132748c9ebfbde6c0a37b8358b1f9905c"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/test/Ability.test.ets",
+      "bytes": 2381,
+      "sha256": "98f70acf2b87d9a02a6a4210a41254ba126352b9eaf985b8bc658069f288e3db"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/test/List.test.ets",
+      "bytes": 734,
+      "sha256": "a1d3d27fde19d89ad2ba13a763915635f2ad38699ad6b9f1f9e7ef227d3f2112"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/testability/TestAbility.ets",
+      "bytes": 2702,
+      "sha256": "f7085c3c22e09d2ba29474042c1513b23241f6f075ed8d847d34c776a0469814"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/testability/pages/Index.ets",
+      "bytes": 1472,
+      "sha256": "b23f0a2b6f20c0776ddfcd80d77a1ad2301dd30dcbcc73131e38c9357aad526d"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ts",
+      "bytes": 2756,
+      "sha256": "a88635324e267b71cdaded7f0fe4f9158ebf0b0d6e5f86d7e32db614f73a8f64"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/module.json5",
+      "bytes": 890,
+      "sha256": "0fa8a722b437cc8db56a293e26b79f874a9c463673eca4bdbdf67fc30dc44697"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/element/color.json",
+      "bytes": 98,
+      "sha256": "4e028f6e8a847f8a98cfee6d37309def0e7e2e7290041d89e22ba3ac38a802b8"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/element/string.json",
+      "bytes": 266,
+      "sha256": "c07887e906a8d59a1993864838cde736aa24ea43ed83733a48a2afb94c840a58"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/media/icon.png",
+      "bytes": 6790,
+      "sha256": "53ce1f45f81705a84f05aa0d6956a64180d1fd6984a79b7a784f3931a311bd6f"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/profile/test_pages.json",
+      "bytes": 49,
+      "sha256": "6970ad4ff561e90f9a1ca9a86176284c6037add2641b7a09782176080c949500"
+    },
+    {
+      "path": "example/ohos/hvigor/hvigor-config.json5",
+      "bytes": 54,
+      "sha256": "e45266a44bb5f0d5300a54bc0110459050a292124915261b365389c1ab3fec07"
+    },
+    {
+      "path": "example/ohos/hvigorfile.ts",
+      "bytes": 159,
+      "sha256": "8f6249eacb16555aa8466f45103e7e8a62ed1a01ad203055c4ce6221f9af9c56"
+    },
+    {
+      "path": "example/ohos/oh-package.json5",
+      "bytes": 444,
+      "sha256": "f11d09488b0044f99bd0dc69e889a2a87652c5482e4d497e38cdb6b2fbbb9be6"
+    },
+    {
+      "path": "example/pubspec.yaml",
+      "bytes": 1319,
+      "sha256": "ae461df217db9069dd21dae1dc0afacb806fcfbbc651b2b33ca87c1961ba3aeb"
+    },
+    {
+      "path": "example/test_driver/integration_test.dart",
+      "bytes": 257,
+      "sha256": "932e959159a347823f8caeedca09dc955a94d11ae2a965e6381f9d48542c34b8"
+    },
+    {
+      "path": "lib/src/instance_manager.dart",
+      "bytes": 7642,
+      "sha256": "4e4fc2c4a733420ef538dfd3c407d7ff8ca642f96cfc7d33b0130ef5f35f8a70"
+    },
+    {
+      "path": "lib/src/legacy/webview_ohos.dart",
+      "bytes": 3344,
+      "sha256": "979b4b8c59b084e6d640ccb8367c235ec49f7bff8b422971a8d28e999c5ec60d"
+    },
+    {
+      "path": "lib/src/legacy/webview_ohos_cookie_manager.dart",
+      "bytes": 1589,
+      "sha256": "d0d2df5b3c5f803080da9b9c0340886cb7c668f409eaeca45545f85717a0ab9b"
+    },
+    {
+      "path": "lib/src/legacy/webview_ohos_widget.dart",
+      "bytes": 21862,
+      "sha256": "f83b2ce9640be098fe19fa9708321b9ea7eba77e9a63ba321d0751f78a417c43"
+    },
+    {
+      "path": "lib/src/legacy/webview_surface_ohos.dart",
+      "bytes": 4665,
+      "sha256": "f2c90723ef321f5223068b451702b33d45f9009c714407517865e941b0172034"
+    },
+    {
+      "path": "lib/src/ohos_proxy.dart",
+      "bytes": 5361,
+      "sha256": "5778be5a7272ef651006a2f15da5cd607412cca5255ac1afaaa6f8af18af869f"
+    },
+    {
+      "path": "lib/src/ohos_ssl_auth_error.dart",
+      "bytes": 1600,
+      "sha256": "a77ef50dcfd897ce25f39199be2826b7ead9f1500425913f3997789554831144"
+    },
+    {
+      "path": "lib/src/ohos_webview.dart",
+      "bytes": 60174,
+      "sha256": "212414fb1b2214209ade472c1566f702512aaea7b155f5606c10be36ff4921cf"
+    },
+    {
+      "path": "lib/src/ohos_webview.g.dart",
+      "bytes": 131642,
+      "sha256": "12943ddd0ba1ba730fd57e525df6a848b359da37c263c22c0fe5be51575ea51c"
+    },
+    {
+      "path": "lib/src/ohos_webview_api_impls.dart",
+      "bytes": 54061,
+      "sha256": "4b0bb8270c97b1ca91bed83ccb1a9be377c83f659a402435f1e3e1e74e5868ee"
+    },
+    {
+      "path": "lib/src/ohos_webview_constants.dart",
+      "bytes": 334,
+      "sha256": "140d5a96192de42afb2abae364209b2656f2e9919c9e20fb27378bee1cce94b0"
+    },
+    {
+      "path": "lib/src/ohos_webview_controller.dart",
+      "bytes": 60916,
+      "sha256": "0948b089fbf6e9f0d1c018d81b452743e2c07971f8c2f119dc46c90a361b7fc2"
+    },
+    {
+      "path": "lib/src/ohos_webview_cookie_manager.dart",
+      "bytes": 3521,
+      "sha256": "52483a48e5e304b51a42acb357c42a64c51f2827eb4d8875b95f9c8efc95eb13"
+    },
+    {
+      "path": "lib/src/ohos_webview_platform.dart",
+      "bytes": 1287,
+      "sha256": "4d05e459c6c6edf744a2ad86dcdbfa49b1386ba4d9319c60669436280c43e8ef"
+    },
+    {
+      "path": "lib/src/platform_views_service_proxy.dart",
+      "bytes": 1664,
+      "sha256": "fe5df84c57024b1a04e23683360c6de82e6add9b53292694d1440796650583fb"
+    },
+    {
+      "path": "lib/src/weak_reference_utils.dart",
+      "bytes": 1081,
+      "sha256": "7f459d2938a24d2603c82a24e9e437db33631fd70f687496ae704ad172ec0650"
+    },
+    {
+      "path": "lib/src/webview_flutter_ohos_legacy.dart",
+      "bytes": 271,
+      "sha256": "7fe56d891f9b43d7dc8bfce2993c08b4f4e3e56cf271d02ce1e2643fb8216e0c"
+    },
+    {
+      "path": "lib/webview_flutter_ohos.dart",
+      "bytes": 335,
+      "sha256": "b07c43dca98a20f629e82a2288b8fef52a813e3b0903499539ef8377d7fbf157"
+    },
+    {
+      "path": "ohos/.gitignore",
+      "bytes": 255,
+      "sha256": "0d60d2a19451b925373fbbb0a5792a9a0ac3b54ab983cbb66236548e14fd2f40"
+    },
+    {
+      "path": "ohos/Index.ets",
+      "bytes": 146,
+      "sha256": "5cefaf42f10b797f804df1042d868482c598ba814127b2974ae6b97515cb9fa5"
+    },
+    {
+      "path": "ohos/build-profile.json5",
+      "bytes": 109,
+      "sha256": "2fce80329ac6b6f805f8fd9640031fb67739de2e4e7362c0816e870cdfe189d3"
+    },
+    {
+      "path": "ohos/consumer-rules.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ohos/hvigorfile.ts",
+      "bytes": 234,
+      "sha256": "43c1a7c94d40249bcb21cd82de37b998785adc1b1119230b7bfc1b421d1a2538"
+    },
+    {
+      "path": "ohos/obfuscation-rules.txt",
+      "bytes": 892,
+      "sha256": "f88a1784452ae00f3c37e2140635e63d822f16623835443d0a536b5aab12f87c"
+    },
+    {
+      "path": "ohos/oh-package.json5",
+      "bytes": 260,
+      "sha256": "568477ed0a792a90db7f58aa59e0ad8e0a2fad247f5bf528f0980acd1fbae296"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/CookieManagerHostApiImpl.ets",
+      "bytes": 1960,
+      "sha256": "4288ef6db367e5c0eedb010c8c77a26fdf1c63aa9e5ce48179107e2a2b764d61"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/CustomViewCallbackFlutterApiImpl.ets",
+      "bytes": 1242,
+      "sha256": "4c2a51a247a3978b3f47ac72b0f688635202085dddfb9a8bc8650c762e44753a"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/CustomViewCallbackHostApiImpl.ets",
+      "bytes": 1464,
+      "sha256": "15a2264d5dd5c625776153abeae789c98b32b4842f2fc483d6d03a8305bc7dc0"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DisplayListenerProxy.ets",
+      "bytes": 2242,
+      "sha256": "b1c54faec71783ee6b7a9b72c59d4ec555598a5fce70d420159050857d329de3"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DownloadListenerFlutterApiImpl.ets",
+      "bytes": 1762,
+      "sha256": "ff94be9a438ece2ee6b17bf91fe4c5824b8e07f7d3635841de4145f59ff0ac5e"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DownloadListenerHostApiImpl.ets",
+      "bytes": 2246,
+      "sha256": "da1e9637621925dbb1d411eef72e9440b030cb701a6bb579ce31afaaee474308"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DynamicUtils.ets",
+      "bytes": 1061,
+      "sha256": "3a593982fe0b7c4d7c38612324aeec5e919de3ce2bfe902b82b2c59af373f9db"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FileChooserParamsFlutterApiImpl.ets",
+      "bytes": 1809,
+      "sha256": "19d5632ee70f8e1fa93c6e7e183285db1edfdbe7185300e63c5e29c8eb2f4994"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FlutterAssetManager.ets",
+      "bytes": 1219,
+      "sha256": "c0db6a2b13a2c1f8485b667ec64191d89cb095d2544272d14695a1be5530277d"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FlutterAssetManagerHostApiImpl.ets",
+      "bytes": 1224,
+      "sha256": "860e7b5d392365ef8c1440dda55df5df3e665a52ef94ef36081941c88a65c914"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FlutterWebViewFactory.ets",
+      "bytes": 1506,
+      "sha256": "e7458c41b6ac1c15c6ed625649d4d16ff36ba5f86e1341c108fd8a3da6f2f1cd"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/GeneratedOhosWebView.ets",
+      "bytes": 127619,
+      "sha256": "36a3dd33c712c67ffc8c78cbc07a5c93c8a4987f17d56370c41cd7b63bf05994"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/GeolocationPermissionsCallbackFlutterApiImpl.ets",
+      "bytes": 1238,
+      "sha256": "dd9a6ec5333e97f49b0e2ae2d8bb55b87781b99b25080de5f538517bc2081f21"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/GeolocationPermissionsCallbackHostApiImpl.ets",
+      "bytes": 1237,
+      "sha256": "7e9b1f4db7c018fa4cc7f576459b6d7620b3329a783905aa49c55b6887104738"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/HttpAuthHandlerFlutterApiImpl.ets",
+      "bytes": 1912,
+      "sha256": "b1884b9211d303967a9bf18bdb64293b3cd5b59e1f83b432e959aa92faa2fbf9"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/HttpAuthHandlerHostApiImpl.ets",
+      "bytes": 1879,
+      "sha256": "2a2cf1d9482b4d2c29fb4684a7a10fdc20543492d1a70cbd2301a011c861720d"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/InstanceManager.ets",
+      "bytes": 4112,
+      "sha256": "c82554897d71ab1a893526dfafc91a0001fa474c3f0a0aadb82a343eaa064dce"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/JavaScriptChannel.ets",
+      "bytes": 918,
+      "sha256": "493cc3d834a449457e165611868a1e6ddf6f718e78bc7682e0313ca26db93d80"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/JavaScriptChannelFlutterApiImpl.ets",
+      "bytes": 1401,
+      "sha256": "b574a1b2fcb2dd4387dcc7ad3ed4a2bf414e5da12b8dc73e48749f6a9acb8020"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/JavaScriptChannelHostApiImpl.ets",
+      "bytes": 2136,
+      "sha256": "63d221e5cb7eba904fa366e3a043610becde7b709a3023861e4640f81811b55a"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/OhosObjectHostApiImpl.ets",
+      "bytes": 839,
+      "sha256": "ccdcdad4bb4867a85c639c015f6f9b7921682a70ab29a395f64f51149bac9680"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/OhosWebView.ets",
+      "bytes": 6317,
+      "sha256": "7e467192e2b5a0b396ff0eb0b43c838926bdd9dc69907c0f594ab962e254292d"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/PermissionRequestFlutterApiImpl.ets",
+      "bytes": 1193,
+      "sha256": "968cfffb5f066c5080badf2af11e3ce889e7419e9d488da4af8e25d8dcd97155"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/PermissionRequestHostApiImpl.ets",
+      "bytes": 1214,
+      "sha256": "3487ec378672635cd90155fca553df49297521fc4004544bb9f5fe83747daee7"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/ViewFlutterApiImpl.ets",
+      "bytes": 1974,
+      "sha256": "7312698c7c82f795e24821fb6196ef1e5bfe9915637c0bb13b7a3036bf5a45d4"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebChromeClientFlutterApiImpl.ets",
+      "bytes": 6872,
+      "sha256": "3f6a6f5d59757331b58f21f28b89e401e8a710b73917a32af9f116029a550820"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebChromeClientHostApiImpl.ets",
+      "bytes": 10106,
+      "sha256": "b2a62feda54fba992c960f40795eaca820015aeb1539b071b34c27d96ec6d3bf"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebSettingsHostApiImpl.ets",
+      "bytes": 6559,
+      "sha256": "cd066f2a53d2c58c5bf3e1b8400774138f829b5c29edfef42fe346b381a39676"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebStorageHostApiImpl.ets",
+      "bytes": 731,
+      "sha256": "4dc706bfb2744c10da575cff72b5af7f31dc199e90da93c633f25c0913559680"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewClientFlutterApiImpl.ets",
+      "bytes": 6675,
+      "sha256": "655357a89b4841c928d76a00e791f48cee41bfa4638faa223665c60ab7489e0b"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewClientHostApiImpl.ets",
+      "bytes": 4431,
+      "sha256": "f797830c9d1e2e20f065c51c296fcd45435bb6814a4e7987e015214da0789932"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewFeatureHostApiImpl.ets",
+      "bytes": 862,
+      "sha256": "377c640fbcbef889f191986b52885246f5fc5740d01e83ba9c4daac24284302a"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewFlutterApiImpl.ets",
+      "bytes": 1603,
+      "sha256": "2f80261c4d494aee49dcbb4dba3a02fc81dfd4bfa440c28a383079104abc7818"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewFlutterPlugin.ets",
+      "bytes": 7127,
+      "sha256": "cbf01deb4aa642741d40e731b5d7f8badc2acddd2062eccdbf34f16648b6f009"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewHostApiImpl.ets",
+      "bytes": 28213,
+      "sha256": "728884e3d6580ca885aa410aa74ceeae8629d5e9047d81826a02162a4537e8ff"
+    },
+    {
+      "path": "ohos/src/main/module.json5",
+      "bytes": 120,
+      "sha256": "e98e278c1ae5452167a8fec33145eebcebdc614d89bda2cceec2126e94f8fbc9"
+    },
+    {
+      "path": "pubspec.yaml",
+      "bytes": 830,
+      "sha256": "447471e965053cb4f7cc1535e93aa66018edf910ecb64edc3a43b331e0ae9034"
+    },
+    {
+      "path": "test/legacy/surface_ohos_test.dart",
+      "bytes": 4063,
+      "sha256": "001c1706deaa8cc0bfbe2565f67997a4fb91432e751778a7284e242665188495"
+    },
+    {
+      "path": "test/legacy/webview_ohos_cookie_manager_test.dart",
+      "bytes": 1966,
+      "sha256": "1bb91e178df8d627af4a9f4578f82785480d232d027b2372b4799fa24bc66f43"
+    },
+    {
+      "path": "test/legacy/webview_ohos_cookie_manager_test.mocks.dart",
+      "bytes": 2674,
+      "sha256": "f3b566972fba5999eaf678f458a590f00627ea89bbc2b1df6319e80b6ea99522"
+    },
+    {
+      "path": "test/legacy/webview_ohos_widget_test.dart",
+      "bytes": 32375,
+      "sha256": "b1a45336e4dbf2635deb264a7fd88dd6d064b4e2838932b0b457ecec4db5d457"
+    },
+    {
+      "path": "test/legacy/webview_ohos_widget_test.mocks.dart",
+      "bytes": 30593,
+      "sha256": "9cbeb90dcd056671254a40761ce85ae0f1cf613a1f1d48b42faba478893ebc6c"
+    },
+    {
+      "path": "test/ohos_navigation_delegate_test.dart",
+      "bytes": 23933,
+      "sha256": "24585f341f893f2c537aafb75c1a3d567fe22cd032cfdf6879f76996f7493a85"
+    },
+    {
+      "path": "test/ohos_navigation_delegate_test.mocks.dart",
+      "bytes": 3800,
+      "sha256": "82c83c88f191e4f7a544fccb76b23ea4bafe154d73e66f8f0bde833f943cb65e"
+    },
+    {
+      "path": "test/ohos_pigeon_test_mocks.dart",
+      "bytes": 18540,
+      "sha256": "8921d03c3400be3bb570bef39632fa8c40ba9c70bb68ec569eac34c408c04592"
+    },
+    {
+      "path": "test/ohos_webview_controller_test.dart",
+      "bytes": 73828,
+      "sha256": "4dbf7295d82576b5a0d066f21bd9c5b093a146000fc8ac242694411241162306"
+    },
+    {
+      "path": "test/ohos_webview_controller_test.mocks.dart",
+      "bytes": 70077,
+      "sha256": "74b2379c2c856c939066483a37d844280e18887a74028f29147c1ae0ecbc0ddc"
+    },
+    {
+      "path": "test/ohos_webview_cookie_manager_test.dart",
+      "bytes": 3749,
+      "sha256": "76846417dbc0940f01e51296d96c3eafde1b8faf1a18bae5ed0849e3115a0aac"
+    },
+    {
+      "path": "test/ohos_webview_cookie_manager_test.mocks.dart",
+      "bytes": 19689,
+      "sha256": "2fae6ac19dfb0f6683178598b569805f53609b16faa9ed384edc9c0e72ab197e"
+    }
+  ],
+  "after": [
+    {
+      "path": ".gitignore",
+      "bytes": 742,
+      "sha256": "3b416f04addb7dbcb858b91457043c7a6dee42adb058ff1bcf718414a3d77ff1"
+    },
+    {
+      "path": "AUTHORS",
+      "bytes": 2561,
+      "sha256": "fb4eeda7b8c6cad9746f4ff4269f41da4b0197bf45c4782ca44f815fc0f9df23"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 8711,
+      "sha256": "071985a40bc0c5defdca5069f8d1d3a36973c505ff13f29e753d0a2059bce555"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1520,
+      "sha256": "f04955f34f0906f51d5a7665a90f9c02489e321fcf8b040f3146f6d99119c0fb"
+    },
+    {
+      "path": "README.en.md",
+      "bytes": 41794,
+      "sha256": "86787a2589c430fc1dd261e74d90ad35d5e049030c3ca054ff62eac57eef6ab4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 39872,
+      "sha256": "fb446f6d0d3b927aa996d3174d2875ccb5bee1b281c1d1eb1c6902fb9c014d3b"
+    },
+    {
+      "path": "example/.gitignore",
+      "bytes": 701,
+      "sha256": "63c8760d93c6f8c4298506f86255aa29d47cc91a009b33c5e8092b3ea5bef86a"
+    },
+    {
+      "path": "example/README.md",
+      "bytes": 563,
+      "sha256": "1a4a664c3e1c6e14fc22317fbd8e58257e13fd5a2d4c0ab03d79d1c9924d8b42"
+    },
+    {
+      "path": "example/assets/sample_audio.ogg",
+      "bytes": 36870,
+      "sha256": "cfd1f4e97a166c3523fba697e44dac65e72c3ce23354fd9ecb8c2b8a2717bde4"
+    },
+    {
+      "path": "example/assets/sample_video.mp4",
+      "bytes": 1053651,
+      "sha256": "ce4bfdc8fda0c1a3393dbb6850de2bee1f44e9be6839a377499009dde493a1f8"
+    },
+    {
+      "path": "example/assets/www/index.html",
+      "bytes": 549,
+      "sha256": "ec7927ca5e77a2ffc52216a3b99b701ae85acc63918ebb68689ed9f31f5ced7c"
+    },
+    {
+      "path": "example/assets/www/styles/style.css",
+      "bytes": 23,
+      "sha256": "a53baa4b81925f2cd104dffd362390e979811b7793c8a577ada9270d0a9d5f07"
+    },
+    {
+      "path": "example/assets/www/video.html",
+      "bytes": 265,
+      "sha256": "f857ad39b8d83d12010b15237f38ff0b73d2e2ee26190fdeac86aa65bb900fd9"
+    },
+    {
+      "path": "example/integration_test/webview_flutter_test.dart",
+      "bytes": 64685,
+      "sha256": "1cd4ccd0883418c4b880d264a47d05cb4f7306a6f3dc60a22511386e02121d8a"
+    },
+    {
+      "path": "example/integration_test/webview_flutter_test_legacy.dart",
+      "bytes": 60509,
+      "sha256": "cfbf3011f19d3fd4dff35a4741b04345474a158f44da2e8e1eb0ac1b61e2ce49"
+    },
+    {
+      "path": "example/lib/legacy/navigation_decision.dart",
+      "bytes": 339,
+      "sha256": "6fa611542cfcc78ad264aa28b95d71f4c79bd9523046d626cca3b1cc77569888"
+    },
+    {
+      "path": "example/lib/legacy/navigation_request.dart",
+      "bytes": 621,
+      "sha256": "f46640a77b466fe460a2f3a6344f18143c69a8897a80c6f9a51957a49fbc61d6"
+    },
+    {
+      "path": "example/lib/legacy/web_view.dart",
+      "bytes": 25606,
+      "sha256": "b0d6e9a5dd9c0a743c69ce6cb6f80d23a6983cfdc3c115a806ed2cb9be3752d6"
+    },
+    {
+      "path": "example/lib/main.dart",
+      "bytes": 27048,
+      "sha256": "e71e52d0a98a139745b284f83871510a361b620306fd5646e005b0639b6f4d3c"
+    },
+    {
+      "path": "example/lib/readme_excerpts.dart",
+      "bytes": 1658,
+      "sha256": "c420a8b8fe111a2274ea202746a79195f6f2756c14ee8a6c8738693488d0ea4a"
+    },
+    {
+      "path": "example/ohos/.gitignore",
+      "bytes": 147,
+      "sha256": "983b5ff2ac763579440a43df5916456319e6068363b7478b8ae7ba95af7d8cda"
+    },
+    {
+      "path": "example/ohos/AppScope/app.json5",
+      "bytes": 216,
+      "sha256": "9400a12a05e29f5cf782fb82aec4e644549b7ebfd3ba469d6ec3562bede2bd60"
+    },
+    {
+      "path": "example/ohos/AppScope/resources/base/element/string.json",
+      "bytes": 98,
+      "sha256": "d08696e49f73afdb865ac805820b42eaedc358dc74f9b36478765dc2e27f4c08"
+    },
+    {
+      "path": "example/ohos/AppScope/resources/base/media/app_icon.png",
+      "bytes": 6790,
+      "sha256": "53ce1f45f81705a84f05aa0d6956a64180d1fd6984a79b7a784f3931a311bd6f"
+    },
+    {
+      "path": "example/ohos/build-profile.json5",
+      "bytes": 612,
+      "sha256": "9f49640fe9d451b1de6e8950621a4fe0cbd1396a49d34853cad111989db70885"
+    },
+    {
+      "path": "example/ohos/entry/.gitignore",
+      "bytes": 105,
+      "sha256": "e0d74c68fc25422e0d9fc82a57cdd4276f83c47857415ee181c7127a460b0f4f"
+    },
+    {
+      "path": "example/ohos/entry/build-profile.json5",
+      "bytes": 179,
+      "sha256": "dfd3a7e0a10144f5baa05e5fe295780e21f67f2e594af79683e4efe9ef35ce64"
+    },
+    {
+      "path": "example/ohos/entry/hvigorfile.ts",
+      "bytes": 160,
+      "sha256": "26740709d4d8e042a5d4239d81a5f884b96f410cf29ab1b94d8fc826948e8594"
+    },
+    {
+      "path": "example/ohos/entry/oh-package.json5",
+      "bytes": 311,
+      "sha256": "b315284ca729b0d500eb53e7b701c0034e4c37f6f7e44ddc6a0d46e90fd26723"
+    },
+    {
+      "path": "example/ohos/entry/src/main/ets/entryability/EntryAbility.ets",
+      "bytes": 1233,
+      "sha256": "8de08d7dc76f11633b08b682c7954d229f9cf9a9d069f53a0fb9ca4ba5e49c5b"
+    },
+    {
+      "path": "example/ohos/entry/src/main/ets/pages/Index.ets",
+      "bytes": 1154,
+      "sha256": "1dde8c792ca6f280d13054c963e23ae37c2230bc9d161a5c4d795f52d0e8bfe7"
+    },
+    {
+      "path": "example/ohos/entry/src/main/module.json5",
+      "bytes": 1152,
+      "sha256": "4b561c3a636451b1b2c0661395d686058da19f71e8d68a472f31064ff436a926"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/element/color.json",
+      "bytes": 98,
+      "sha256": "4e028f6e8a847f8a98cfee6d37309def0e7e2e7290041d89e22ba3ac38a802b8"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/element/string.json",
+      "bytes": 247,
+      "sha256": "81bbf40885bba06ac0693ce6de7a48cff51c0a01ff6c00cdb32ecda53709e3f3"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/media/icon.png",
+      "bytes": 6790,
+      "sha256": "53ce1f45f81705a84f05aa0d6956a64180d1fd6984a79b7a784f3931a311bd6f"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/base/profile/main_pages.json",
+      "bytes": 37,
+      "sha256": "f21984fb1d5096f0db41314da0bb94c573e7ad018e5afae3044f8d5ff71b0bfc"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/en_US/element/string.json",
+      "bytes": 247,
+      "sha256": "81bbf40885bba06ac0693ce6de7a48cff51c0a01ff6c00cdb32ecda53709e3f3"
+    },
+    {
+      "path": "example/ohos/entry/src/main/resources/zh_CN/element/string.json",
+      "bytes": 251,
+      "sha256": "ac5636b431f9736fcb0da550bcb3d29132748c9ebfbde6c0a37b8358b1f9905c"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/test/Ability.test.ets",
+      "bytes": 2381,
+      "sha256": "98f70acf2b87d9a02a6a4210a41254ba126352b9eaf985b8bc658069f288e3db"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/test/List.test.ets",
+      "bytes": 734,
+      "sha256": "a1d3d27fde19d89ad2ba13a763915635f2ad38699ad6b9f1f9e7ef227d3f2112"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/testability/TestAbility.ets",
+      "bytes": 2702,
+      "sha256": "f7085c3c22e09d2ba29474042c1513b23241f6f075ed8d847d34c776a0469814"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/testability/pages/Index.ets",
+      "bytes": 1472,
+      "sha256": "b23f0a2b6f20c0776ddfcd80d77a1ad2301dd30dcbcc73131e38c9357aad526d"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ts",
+      "bytes": 2756,
+      "sha256": "a88635324e267b71cdaded7f0fe4f9158ebf0b0d6e5f86d7e32db614f73a8f64"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/module.json5",
+      "bytes": 890,
+      "sha256": "0fa8a722b437cc8db56a293e26b79f874a9c463673eca4bdbdf67fc30dc44697"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/element/color.json",
+      "bytes": 98,
+      "sha256": "4e028f6e8a847f8a98cfee6d37309def0e7e2e7290041d89e22ba3ac38a802b8"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/element/string.json",
+      "bytes": 266,
+      "sha256": "c07887e906a8d59a1993864838cde736aa24ea43ed83733a48a2afb94c840a58"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/media/icon.png",
+      "bytes": 6790,
+      "sha256": "53ce1f45f81705a84f05aa0d6956a64180d1fd6984a79b7a784f3931a311bd6f"
+    },
+    {
+      "path": "example/ohos/entry/src/ohosTest/resources/base/profile/test_pages.json",
+      "bytes": 49,
+      "sha256": "6970ad4ff561e90f9a1ca9a86176284c6037add2641b7a09782176080c949500"
+    },
+    {
+      "path": "example/ohos/hvigor/hvigor-config.json5",
+      "bytes": 54,
+      "sha256": "e45266a44bb5f0d5300a54bc0110459050a292124915261b365389c1ab3fec07"
+    },
+    {
+      "path": "example/ohos/hvigorfile.ts",
+      "bytes": 159,
+      "sha256": "8f6249eacb16555aa8466f45103e7e8a62ed1a01ad203055c4ce6221f9af9c56"
+    },
+    {
+      "path": "example/ohos/oh-package.json5",
+      "bytes": 444,
+      "sha256": "f11d09488b0044f99bd0dc69e889a2a87652c5482e4d497e38cdb6b2fbbb9be6"
+    },
+    {
+      "path": "example/pubspec.yaml",
+      "bytes": 1319,
+      "sha256": "ae461df217db9069dd21dae1dc0afacb806fcfbbc651b2b33ca87c1961ba3aeb"
+    },
+    {
+      "path": "example/test_driver/integration_test.dart",
+      "bytes": 257,
+      "sha256": "932e959159a347823f8caeedca09dc955a94d11ae2a965e6381f9d48542c34b8"
+    },
+    {
+      "path": "lib/src/instance_manager.dart",
+      "bytes": 7642,
+      "sha256": "4e4fc2c4a733420ef538dfd3c407d7ff8ca642f96cfc7d33b0130ef5f35f8a70"
+    },
+    {
+      "path": "lib/src/legacy/webview_ohos.dart",
+      "bytes": 3344,
+      "sha256": "979b4b8c59b084e6d640ccb8367c235ec49f7bff8b422971a8d28e999c5ec60d"
+    },
+    {
+      "path": "lib/src/legacy/webview_ohos_cookie_manager.dart",
+      "bytes": 1589,
+      "sha256": "d0d2df5b3c5f803080da9b9c0340886cb7c668f409eaeca45545f85717a0ab9b"
+    },
+    {
+      "path": "lib/src/legacy/webview_ohos_widget.dart",
+      "bytes": 21862,
+      "sha256": "f83b2ce9640be098fe19fa9708321b9ea7eba77e9a63ba321d0751f78a417c43"
+    },
+    {
+      "path": "lib/src/legacy/webview_surface_ohos.dart",
+      "bytes": 4665,
+      "sha256": "f2c90723ef321f5223068b451702b33d45f9009c714407517865e941b0172034"
+    },
+    {
+      "path": "lib/src/ohos_proxy.dart",
+      "bytes": 5361,
+      "sha256": "5778be5a7272ef651006a2f15da5cd607412cca5255ac1afaaa6f8af18af869f"
+    },
+    {
+      "path": "lib/src/ohos_ssl_auth_error.dart",
+      "bytes": 1600,
+      "sha256": "a77ef50dcfd897ce25f39199be2826b7ead9f1500425913f3997789554831144"
+    },
+    {
+      "path": "lib/src/ohos_webview.dart",
+      "bytes": 60174,
+      "sha256": "212414fb1b2214209ade472c1566f702512aaea7b155f5606c10be36ff4921cf"
+    },
+    {
+      "path": "lib/src/ohos_webview.g.dart",
+      "bytes": 131642,
+      "sha256": "12943ddd0ba1ba730fd57e525df6a848b359da37c263c22c0fe5be51575ea51c"
+    },
+    {
+      "path": "lib/src/ohos_webview_api_impls.dart",
+      "bytes": 54061,
+      "sha256": "4b0bb8270c97b1ca91bed83ccb1a9be377c83f659a402435f1e3e1e74e5868ee"
+    },
+    {
+      "path": "lib/src/ohos_webview_constants.dart",
+      "bytes": 334,
+      "sha256": "140d5a96192de42afb2abae364209b2656f2e9919c9e20fb27378bee1cce94b0"
+    },
+    {
+      "path": "lib/src/ohos_webview_controller.dart",
+      "bytes": 60916,
+      "sha256": "0948b089fbf6e9f0d1c018d81b452743e2c07971f8c2f119dc46c90a361b7fc2"
+    },
+    {
+      "path": "lib/src/ohos_webview_cookie_manager.dart",
+      "bytes": 3521,
+      "sha256": "52483a48e5e304b51a42acb357c42a64c51f2827eb4d8875b95f9c8efc95eb13"
+    },
+    {
+      "path": "lib/src/ohos_webview_platform.dart",
+      "bytes": 1287,
+      "sha256": "4d05e459c6c6edf744a2ad86dcdbfa49b1386ba4d9319c60669436280c43e8ef"
+    },
+    {
+      "path": "lib/src/platform_views_service_proxy.dart",
+      "bytes": 1664,
+      "sha256": "fe5df84c57024b1a04e23683360c6de82e6add9b53292694d1440796650583fb"
+    },
+    {
+      "path": "lib/src/weak_reference_utils.dart",
+      "bytes": 1081,
+      "sha256": "7f459d2938a24d2603c82a24e9e437db33631fd70f687496ae704ad172ec0650"
+    },
+    {
+      "path": "lib/src/webview_flutter_ohos_legacy.dart",
+      "bytes": 271,
+      "sha256": "7fe56d891f9b43d7dc8bfce2993c08b4f4e3e56cf271d02ce1e2643fb8216e0c"
+    },
+    {
+      "path": "lib/webview_flutter_ohos.dart",
+      "bytes": 335,
+      "sha256": "b07c43dca98a20f629e82a2288b8fef52a813e3b0903499539ef8377d7fbf157"
+    },
+    {
+      "path": "ohos/.gitignore",
+      "bytes": 255,
+      "sha256": "0d60d2a19451b925373fbbb0a5792a9a0ac3b54ab983cbb66236548e14fd2f40"
+    },
+    {
+      "path": "ohos/Index.ets",
+      "bytes": 146,
+      "sha256": "5cefaf42f10b797f804df1042d868482c598ba814127b2974ae6b97515cb9fa5"
+    },
+    {
+      "path": "ohos/build-profile.json5",
+      "bytes": 109,
+      "sha256": "2fce80329ac6b6f805f8fd9640031fb67739de2e4e7362c0816e870cdfe189d3"
+    },
+    {
+      "path": "ohos/consumer-rules.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ohos/hvigorfile.ts",
+      "bytes": 234,
+      "sha256": "43c1a7c94d40249bcb21cd82de37b998785adc1b1119230b7bfc1b421d1a2538"
+    },
+    {
+      "path": "ohos/obfuscation-rules.txt",
+      "bytes": 892,
+      "sha256": "f88a1784452ae00f3c37e2140635e63d822f16623835443d0a536b5aab12f87c"
+    },
+    {
+      "path": "ohos/oh-package.json5",
+      "bytes": 260,
+      "sha256": "568477ed0a792a90db7f58aa59e0ad8e0a2fad247f5bf528f0980acd1fbae296"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/CookieManagerHostApiImpl.ets",
+      "bytes": 1960,
+      "sha256": "4288ef6db367e5c0eedb010c8c77a26fdf1c63aa9e5ce48179107e2a2b764d61"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/CustomViewCallbackFlutterApiImpl.ets",
+      "bytes": 1242,
+      "sha256": "4c2a51a247a3978b3f47ac72b0f688635202085dddfb9a8bc8650c762e44753a"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/CustomViewCallbackHostApiImpl.ets",
+      "bytes": 1464,
+      "sha256": "15a2264d5dd5c625776153abeae789c98b32b4842f2fc483d6d03a8305bc7dc0"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DisplayListenerProxy.ets",
+      "bytes": 2242,
+      "sha256": "b1c54faec71783ee6b7a9b72c59d4ec555598a5fce70d420159050857d329de3"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DownloadListenerFlutterApiImpl.ets",
+      "bytes": 1762,
+      "sha256": "ff94be9a438ece2ee6b17bf91fe4c5824b8e07f7d3635841de4145f59ff0ac5e"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DownloadListenerHostApiImpl.ets",
+      "bytes": 2246,
+      "sha256": "da1e9637621925dbb1d411eef72e9440b030cb701a6bb579ce31afaaee474308"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/DynamicUtils.ets",
+      "bytes": 1061,
+      "sha256": "3a593982fe0b7c4d7c38612324aeec5e919de3ce2bfe902b82b2c59af373f9db"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FileChooserParamsFlutterApiImpl.ets",
+      "bytes": 1809,
+      "sha256": "19d5632ee70f8e1fa93c6e7e183285db1edfdbe7185300e63c5e29c8eb2f4994"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FlutterAssetManager.ets",
+      "bytes": 1219,
+      "sha256": "c0db6a2b13a2c1f8485b667ec64191d89cb095d2544272d14695a1be5530277d"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FlutterAssetManagerHostApiImpl.ets",
+      "bytes": 1224,
+      "sha256": "860e7b5d392365ef8c1440dda55df5df3e665a52ef94ef36081941c88a65c914"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/FlutterWebViewFactory.ets",
+      "bytes": 1506,
+      "sha256": "e7458c41b6ac1c15c6ed625649d4d16ff36ba5f86e1341c108fd8a3da6f2f1cd"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/GeneratedOhosWebView.ets",
+      "bytes": 127619,
+      "sha256": "36a3dd33c712c67ffc8c78cbc07a5c93c8a4987f17d56370c41cd7b63bf05994"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/GeolocationPermissionsCallbackFlutterApiImpl.ets",
+      "bytes": 1238,
+      "sha256": "dd9a6ec5333e97f49b0e2ae2d8bb55b87781b99b25080de5f538517bc2081f21"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/GeolocationPermissionsCallbackHostApiImpl.ets",
+      "bytes": 1237,
+      "sha256": "7e9b1f4db7c018fa4cc7f576459b6d7620b3329a783905aa49c55b6887104738"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/HttpAuthHandlerFlutterApiImpl.ets",
+      "bytes": 1912,
+      "sha256": "b1884b9211d303967a9bf18bdb64293b3cd5b59e1f83b432e959aa92faa2fbf9"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/HttpAuthHandlerHostApiImpl.ets",
+      "bytes": 1879,
+      "sha256": "2a2cf1d9482b4d2c29fb4684a7a10fdc20543492d1a70cbd2301a011c861720d"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/InstanceManager.ets",
+      "bytes": 4112,
+      "sha256": "c82554897d71ab1a893526dfafc91a0001fa474c3f0a0aadb82a343eaa064dce"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/JavaScriptChannel.ets",
+      "bytes": 918,
+      "sha256": "493cc3d834a449457e165611868a1e6ddf6f718e78bc7682e0313ca26db93d80"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/JavaScriptChannelFlutterApiImpl.ets",
+      "bytes": 1401,
+      "sha256": "b574a1b2fcb2dd4387dcc7ad3ed4a2bf414e5da12b8dc73e48749f6a9acb8020"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/JavaScriptChannelHostApiImpl.ets",
+      "bytes": 2136,
+      "sha256": "63d221e5cb7eba904fa366e3a043610becde7b709a3023861e4640f81811b55a"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/OhosObjectHostApiImpl.ets",
+      "bytes": 839,
+      "sha256": "ccdcdad4bb4867a85c639c015f6f9b7921682a70ab29a395f64f51149bac9680"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/OhosWebView.ets",
+      "bytes": 6772,
+      "sha256": "7afe4db6916a52fc7171cf042891426e441f212632d503d514873b496987f6a8"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/PermissionRequestFlutterApiImpl.ets",
+      "bytes": 1193,
+      "sha256": "968cfffb5f066c5080badf2af11e3ce889e7419e9d488da4af8e25d8dcd97155"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/PermissionRequestHostApiImpl.ets",
+      "bytes": 1214,
+      "sha256": "3487ec378672635cd90155fca553df49297521fc4004544bb9f5fe83747daee7"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/ViewFlutterApiImpl.ets",
+      "bytes": 1974,
+      "sha256": "7312698c7c82f795e24821fb6196ef1e5bfe9915637c0bb13b7a3036bf5a45d4"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebChromeClientFlutterApiImpl.ets",
+      "bytes": 6872,
+      "sha256": "3f6a6f5d59757331b58f21f28b89e401e8a710b73917a32af9f116029a550820"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebChromeClientHostApiImpl.ets",
+      "bytes": 10106,
+      "sha256": "b2a62feda54fba992c960f40795eaca820015aeb1539b071b34c27d96ec6d3bf"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebSettingsHostApiImpl.ets",
+      "bytes": 6559,
+      "sha256": "cd066f2a53d2c58c5bf3e1b8400774138f829b5c29edfef42fe346b381a39676"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebStorageHostApiImpl.ets",
+      "bytes": 731,
+      "sha256": "4dc706bfb2744c10da575cff72b5af7f31dc199e90da93c633f25c0913559680"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewClientFlutterApiImpl.ets",
+      "bytes": 6675,
+      "sha256": "655357a89b4841c928d76a00e791f48cee41bfa4638faa223665c60ab7489e0b"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewClientHostApiImpl.ets",
+      "bytes": 4431,
+      "sha256": "f797830c9d1e2e20f065c51c296fcd45435bb6814a4e7987e015214da0789932"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewFeatureHostApiImpl.ets",
+      "bytes": 862,
+      "sha256": "377c640fbcbef889f191986b52885246f5fc5740d01e83ba9c4daac24284302a"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewFlutterApiImpl.ets",
+      "bytes": 1603,
+      "sha256": "2f80261c4d494aee49dcbb4dba3a02fc81dfd4bfa440c28a383079104abc7818"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewFlutterPlugin.ets",
+      "bytes": 7127,
+      "sha256": "cbf01deb4aa642741d40e731b5d7f8badc2acddd2062eccdbf34f16648b6f009"
+    },
+    {
+      "path": "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewHostApiImpl.ets",
+      "bytes": 29038,
+      "sha256": "9e3e082b6fda688100d440419c2c8464dd1cdb88fb1032810b9a684820095ffd"
+    },
+    {
+      "path": "ohos/src/main/module.json5",
+      "bytes": 120,
+      "sha256": "e98e278c1ae5452167a8fec33145eebcebdc614d89bda2cceec2126e94f8fbc9"
+    },
+    {
+      "path": "pubspec.yaml",
+      "bytes": 830,
+      "sha256": "447471e965053cb4f7cc1535e93aa66018edf910ecb64edc3a43b331e0ae9034"
+    },
+    {
+      "path": "test/legacy/surface_ohos_test.dart",
+      "bytes": 4063,
+      "sha256": "001c1706deaa8cc0bfbe2565f67997a4fb91432e751778a7284e242665188495"
+    },
+    {
+      "path": "test/legacy/webview_ohos_cookie_manager_test.dart",
+      "bytes": 1966,
+      "sha256": "1bb91e178df8d627af4a9f4578f82785480d232d027b2372b4799fa24bc66f43"
+    },
+    {
+      "path": "test/legacy/webview_ohos_cookie_manager_test.mocks.dart",
+      "bytes": 2674,
+      "sha256": "f3b566972fba5999eaf678f458a590f00627ea89bbc2b1df6319e80b6ea99522"
+    },
+    {
+      "path": "test/legacy/webview_ohos_widget_test.dart",
+      "bytes": 32375,
+      "sha256": "b1a45336e4dbf2635deb264a7fd88dd6d064b4e2838932b0b457ecec4db5d457"
+    },
+    {
+      "path": "test/legacy/webview_ohos_widget_test.mocks.dart",
+      "bytes": 30593,
+      "sha256": "9cbeb90dcd056671254a40761ce85ae0f1cf613a1f1d48b42faba478893ebc6c"
+    },
+    {
+      "path": "test/ohos_navigation_delegate_test.dart",
+      "bytes": 23933,
+      "sha256": "24585f341f893f2c537aafb75c1a3d567fe22cd032cfdf6879f76996f7493a85"
+    },
+    {
+      "path": "test/ohos_navigation_delegate_test.mocks.dart",
+      "bytes": 3800,
+      "sha256": "82c83c88f191e4f7a544fccb76b23ea4bafe154d73e66f8f0bde833f943cb65e"
+    },
+    {
+      "path": "test/ohos_pigeon_test_mocks.dart",
+      "bytes": 18540,
+      "sha256": "8921d03c3400be3bb570bef39632fa8c40ba9c70bb68ec569eac34c408c04592"
+    },
+    {
+      "path": "test/ohos_webview_controller_test.dart",
+      "bytes": 73828,
+      "sha256": "4dbf7295d82576b5a0d066f21bd9c5b093a146000fc8ac242694411241162306"
+    },
+    {
+      "path": "test/ohos_webview_controller_test.mocks.dart",
+      "bytes": 70077,
+      "sha256": "74b2379c2c856c939066483a37d844280e18887a74028f29147c1ae0ecbc0ddc"
+    },
+    {
+      "path": "test/ohos_webview_cookie_manager_test.dart",
+      "bytes": 3749,
+      "sha256": "76846417dbc0940f01e51296d96c3eafde1b8faf1a18bae5ed0849e3115a0aac"
+    },
+    {
+      "path": "test/ohos_webview_cookie_manager_test.mocks.dart",
+      "bytes": 19689,
+      "sha256": "2fae6ac19dfb0f6683178598b569805f53609b16faa9ed384edc9c0e72ab197e"
+    }
+  ],
+  "changedFiles": [
+    "ohos/src/main/ets/io.flutter.plugins/webview_flutter/OhosWebView.ets",
+    "ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewHostApiImpl.ets"
+  ],
+  "status": "PREPARED_ONLY; compiler and device results are separate"
+}

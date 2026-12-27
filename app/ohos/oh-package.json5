@@ -1,0 +1,22 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "dsh_app",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.6"
+  },
+  "overrides": {
+    "file_picker": "file:../../../../../DSHOS/build/pub-cache/git/file_picker-df21dc2be4b7ab46322c16248e2de349709a08bb/ohos",
+    "image_picker_ohos": "file:../../../../../DSHOS/build/pub-cache/git/flutter_packages-1af98579e1a95d4fca19e422d26f5b6856ac38ba/packages/image_picker/image_picker_ohos/ohos",
+    "path_provider": "file:../../../../../DSHOS/build/pub-cache/git/path_provider-3905829ce2fe2cd51e8439512b3db7993521c371/ohos",
+    "shared_preferences": "file:../../../../../DSHOS/build/pub-cache/git/shared_preferences-a4a1076e9549b7e9b9a3345b6566938bf7942808/ohos",
+    "url_launcher_ohos": "file:../../../../../DSHOS/build/pub-cache/git/flutter_packages-ae4494a78db5a9e0fe760b0eba9231605ae45716/packages/url_launcher/url_launcher_ohos/ohos",
+    "webview_flutter_ohos": "file:./vendor/forks/webview_flutter_ohos/package/ohos",
+    "@ohos/flutter_ohos": "file:./har/flutter.har"
+  }
+}
