@@ -47,8 +47,8 @@ class LiquidGlassSwitch extends StatefulWidget {
     super.key,
     required this.value,
     required this.onChanged,
-    this.width = 100,
-    this.height = 44,
+    this.width = 68,
+    this.height = 31,
     this.semanticLabel,
   });
 
@@ -164,28 +164,47 @@ class _LiquidGlassSwitchState extends State<LiquidGlassSwitch> with TickerProvid
           onTap: enabled ? _toggle : null,
           child: Opacity(
             opacity: enabled ? 1 : 0.5,
-            child: SizedBox(
-              width: widget.width,
-              height: widget.height,
-              child: AnimatedBuilder(
-                animation: Listenable.merge([_ambient, _motion]),
-                builder: (context, _) {
-                  final t = _reduce ? 0.37 : _ambient.value * 6.0;
-                  final pos = _currentPosition();
-                  final on = pos.clamp(0.0, 1.0).toDouble();
-                  return ClipRRect(
-                    borderRadius: BorderRadius.circular(widget.height / 2),
-                    child: CustomPaint(
-                      painter: _LiquidGlassSwitchPainter(
-                        pos: pos,
-                        on: on,
-                        t: t,
-                        shader: _shader,
-                        dpr: MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0,
-                      ),
+            // 晨雾精简：只要玻璃胶囊本身。原先 100×44 的「深空窗口」在 84×38
+            // 胶囊四周留了 8px 的边，用户要求去掉；现在裁剪到胶囊边缘并把
+            // 整个 100×44 场景缩到 68×31。几何仍按 100×44 绘制（shader 常数不变）。
+            child: RepaintBoundary(
+              child: SizedBox(
+                width: widget.width,
+                height: widget.height,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(widget.height / 2),
+                  child: OverflowBox(
+                    minWidth: 100,
+                    maxWidth: 100,
+                    minHeight: 44,
+                    maxHeight: 44,
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge([_ambient, _motion]),
+                      builder: (context, _) {
+                        final t = _reduce ? 0.37 : _ambient.value * 6.0;
+                        final pos = _currentPosition();
+                        final on = pos.clamp(0.0, 1.0).toDouble();
+                        return Transform.scale(
+                          scale: widget.width / 84,
+                          alignment: Alignment.center,
+                          child: SizedBox(
+                            width: 100,
+                            height: 44,
+                            child: CustomPaint(
+                              painter: _LiquidGlassSwitchPainter(
+                                pos: pos,
+                                on: on,
+                                t: t,
+                                shader: _shader,
+                                dpr: MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
+                  ),
+                ),
               ),
             ),
           ),

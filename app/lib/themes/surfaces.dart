@@ -257,21 +257,17 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         shadows: [BoxShadow(color: ink.withValues(alpha: 0.10), blurRadius: 32, offset: const Offset(0, 8))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.44),
+        fill: white.withValues(alpha: 0.50),
         fallbackFill: white.withValues(alpha: 0.80),
         hairline: ink.withValues(alpha: 0.10),
         rim: white.withValues(alpha: 0.92),
-        blurSigma: 14,
-        saturation: 1.28,
         shadows: [BoxShadow(color: ink.withValues(alpha: 0.06), blurRadius: 18, offset: const Offset(0, 4))],
       ),
       pill: GlassStyle(
-        fill: white.withValues(alpha: 0.40),
+        fill: white.withValues(alpha: 0.45),
         fallbackFill: white.withValues(alpha: 0.78),
         hairline: ink.withValues(alpha: 0.10),
         rim: white.withValues(alpha: 0.90),
-        blurSigma: 12,
-        saturation: 1.22,
       ),
     );
   }
@@ -316,21 +312,17 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
         shadows: [BoxShadow(color: black.withValues(alpha: 0.40), blurRadius: 32, offset: const Offset(0, 8))],
       ),
       card: GlassStyle(
-        fill: white.withValues(alpha: 0.07),
+        fill: white.withValues(alpha: 0.09),
         fallbackFill: white.withValues(alpha: 0.14),
         hairline: white.withValues(alpha: 0.13),
         rim: white.withValues(alpha: 0.16),
-        blurSigma: 14,
-        saturation: 1.2,
         shadows: [BoxShadow(color: black.withValues(alpha: 0.22), blurRadius: 18, offset: const Offset(0, 4))],
       ),
       pill: GlassStyle(
-        fill: white.withValues(alpha: 0.08),
+        fill: white.withValues(alpha: 0.09),
         fallbackFill: white.withValues(alpha: 0.15),
         hairline: white.withValues(alpha: 0.14),
         rim: white.withValues(alpha: 0.16),
-        blurSigma: 12,
-        saturation: 1.2,
       ),
     );
   }
