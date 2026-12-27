@@ -138,6 +138,8 @@ flutter:
   uses-material-design: true
 
   shaders:
+    # DSHOS 液态玻璃开关 (26-switch-glass, lib/ui/common/liquid_glass_switch.dart).
+    - shaders/fx/liquid_glass_switch.frag
     # The voice ring's edge lens (lib/ui/fx/voice_ring/refract.dart).
     - shaders/fx/voice_ring_refract.frag
     # Libraries.dev Metal's liquid-metal material (lib/ui/fx/metal/).

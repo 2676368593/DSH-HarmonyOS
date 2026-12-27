@@ -9,6 +9,7 @@ import '../common/app_sheet.dart';
 import '../common/list_page_row.dart' show ListPageRow;
 import '../common/overview_card.dart' show OverviewChevron;
 import '../common/segmented_pill.dart';
+import '../common/liquid_glass_switch.dart';
 
 export '../common/segmented_pill.dart' show PillSegment, SegmentedPill;
 import '../../l10n/l10n.dart';
@@ -285,7 +286,7 @@ class SettingsSwitchTile extends StatelessWidget {
         tint: tint,
         tinted: tinted,
         onTap: onChanged == null ? null : () => change(!value),
-        trailing: Switch.adaptive(value: value, onChanged: onChanged == null ? null : change),
+        trailing: LiquidGlassSwitch(value: value, onChanged: onChanged == null ? null : change),
       ),
     );
   }
