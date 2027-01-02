@@ -58,4 +58,5 @@
 - 静态分析：`dart analyze lib` → No issues found。
 - 真机构建（DevEco/hvigor debug）：BUILD SUCCESSFUL，安装到 HarmonyOS API 26 手机验证启动、图标、设置与开关实拍。
 - 测试说明：Windows 上 oh-flutter 的 `flutter_tester` 与 SDK kernel hash 不匹配，未能运行 Flutter widget 测试；旧 Material Switch 语义/像素断言未全量重跑。
-- 发布资产：只发布 `dshos-1.1.0-release-unsigned.hap` 与 `SHA256SUMS-1.1.0.txt`、`RELEASE-NOTES-1.1.0.md`；已签名包不上传。详见 Release 页面与 [RELEASE-PRIVACY.md](RELEASE-PRIVACY.md)。
+- AOT：macOS runner `OHOS compile` run `53278307954` 成功（提交 `4d72e7a8d9d86016b5059cf87e6fbf0c9a8a1bc9`）；`libapp.so` SHA-256 `C5F997FB575D25F0A1A53DBB6389B334F4CCE4CBBF95E63A1007AFE41461B40A`，与 release 包内逐字节一致。
+- 发布资产：只发布 `dshos-1.1.0-release-unsigned.hap`（192,410,234 B；SHA-256 `BD5EAC6BF50A95F6E88AB8E55A3448621620DC7F7337F391C0B699DD026654AC`）、`SHA256SUMS-1.1.0.txt`、`RELEASE-NOTES-1.1.0.md`；已签名包不上传。详见 [RELEASE-NOTES-1.1.0.md](RELEASE-NOTES-1.1.0.md) 与 [RELEASE-PRIVACY.md](RELEASE-PRIVACY.md)。
