@@ -28,6 +28,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'host_key_dialog.dart' show activateHost;
+import '../theme/dsh_icon.dart';
 
 /// The live camera that reports the text of a QR code. Tests swap in a
 /// stand-in (there is no camera there).
@@ -334,7 +335,7 @@ class _ScanStep extends ConsumerWidget {
         Center(
           child: TextButton.icon(
             onPressed: () => unawaited(_paste(context)),
-            icon: const Icon(AppIcons.paste, size: 18),
+            icon: const DshIcon(AppIcons.paste, size: 18),
             label: Text(l10n.remotePairPasteLink),
           ),
         ),
@@ -385,7 +386,7 @@ class _ConfirmStep extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Icon(AppIcons.computer, size: 22, color: theme.colorScheme.primary),
+                  DshIcon(AppIcons.computer, size: 22, color: theme.colorScheme.primary),
                   const SizedBox(width: 10),
                   Expanded(child: Text(l10n.remotePairConfirmTitle, style: theme.textTheme.titleMedium)),
                 ],
@@ -441,7 +442,7 @@ class _ConfirmStep extends ConsumerWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 1.5),
-                        child: Icon(
+                        child: DshIcon(
                           link!.relay != null ? AppIcons.pathRelay : AppIcons.pathLan,
                           size: 15,
                           color: link!.relay != null ? theme.colorScheme.primary : colors.textTertiary,
@@ -536,7 +537,7 @@ class _RelayTokenStepState extends ConsumerState<_RelayTokenStep> {
             children: [
               Row(
                 children: [
-                  Icon(AppIcons.lock, size: 20, color: theme.colorScheme.primary),
+                  DshIcon(AppIcons.lock, size: 20, color: theme.colorScheme.primary),
                   const SizedBox(width: 10),
                   Expanded(child: Text(l10n.computerPairRelayTokenTitle, style: theme.textTheme.titleMedium)),
                 ],
@@ -571,7 +572,7 @@ class _RelayTokenStepState extends ConsumerState<_RelayTokenStep> {
                   hintText: l10n.computerPairRelayTokenHint,
                   errorText: errorText,
                   suffixIcon: IconButton(
-                    icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 18),
+                    icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 18),
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),
                 ),
@@ -789,7 +790,7 @@ class _FailedStep extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Icon(AppIcons.warning, size: 20, color: colors.danger),
+                  DshIcon(AppIcons.warning, size: 20, color: colors.danger),
                   const SizedBox(width: 10),
                   Expanded(child: Text(l10n.remotePairFailedTitle, style: theme.textTheme.titleMedium)),
                 ],
@@ -937,7 +938,7 @@ class _CameraScannerState extends State<_CameraScanner> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(AppIcons.gallery, size: 16, color: Colors.white),
+                    const DshIcon(AppIcons.gallery, size: 16, color: Colors.white),
                     const SizedBox(width: 6),
                     Text(l10n.remotePairFromImage, style: const TextStyle(color: Colors.white, fontSize: 13)),
                   ],
@@ -1008,7 +1009,7 @@ class _SystemScannerState extends State<_SystemScanner> {
               FilledButton.icon(
                 onPressed: _scanning ? null : () => unawaited(_scan()),
                 style: FilledButton.styleFrom(minimumSize: const Size(168, 56), textStyle: theme.textTheme.titleMedium),
-                icon: const Icon(AppIcons.qrCode, size: 24),
+                icon: const DshIcon(AppIcons.qrCode, size: 24),
                 label: Text(l10n.remotePairSystemScan),
               ),
               const SizedBox(height: 16),
@@ -1044,7 +1045,7 @@ class _CameraUnavailable extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(AppIcons.qrCode, size: 36, color: colors.textTertiary),
+              DshIcon(AppIcons.qrCode, size: 36, color: colors.textTertiary),
               const SizedBox(height: 12),
               Text(
                 message,

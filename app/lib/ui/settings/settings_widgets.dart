@@ -16,6 +16,7 @@ import '../../l10n/l10n.dart';
 import '../theme/theme.dart';
 import 'index/spot_anchor.dart';
 import 'index/spots.dart';
+import '../theme/dsh_icon.dart';
 
 export 'index/spot_anchor.dart' show SpotAnchor, SpotKey;
 export 'index/spots.dart' show SettingSpot, SettingsIndex, SettingsPageId, Spots;
@@ -73,11 +74,65 @@ class SettingsIcon extends StatelessWidget {
     final colors = DshColors.of(context);
     final bg = danger ? colors.dangerContainer : colors.identity[tint % colors.identity.length];
     final fg = danger ? colors.onDangerContainer : colors.onIdentity[tint % colors.onIdentity.length];
-    return DecoratedBox(
-      decoration: ShapeDecoration(color: bg, shape: const CircleBorder()),
-      child: SizedBox.square(
-        dimension: SettingsMetrics.icon,
-        child: Icon(icon, size: SettingsMetrics.iconGlyph, color: fg),
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    // 晨雾玻璃托：保留身份色的半透明糖玻璃圆片（能透出下面的卡片），只加一圈
+    // 奶油高光边与轻微柔影；不再是实心糖霜硬币压住背景。几何严格 32×32。
+    return SizedBox.square(
+      dimension: SettingsMetrics.icon,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Colors.white.withValues(alpha: dark ? 0.20 : 0.62),
+              bg.withValues(alpha: dark ? 0.30 : 0.34),
+              Color.lerp(bg, fg, dark ? 0.06 : 0.12)!.withValues(alpha: dark ? 0.22 : 0.24),
+            ],
+            stops: const [0, 0.48, 1],
+          ),
+          border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.22 : 0.68), width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: Color.lerp(bg, fg, 0.4)!.withValues(alpha: dark ? 0.22 : 0.14),
+              blurRadius: 5,
+              offset: const Offset(0, 2),
+            ),
+            BoxShadow(
+              color: Colors.white.withValues(alpha: dark ? 0.14 : 0.42),
+              blurRadius: 1,
+              offset: const Offset(-0.5, -1),
+            ),
+          ],
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            // 左上角的一笔湿润高光，避免像扁平色块。
+            Positioned(
+              left: 6,
+              top: 4,
+              child: Transform.rotate(
+                angle: -0.35,
+                child: Container(
+                  width: 12,
+                  height: 4.5,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.white.withValues(alpha: dark ? 0.24 : 0.56),
+                        Colors.white.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            DshIcon(icon, size: SettingsMetrics.iconGlyph, color: fg),
+          ],
+        ),
       ),
     );
   }
@@ -96,7 +151,7 @@ class SettingsLineIcon extends StatelessWidget {
     final colors = DshColors.of(context);
     return SizedBox.square(
       dimension: SettingsMetrics.icon,
-      child: Icon(
+      child: DshIcon(
         icon,
         size: SettingsMetrics.lineGlyph,
         color: danger ? colors.danger : Theme.of(context).colorScheme.onSurfaceVariant,

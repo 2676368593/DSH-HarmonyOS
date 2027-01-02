@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 卡片的语气:决定标题图标的颜色和外圈细线。
 enum ChatCardTone {
@@ -89,7 +90,7 @@ class ChatCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: titleMaxLines > 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
                 children: [
-                  Icon(icon, size: 20, color: accent),
+                  DshIcon(icon, size: 20, color: accent),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -165,7 +166,7 @@ class ChatCardFooter extends StatelessWidget {
                   turns: iconTurns,
                   duration: AppMotion.of(context, AppMotion.collapse),
                   curve: AppMotion.collapseCurve,
-                  child: Icon(icon, size: 20, color: dsh.textTertiary),
+                  child: DshIcon(icon, size: 20, color: dsh.textTertiary),
                 ),
               ],
             ),

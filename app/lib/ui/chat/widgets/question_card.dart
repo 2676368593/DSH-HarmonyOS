@@ -13,6 +13,7 @@ import '../../theme/theme.dart';
 import '../render/markdown_body.dart';
 import 'chat_card.dart';
 import 'schedule_question_body.dart';
+import '../../theme/dsh_icon.dart';
 
 typedef QuestionResponder = Future<void> Function(UserQuestionRequest request, List<QuestionAnswer> answers);
 
@@ -321,7 +322,7 @@ class _QuestionBlock extends StatelessWidget {
                   turns: customOpen ? 0.125 : 0,
                   duration: AppMotion.of(context, AppMotion.standard),
                   curve: AppMotion.std,
-                  child: const Icon(AppIcons.add, size: 18),
+                  child: const DshIcon(AppIcons.add, size: 18),
                 ),
                 label: Text(l10n.chatCustomAnswer),
                 style: TextButton.styleFrom(
@@ -447,7 +448,7 @@ class _OptionRow extends StatelessWidget {
                     children: [
                       AnimatedSwitcher(
                         duration: duration,
-                        child: Icon(
+                        child: DshIcon(
                           icon,
                           key: ValueKey(selected),
                           size: 20,

@@ -50,6 +50,7 @@ import '../../wallpaper/wallpaper_preview_page.dart';
 import '../settings_widgets.dart';
 import 'appearance_page.dart' show PickerGrid;
 import 'launch_screen_section.dart' show LaunchScreenPicker;
+import '../../theme/dsh_icon.dart';
 
 /// The card's rows.
 class WallpaperSection extends ConsumerStatefulWidget {
@@ -538,7 +539,7 @@ class _CustomMini extends StatelessWidget {
       body = ColoredBox(
         color: scheme.surfaceContainerHigh,
         child: Center(
-          child: busy ? const SizedBox.shrink() : Icon(AppIcons.addImage, size: 24, color: scheme.onSurfaceVariant),
+          child: busy ? const SizedBox.shrink() : DshIcon(AppIcons.addImage, size: 24, color: scheme.onSurfaceVariant),
         ),
       );
     } else if (broken) {

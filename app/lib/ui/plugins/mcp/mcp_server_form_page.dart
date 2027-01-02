@@ -27,6 +27,7 @@ import '../connector_accounts.dart';
 import 'custom_mcp_errors.dart';
 import 'mcp_probe.dart';
 import 'mcp_server_advanced_page.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Names that hold a secret: their environment rows start out as secrets.
 final _secretName = RegExp('key|token|secret|passw|auth|credential|cookie', caseSensitive: false);
@@ -334,7 +335,7 @@ class _McpServerFormPageState extends ConsumerState<McpServerFormPage> {
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: idle ? () => probeMcpServer(context, client, existing.name) : null,
-                            icon: const Icon(AppIcons.testConnection, size: 18),
+                            icon: const DshIcon(AppIcons.testConnection, size: 18),
                             label: Text(l10n.connectorsProbe),
                           ),
                         ),
@@ -374,7 +375,7 @@ class _McpServerFormPageState extends ConsumerState<McpServerFormPage> {
                 child: TextButton.icon(
                   style: TextButton.styleFrom(foregroundColor: colors.danger),
                   onPressed: busy ? null : _delete,
-                  icon: const Icon(AppIcons.delete, size: 19),
+                  icon: const DshIcon(AppIcons.delete, size: 19),
                   label: Text(l10n.mcpDelete),
                 ),
               ),
@@ -551,7 +552,7 @@ class _McpServerFormPageState extends ConsumerState<McpServerFormPage> {
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
                   onPressed: busy ? null : () => _editRows(() => _args.add(TextEditingController())),
-                  icon: const Icon(AppIcons.add, size: 18),
+                  icon: const DshIcon(AppIcons.add, size: 18),
                   label: Text(l10n.mcpArgAdd),
                 ),
               ),
@@ -668,7 +669,7 @@ class _PairSection extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
                   onPressed: busy ? null : () => onChanged(() => pairs.add(newPair())),
-                  icon: const Icon(AppIcons.add, size: 18),
+                  icon: const DshIcon(AppIcons.add, size: 18),
                   label: Text(addLabel),
                 ),
               ),
@@ -703,7 +704,7 @@ class _SecretToggle extends StatelessWidget {
           textStyle: Theme.of(context).textTheme.labelMedium,
         ),
         onPressed: onChanged == null ? null : () => onChanged!(!on),
-        icon: Icon(on ? AppIcons.lockActive : AppIcons.lock, size: 15),
+        icon: DshIcon(on ? AppIcons.lockActive : AppIcons.lock, size: 15),
         label: Text(context.l10n.mcpRowSecret),
       ),
     );
@@ -765,7 +766,7 @@ class _SecretFieldState extends State<_SecretField> {
         suffixIcon: secret
             ? IconButton(
                 tooltip: _obscure ? l10n.engineFieldShow : l10n.commonHide,
-                icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                 onPressed: () => setState(() => _obscure = !_obscure),
               )
             : null,

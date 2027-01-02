@@ -25,6 +25,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../agent_sign_in_page.dart' show AgentRowSpinner;
 import 'channel_bits.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The agent's own sign-in, always first and never hidden by a channel: its
 /// real state, the check when new chats use it, 「登录」 when it needs one.
@@ -144,7 +145,7 @@ class ChannelRow extends StatelessWidget {
                 tooltip: l10n.channelActions,
                 visualDensity: VisualDensity.compact,
                 color: colors.textTertiary,
-                icon: const Icon(AppIcons.more, size: 20),
+                icon: const DshIcon(AppIcons.more, size: 20),
                 onPressed: onMore,
               ),
               const SizedBox(width: 4),

@@ -10,6 +10,7 @@ import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';
 import '../file_drop.dart';
 import '../platform.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 class DesktopDropOverlay extends StatefulWidget {
   const DesktopDropOverlay({
@@ -145,7 +146,7 @@ class _DropCurtain extends StatelessWidget {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(14),
-                    child: Icon(
+                    child: DshIcon(
                       imagesOnly ? AppIcons.gallery : AppIcons.files,
                       size: 26,
                       color: scheme.onPrimaryContainer,

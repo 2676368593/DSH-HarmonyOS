@@ -24,6 +24,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/theme.dart';
 import 'provider_widgets.dart';
+import '../common/jelly_switch.dart';
 
 /// Quick picks under 「上下文长度」: the sizes models are sold in.
 const contextPresets = [32768, 65536, 131072, 200000, 262144, 1000000];
@@ -525,7 +526,7 @@ class FieldSwitch extends StatelessWidget {
     offset: const Offset(trackInset, 0),
     child: SwitchTheme(
       data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
-      child: Switch.adaptive(value: value, onChanged: feelToggle(onChanged)),
+      child: JellySwitch(value: value, onChanged: feelToggle(onChanged)),
     ),
   );
 }

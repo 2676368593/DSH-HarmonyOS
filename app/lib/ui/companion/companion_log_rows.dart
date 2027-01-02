@@ -30,6 +30,7 @@ import 'companion_keys.dart' show companionFade;
 import 'companion_log_entries.dart';
 import 'companion_talk.dart';
 import 'companion_water.dart';
+import '../theme/dsh_icon.dart';
 
 /// From the screen's edge to the words.
 const companionLogEdge = 22.0;
@@ -676,7 +677,7 @@ class CompanionScreenMark extends StatelessWidget {
       child: Row(
         spacing: 5,
         children: [
-          Icon(AppIcons.readScreen, size: 13, color: color),
+          DshIcon(AppIcons.readScreen, size: 13, color: color),
           Text(
             context.l10n.companionLogScreenTag,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
@@ -776,7 +777,7 @@ class CompanionLogSteps extends StatelessWidget {
                     turns: open ? 0.5 : 0,
                     duration: AppMotion.of(context, AppMotion.quick),
                     curve: AppMotion.collapseCurve,
-                    child: Icon(AppIcons.expand, size: 14, color: colors.textTertiary),
+                    child: DshIcon(AppIcons.expand, size: 14, color: colors.textTertiary),
                   ),
                 ],
               ),
@@ -867,7 +868,7 @@ class _CompanionLogFilesState extends State<CompanionLogFiles> {
         child: Row(
           spacing: 8,
           children: [
-            Icon(AppIcons.document, size: 14, color: quiet),
+            DshIcon(AppIcons.document, size: 14, color: quiet),
             Expanded(
               child: Text(
                 widget.entry.text,

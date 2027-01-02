@@ -8,6 +8,7 @@ import '../../runtime/runtime_state.dart';
 import '../common/status_dot.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// The local start failure currently being cleaned up or reported. This wire
 /// prefix is separate from ordinary classified exits, whose failure stays useful.
@@ -257,7 +258,7 @@ class _EngineRingState extends State<EngineRing> with SingleTickerProviderStateM
             child: Center(
               child:
                   widget.child ??
-                  Icon(
+                  DshIcon(
                     AppIcons.engine,
                     size: widget.size * 0.43,
                     color: tone == StatusTone.idle ? DshColors.of(context).textTertiary : color,

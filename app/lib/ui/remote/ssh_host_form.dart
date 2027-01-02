@@ -25,6 +25,7 @@ import 'link_progress.dart';
 import '../common/discard_guard.dart';
 import '../common/smooth_size.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// Add or edit an SSH host, with a "测试连接" that runs the real connect flow
 /// and shows each step.
@@ -639,7 +640,7 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                             error: _errors[_F.password] == null ? null : const SizedBox.shrink(),
                             suffixIcon: IconButton(
                               tooltip: _obscure ? l10n.remoteShow : l10n.commonHide,
-                              icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                              icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                               onPressed: () => setState(() => _obscure = !_obscure),
                             ),
                           ),
@@ -675,7 +676,7 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                                     padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
                                     child: Row(
                                       children: [
-                                        Icon(AppIcons.verified, size: 16, color: colors.success),
+                                        DshIcon(AppIcons.verified, size: 16, color: colors.success),
                                         const SizedBox(width: 8),
                                         Expanded(
                                           child: Text(
@@ -866,7 +867,7 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                       children: [
                         SizedBox.square(
                           dimension: SettingsMetrics.icon,
-                          child: Icon(AppIcons.verified, size: SettingsMetrics.lineGlyph, color: colors.success),
+                          child: DshIcon(AppIcons.verified, size: SettingsMetrics.lineGlyph, color: colors.success),
                         ),
                         const SizedBox(width: SettingsMetrics.iconGap),
                         Expanded(
@@ -910,7 +911,7 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                 child: TextButton.icon(
                   style: TextButton.styleFrom(foregroundColor: colors.danger),
                   onPressed: _delete,
-                  icon: const Icon(AppIcons.delete, size: 19),
+                  icon: const DshIcon(AppIcons.delete, size: 19),
                   label: Text(l10n.remoteDeleteHost),
                 ),
               ),
@@ -937,7 +938,7 @@ class _SshHostFormPageState extends ConsumerState<SshHostFormPage> with FieldPas
                     onPressed: testing || _saving ? null : _runTest,
                     icon: testing
                         ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Icon(AppIcons.testConnection, size: 19),
+                        : const DshIcon(AppIcons.testConnection, size: 19),
                     label: Text(testing ? l10n.remoteTesting : l10n.remoteTestConnection),
                   ),
                 ),

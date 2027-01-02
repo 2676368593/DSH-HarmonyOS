@@ -9,6 +9,7 @@ import '../common/app_sheet.dart';
 import '../common/ask_ai.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// How the disclosure was left (null: dragged away).
 enum PhoneDisclosureAnswer { agree, notNow, ask }
@@ -144,7 +145,7 @@ class _Item extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: 32, height: 22, child: Icon(icon, size: 20, color: theme.colorScheme.onSurfaceVariant)),
+            SizedBox(width: 32, height: 22, child: DshIcon(icon, size: 20, color: theme.colorScheme.onSurfaceVariant)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

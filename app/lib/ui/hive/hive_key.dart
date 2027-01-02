@@ -23,6 +23,7 @@ import '../theme/theme.dart';
 import 'hive_map.dart' show HiveTint;
 import 'hive_page.dart';
 import 'room_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// Marks a conversation opened from the hive or a room: its way back is one step.
 class HiveOver extends InheritedWidget {
@@ -118,7 +119,7 @@ class HeaderHiveKey extends ConsumerWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Icon(AppIcons.hive, size: 21, color: scheme.onSurface),
+                        DshIcon(AppIcons.hive, size: 21, color: scheme.onSurface),
                         if (glance.waiting || glance.busy)
                           Positioned(
                             top: 9,

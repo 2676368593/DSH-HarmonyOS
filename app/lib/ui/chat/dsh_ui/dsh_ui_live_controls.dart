@@ -18,6 +18,8 @@ import 'dsh_ui_model.dart';
 import 'dsh_ui_plugin_controls.dart' show PluginControlsScope;
 import 'dsh_ui_rolling.dart';
 import 'dsh_ui_style.dart';
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 /// Marks a live chat card: its inputs, stats and form button take this file's style.
 class DshUiLiveMarker extends InheritedWidget {
@@ -367,7 +369,7 @@ class _RoundButton extends StatelessWidget {
               ? [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 3, offset: const Offset(0, 1))]
               : const [],
         ),
-        child: Icon(icon, size: 16, color: on ? colors.onSurface : colors.onSurface.withValues(alpha: 0.28)),
+        child: DshIcon(icon, size: 16, color: on ? colors.onSurface : colors.onSurface.withValues(alpha: 0.28)),
       ),
     );
   }
@@ -542,7 +544,7 @@ class _LiveChips extends StatelessWidget {
                               child: on
                                   ? Padding(
                                       padding: const EdgeInsets.only(right: 4),
-                                      child: Icon(AppIcons.selected, size: 14, color: colors.primary),
+                                      child: DshIcon(AppIcons.selected, size: 14, color: colors.primary),
                                     )
                                   : const SizedBox.shrink(),
                             ),
@@ -587,7 +589,7 @@ class _LiveToggle extends StatelessWidget {
         children: [
           Expanded(child: Text(node.label, style: _labelStyle(context))),
           const SizedBox(width: 12),
-          Switch.adaptive(
+          JellySwitch(
             value: value,
             onChanged: onChanged == null
                 ? null

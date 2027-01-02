@@ -36,6 +36,7 @@ import 'relay_credit.dart';
 import 'relay_login_sheet.dart';
 import 'ssh_host_form.dart';
 import 'session_backup_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// 远程主机 (a list page): the computers and servers this phone can drive.
 ///
@@ -452,7 +453,7 @@ class _ActiveCard extends ConsumerWidget {
             ),
             if (active.kind == HostKind.relay && status.isConnected) ...[
               const SizedBox(width: 6),
-              Tooltip(message: l10n.remoteNetworkDetails, child: const Icon(AppIcons.info, size: 16)),
+              Tooltip(message: l10n.remoteNetworkDetails, child: const DshIcon(AppIcons.info, size: 16)),
             ],
           ],
         ),
@@ -660,7 +661,7 @@ class _ComputersSection extends ConsumerWidget {
                 onTap: () => onUse(host),
                 value: view == null ? null : _HostState(view),
                 trailing: _EdgeIconButton(
-                  icon: const Icon(AppIcons.configure, size: 20),
+                  icon: const DshIcon(AppIcons.configure, size: 20),
                   tooltip: l10n.commonEdit,
                   onPressed: () => unawaited(_editComputer(context, ref, computer)),
                 ),
@@ -865,7 +866,7 @@ class _EditComputerDialogState extends State<_EditComputerDialog> {
                       : l10n.desktopRelayTokenHint,
                   suffixIcon: IconButton(
                     tooltip: _obscureToken ? l10n.remoteShow : l10n.commonHide,
-                    icon: Icon(_obscureToken ? AppIcons.showSecret : AppIcons.hideSecret, size: 18),
+                    icon: DshIcon(_obscureToken ? AppIcons.showSecret : AppIcons.hideSecret, size: 18),
                     onPressed: () => setState(() => _obscureToken = !_obscureToken),
                   ),
                 ),
@@ -940,7 +941,7 @@ class _SshRow extends ConsumerWidget {
         onTap: onTap,
         value: view == null ? null : _HostState(view),
         trailing: _EdgeIconButton(
-          icon: const Icon(AppIcons.configure, size: 20),
+          icon: const DshIcon(AppIcons.configure, size: 20),
           tooltip: l10n.commonEdit,
           onPressed: onEdit,
         ),
@@ -1059,7 +1060,7 @@ class _LoginCard extends ConsumerWidget {
             // one generic browser sign-in.
             FilledButton.icon(
               onPressed: available && !loading ? () => unawaited(notifier.login()) : null,
-              icon: const Icon(AppIcons.openExternal, size: 18),
+              icon: const DshIcon(AppIcons.openExternal, size: 18),
               label: Text(available ? l10n.remoteBrowserSignIn : l10n.remoteComingSoon),
             )
           else
@@ -1101,7 +1102,7 @@ List<Widget> _signInButtons(
   final providers = _orderedProviders(account.providers);
   VoidCallback? tap(RelayAuthProvider provider) =>
       enabled ? () => unawaited(notifier.login(providerId: provider.id)) : null;
-  const icon = Icon(AppIcons.openExternal, size: 18);
+  const icon = DshIcon(AppIcons.openExternal, size: 18);
   return [
     for (final (i, provider) in providers.indexed) ...[
       if (i > 0) const SizedBox(height: 8),
@@ -1149,7 +1150,7 @@ class _Waiting extends StatelessWidget {
             child: TextButton.icon(
               style: TextButton.styleFrom(foregroundColor: colors.textTertiary, padding: EdgeInsets.zero),
               onPressed: () => Clipboard.setData(ClipboardData(text: u.toString())),
-              icon: const Icon(AppIcons.copy, size: 15),
+              icon: const DshIcon(AppIcons.copy, size: 15),
               label: Text(l10n.remoteCopySignInLink),
             ),
           ),
@@ -1190,7 +1191,7 @@ class _RelayRow extends ConsumerWidget {
                   child: TextButton.icon(
                     key: ValueKey('remote-network-${host.id}'),
                     onPressed: () => showRemoteNetworkDetails(context, hostRef),
-                    icon: const Icon(AppIcons.info, size: 16),
+                    icon: const DshIcon(AppIcons.info, size: 16),
                     label: Text((status!.network?.path ?? status.path)?.label ?? context.l10n.remoteNetworkDetails),
                   ),
                 )
@@ -1202,7 +1203,7 @@ class _RelayRow extends ConsumerWidget {
           child: Align(
             alignment: AlignmentDirectional.centerEnd,
             child: active
-                ? Icon(AppIcons.selected, size: 20, color: scheme.primary)
+                ? DshIcon(AppIcons.selected, size: 20, color: scheme.primary)
                 : onRemove != null
                 ? IconButton(
                     key: ValueKey('remote-remove-${host.id}'),
@@ -1211,7 +1212,7 @@ class _RelayRow extends ConsumerWidget {
                     constraints: const BoxConstraints.tightFor(width: 28, height: 36),
                     visualDensity: VisualDensity.compact,
                     color: DshColors.of(context).textTertiary,
-                    icon: const Icon(AppIcons.remove, size: 19),
+                    icon: const DshIcon(AppIcons.remove, size: 19),
                     onPressed: onRemove,
                   )
                 : null,

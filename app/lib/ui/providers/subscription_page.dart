@@ -25,6 +25,7 @@ import '../theme/theme.dart';
 import 'model_context_page.dart';
 import 'provider_widgets.dart';
 import 'subscription_sheet.dart';
+import '../theme/dsh_icon.dart';
 
 class SubscriptionPage extends ConsumerStatefulWidget {
   const SubscriptionPage({super.key, required this.subscription});
@@ -231,7 +232,7 @@ class _SubscriptionPageState extends ConsumerState<SubscriptionPage> {
               child: TextButton.icon(
                 style: TextButton.styleFrom(foregroundColor: colors.danger),
                 onPressed: _busy || (!signedIn && !signOutPending) ? null : _signOut,
-                icon: const Icon(AppIcons.logout, size: 19),
+                icon: const DshIcon(AppIcons.logout, size: 19),
                 label: Text(l10n.commonSignOut),
               ),
             ),

@@ -186,7 +186,7 @@ class _FeedbackTile extends StatelessWidget {
               children: [
                 BounceToggleIcon(
                   active: on,
-                  child: Icon(icon, size: 20, color: on ? scheme.primary : off),
+                  child: DshIcon(icon, size: 20, color: on ? scheme.primary : off),
                 ),
                 const SizedBox(height: 3),
                 AnimatedDefaultTextStyle(

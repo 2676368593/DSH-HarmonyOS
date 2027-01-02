@@ -18,6 +18,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'dock_pill.dart';
 import 'timeline_sheet.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The Timeline bar's slot: 0 high while the session has no task tree.
 class TimelineDockSlot extends ConsumerWidget {
@@ -82,7 +83,7 @@ class TimelineBar extends StatelessWidget {
                 child: FadeTransition(opacity: animation, child: child),
               ),
               child: finished
-                  ? Icon(AppIcons.done, key: const ValueKey(true), size: DockGlyph.iconSize, color: dsh.success)
+                  ? DshIcon(AppIcons.done, key: const ValueKey(true), size: DockGlyph.iconSize, color: dsh.success)
                   : TimelineRing(key: const ValueKey(false), parts: measure?.parts ?? const {}, size: 16, stroke: 2.4),
             ),
           ),
@@ -122,7 +123,7 @@ class TimelineBar extends StatelessWidget {
             style: DockText.detail(context, color: finished ? dsh.success : dsh.textTertiary),
           ),
           trailing: DockGlyph(
-            child: Icon(AppIcons.more, size: DockGlyph.iconSize, color: dsh.textTertiary),
+            child: DshIcon(AppIcons.more, size: DockGlyph.iconSize, color: dsh.textTertiary),
           ),
         ),
       ),

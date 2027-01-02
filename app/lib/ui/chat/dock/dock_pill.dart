@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/expand_reveal.dart';
 import '../../pets/pet_perch.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 停靠在输入条上方的一组条:和思考胶囊同高、同字号、同左右边,一根接一根
 /// 往上叠,间距都是 [gap]。
@@ -58,7 +59,7 @@ class DockGlyph extends StatelessWidget {
   DockGlyph.icon(IconData icon, {Key? key, required Color color})
     : this(
         key: key,
-        child: Icon(icon, size: iconSize, color: color),
+        child: DshIcon(icon, size: iconSize, color: color),
       );
 
   static const iconSize = 18.0;

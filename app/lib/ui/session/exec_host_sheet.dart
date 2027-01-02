@@ -24,6 +24,7 @@ import '../common/sheet_title_bar.dart';
 import '../remote/ssh_host_form.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// The overview's 执行在 row: shown wherever the Host offers the option, even
 /// before there is a computer to pick, so the way to add one is findable.
@@ -222,7 +223,7 @@ class _Hosts extends StatelessWidget {
     Widget mark(bool on) => AnimatedOpacity(
       opacity: on ? 1 : 0,
       duration: AppMotion.of(context, AppMotion.quick),
-      child: Icon(AppIcons.done, size: 18, color: theme.colorScheme.primary),
+      child: DshIcon(AppIcons.done, size: 18, color: theme.colorScheme.primary),
     );
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
@@ -254,7 +255,7 @@ class _Hosts extends StatelessWidget {
                   children: [
                     mark(selection?.host == host.handle),
                     const SizedBox(width: 4),
-                    Icon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
+                    DshIcon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
                   ],
                 ),
                 onTap: busy ? null : () => onHost(host),
@@ -304,7 +305,7 @@ class _NoHosts extends StatelessWidget {
             decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, shape: BoxShape.circle),
             child: Padding(
               padding: const EdgeInsets.all(14),
-              child: Icon(AppIcons.computer, size: 24, color: dsh.textTertiary),
+              child: DshIcon(AppIcons.computer, size: 24, color: dsh.textTertiary),
             ),
           ),
           const SizedBox(height: 14),
@@ -320,7 +321,7 @@ class _NoHosts extends StatelessWidget {
             FilledButton.tonalIcon(
               key: const ValueKey('exec-host-add'),
               onPressed: onAdd,
-              icon: const Icon(AppIcons.add, size: 18),
+              icon: const DshIcon(AppIcons.add, size: 18),
               label: Text(l10n.execHostAdd),
             )
           else
@@ -364,7 +365,7 @@ class _Snippet extends StatelessWidget {
             child: IconButton(
               visualDensity: VisualDensity.compact,
               tooltip: l10n.commonCopy,
-              icon: Icon(AppIcons.copy, size: 16, color: dsh.textTertiary),
+              icon: DshIcon(AppIcons.copy, size: 16, color: dsh.textTertiary),
               onPressed: () {
                 Feel.tick();
                 unawaited(Clipboard.setData(ClipboardData(text: text)));
@@ -513,7 +514,7 @@ class _FoldersState extends ConsumerState<_Folders> {
                 visualDensity: VisualDensity.compact,
                 tooltip: l10n.commonBack,
                 onPressed: widget.onBack,
-                icon: const Icon(AppIcons.back, size: 18),
+                icon: const DshIcon(AppIcons.back, size: 18),
               ),
               Expanded(
                 child: AnimatedSwitcher(
@@ -545,7 +546,7 @@ class _FoldersState extends ConsumerState<_Folders> {
                             scrollDirection: Axis.horizontal,
                             children: [
                               for (final (i, crumb) in [...?listing?.crumbs].indexed) ...[
-                                if (i > 0) Center(child: Icon(AppIcons.disclosure, size: 12, color: dsh.textTertiary)),
+                                if (i > 0) Center(child: DshIcon(AppIcons.disclosure, size: 12, color: dsh.textTertiary)),
                                 TextButton(
                                   // The folder open now reads strongest; the ones above it are the way back.
                                   style: TextButton.styleFrom(
@@ -570,13 +571,13 @@ class _FoldersState extends ConsumerState<_Folders> {
                 visualDensity: VisualDensity.compact,
                 tooltip: l10n.execHostHome,
                 onPressed: atHome ? null : () => unawaited(_open(null)),
-                icon: const Icon(AppIcons.home, size: 18),
+                icon: const DshIcon(AppIcons.home, size: 18),
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: l10n.execHostEnterPath,
                 onPressed: _typing ? () => _submitPath(_path.text) : _startTyping,
-                icon: Icon(_typing ? AppIcons.done : AppIcons.edit, size: 18),
+                icon: DshIcon(_typing ? AppIcons.done : AppIcons.edit, size: 18),
               ),
               const SizedBox(width: SheetTitleBar.inset - 12),
             ],
@@ -667,7 +668,7 @@ class _FoldersState extends ConsumerState<_Folders> {
                       dimension: 16,
                       child: CircularProgressIndicator(strokeWidth: 2, color: colors.onPrimary),
                     )
-                  : const Icon(AppIcons.folderOpen, size: 18),
+                  : const DshIcon(AppIcons.folderOpen, size: 18),
               label: Text(
                 listing == null
                     ? l10n.execHostRunHereEmpty
@@ -745,7 +746,7 @@ class _Problem extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(AppIcons.warning, size: 22, color: dsh.warning),
+            DshIcon(AppIcons.warning, size: 22, color: dsh.warning),
             const SizedBox(height: 12),
             Text(headline, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
             if (detail case final detail? when detail != headline) ...[
@@ -766,13 +767,13 @@ class _Problem extends StatelessWidget {
                 FilledButton.tonalIcon(
                   key: const ValueKey('exec-host-retry'),
                   onPressed: onRetry,
-                  icon: const Icon(AppIcons.retry, size: 16),
+                  icon: const DshIcon(AppIcons.retry, size: 16),
                   label: Text(l10n.commonRetry),
                 ),
                 if (problem == ExecHostProblem.noFolder && onHome != null)
                   TextButton.icon(
                     onPressed: onHome,
-                    icon: const Icon(AppIcons.home, size: 16),
+                    icon: const DshIcon(AppIcons.home, size: 16),
                     label: Text(l10n.execHostHome),
                   ),
               ],

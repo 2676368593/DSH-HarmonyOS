@@ -13,6 +13,7 @@ import '../state/voice_state.dart';
 import '../ui/chat/voice/voice_controller.dart';
 import '../ui/theme/app_icons.dart';
 import '../voice/voice_model_assets.dart';
+import '../ui/theme/dsh_icon.dart';
 
 class PetVoiceDialog extends ConsumerStatefulWidget {
   const PetVoiceDialog({super.key, required this.text});
@@ -93,7 +94,7 @@ class _PetVoiceDialogState extends ConsumerState<PetVoiceDialog> with WidgetsBin
         onPressed: _voice.phase == VoicePhase.transcribing || _voice.phase == VoicePhase.starting
             ? null
             : () => _voice.active ? unawaited(_voice.stop()) : unawaited(_voice.start()),
-        icon: Icon(_voice.active ? AppIcons.stop : AppIcons.voice),
+        icon: DshIcon(_voice.active ? AppIcons.stop : AppIcons.voice),
         label: Text(_voice.active ? appL10n.petActionVoiceStop : appL10n.petActionVoiceStart),
       ),
     ],

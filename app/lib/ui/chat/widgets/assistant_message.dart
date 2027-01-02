@@ -28,6 +28,7 @@ import 'message_selection.dart';
 import 'stream_row.dart';
 import 'theme_role_tag.dart';
 import 'thinking_pill.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 三个点交给下一块内容:旧的线性淡出,新的淡入并上移一点。
 const _handOffOut = Duration(milliseconds: 90);
@@ -536,7 +537,7 @@ class _InterruptedMark extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(AppIcons.stopped, size: 16, color: danger),
+          DshIcon(AppIcons.stopped, size: 16, color: danger),
           const SizedBox(width: 4),
           Text(
             l10n.chatInterrupted,

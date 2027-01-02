@@ -26,6 +26,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/semantic_colors.dart';
+import '../theme/dsh_icon.dart';
 
 class CompanionVoicePage extends ConsumerStatefulWidget {
   const CompanionVoicePage({super.key, this.shared = false, this.beforePreview});
@@ -326,7 +327,7 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
       suffixIcon: secret
           ? IconButton(
               tooltip: _obscure ? context.l10n.engineFieldShow : context.l10n.commonHide,
-              icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+              icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
               onPressed: () => setState(() => _obscure = !_obscure),
             )
           : null,
@@ -386,7 +387,7 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
                 title: l10n.speechVoiceFollow,
                 subtitle: l10n.speechVoiceFollowHint,
                 chevron: false,
-                trailing: following ? const Icon(AppIcons.selected, size: 20) : null,
+                trailing: following ? const DshIcon(AppIcons.selected, size: 20) : null,
                 onTap: () {
                   setState(() => _preview = null);
                   unawaited(_set(s.copyWith(follow: true)));
@@ -406,7 +407,7 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
                 subtitle: hint,
                 chevron: false,
                 key: ValueKey('voice-source-${source.name}'),
-                trailing: !following && chosen == source ? const Icon(AppIcons.selected, size: 20) : null,
+                trailing: !following && chosen == source ? const DshIcon(AppIcons.selected, size: 20) : null,
                 onTap: () {
                   setState(() => _preview = null);
                   unawaited(_set(s.copyWith(source: source, follow: false)));
@@ -427,7 +428,7 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
                     _ => l10n.speechVoiceStella,
                   },
                   chevron: false,
-                  trailing: s.deepseekVoice == voice ? const Icon(AppIcons.selected, size: 20) : null,
+                  trailing: s.deepseekVoice == voice ? const DshIcon(AppIcons.selected, size: 20) : null,
                   onTap: () {
                     setState(() => _preview = null);
                     unawaited(_set(s.copyWith(deepseekVoice: voice)));
@@ -444,7 +445,7 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
                   title: preset.name,
                   subtitle: preset.site,
                   chevron: false,
-                  trailing: s.preset == preset.id ? const Icon(AppIcons.selected, size: 20) : null,
+                  trailing: s.preset == preset.id ? const DshIcon(AppIcons.selected, size: 20) : null,
                   onTap: () => unawaited(_choosePreset(s, preset.id)),
                 ),
             ],

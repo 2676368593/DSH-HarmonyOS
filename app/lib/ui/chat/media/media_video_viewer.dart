@@ -13,6 +13,7 @@ import '../../../state/artifact_files.dart';
 import '../../../state/artifacts.dart';
 import '../../common/brief_notice.dart';
 import '../../theme/app_icons.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Capture the Host before navigation; a later active-host switch cannot move
 /// this viewer's download, retry, save or external playback to another Host.
@@ -269,7 +270,7 @@ class _MediaVideoViewerPageState extends State<MediaVideoViewerPage> with Widget
                   await widget.video.play(texture);
                 }
               }),
-        icon: Icon(state.playing ? AppIcons.mediaPause : AppIcons.mediaPlay),
+        icon: DshIcon(state.playing ? AppIcons.mediaPause : AppIcons.mediaPlay),
       );
       final total = Text(mediaVideoTime(duration.toInt()));
       return StatefulBuilder(
@@ -350,7 +351,7 @@ class _MediaVideoViewerPageState extends State<MediaVideoViewerPage> with Widget
               onPressed: _file == null || _saving ? null : _save,
               icon: _saving
                   ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(AppIcons.save),
+                  : const DshIcon(AppIcons.save),
             ),
             ...widget.actions,
           ],

@@ -25,6 +25,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'hive_bits.dart';
 import 'hive_files.dart' show hiveFileSize;
+import '../theme/dsh_icon.dart';
 
 /// The bytes of something a task made, fetched once from the Host that holds it.
 final _madeProvider = FutureProvider.autoDispose.family<Uint8List, (HiveWatch, String, String, String)>((ref, key) {
@@ -159,7 +160,7 @@ class _Made extends ConsumerWidget {
                   Feel.tap();
                   unawaited(Clipboard.setData(ClipboardData(text: made.path)));
                 },
-                icon: const Icon(AppIcons.copy),
+                icon: const DshIcon(AppIcons.copy),
               ),
             ],
           ),

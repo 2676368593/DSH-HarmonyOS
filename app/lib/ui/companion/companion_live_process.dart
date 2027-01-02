@@ -16,6 +16,7 @@ import '../common/tool_glyph.dart';
 import '../theme/semantic_colors.dart';
 import '../theme/typography.dart';
 import 'companion_keys.dart' show CompanionChanging;
+import '../theme/dsh_icon.dart';
 
 class CompanionLiveProcess extends StatelessWidget {
   const CompanionLiveProcess({super.key, this.tool, this.thinking, this.thinkingStartedAt, this.onTap});
@@ -53,7 +54,7 @@ class CompanionLiveProcess extends StatelessWidget {
             Row(
               spacing: 7,
               children: [
-                if (tool != null) Icon(ToolGlyphs.iconFor(tool.name), size: 14, color: quiet),
+                if (tool != null) DshIcon(ToolGlyphs.iconFor(tool.name), size: 14, color: quiet),
                 Expanded(
                   child: CompanionChanging(
                     value: label,

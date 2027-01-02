@@ -20,6 +20,7 @@ import '../../common/expand_reveal.dart' show RevealClipper;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'dock_pill.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 「叠起」 or 「展开」 the dock, remembered; folded by default.
 class DockFoldController extends Notifier<bool> {
@@ -251,7 +252,7 @@ class _FoldButton extends StatelessWidget {
         onTap: onTap,
         child: SizedBox.square(
           dimension: DockStackMetrics.foldSize,
-          child: Icon(AppIcons.foldTurns, size: DockGlyph.iconSize, color: colors.onSurfaceVariant),
+          child: DshIcon(AppIcons.foldTurns, size: DockGlyph.iconSize, color: colors.onSurfaceVariant),
         ),
       ),
     );

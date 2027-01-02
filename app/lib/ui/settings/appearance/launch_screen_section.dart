@@ -37,6 +37,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../settings_widgets.dart';
 import 'appearance_page.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The card's rows.
 class LaunchScreenSection extends ConsumerStatefulWidget {
@@ -410,7 +411,7 @@ class _AddMini extends StatelessWidget {
       child: Center(
         child: busy
             ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-            : Icon(AppIcons.addImage, size: 24, color: scheme.onSurfaceVariant),
+            : DshIcon(AppIcons.addImage, size: 24, color: scheme.onSurfaceVariant),
       ),
     );
   }

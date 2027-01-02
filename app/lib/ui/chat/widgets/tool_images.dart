@@ -17,6 +17,7 @@ import '../artifact_preview.dart' show ArtifactPreviewPage, ImageViewerPage, ope
 import '../render/markdown_image.dart' show MarkdownImageScope, maxMarkdownImageBytes, workspaceImagePath;
 import '../tool_view.dart';
 import 'image_gallery.dart' show ViewerImage;
+import '../../theme/dsh_icon.dart';
 
 /// One authoritative image carried by a succeeded tool call: either a durable
 /// [ImageAttachment] from `resultParts` or a legacy `read_image` path.
@@ -406,7 +407,7 @@ class _MiniTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final dsh = DshColors.of(context);
     final hasWallpaper = DshSurfaces.maybeOf(context)?.hasWallpaper ?? false;
-    Widget placeholder() => Center(child: Icon(AppIcons.image, size: 12, color: dsh.textTertiary));
+    Widget placeholder() => Center(child: DshIcon(AppIcons.image, size: 12, color: dsh.textTertiary));
     final provider = image;
     return Semantics(
       image: true,
@@ -504,7 +505,7 @@ class _InlinePreview extends StatelessWidget {
     Widget placeholder() => SizedBox(
       width: box.width,
       height: box.height,
-      child: Center(child: Icon(AppIcons.image, size: 24, color: dsh.textTertiary)),
+      child: Center(child: DshIcon(AppIcons.image, size: 24, color: dsh.textTertiary)),
     );
     final provider = image;
     final dpr = MediaQuery.devicePixelRatioOf(context);
@@ -566,7 +567,7 @@ class _Thumbnail extends StatelessWidget {
   Widget build(BuildContext context) {
     final dsh = DshColors.of(context);
     final hasWallpaper = DshSurfaces.maybeOf(context)?.hasWallpaper ?? false;
-    Widget placeholder() => Center(child: Icon(AppIcons.image, size: 24, color: dsh.textTertiary));
+    Widget placeholder() => Center(child: DshIcon(AppIcons.image, size: 24, color: dsh.textTertiary));
     final provider = image;
     return Semantics(
       image: true,

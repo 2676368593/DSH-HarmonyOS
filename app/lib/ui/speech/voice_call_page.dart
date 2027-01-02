@@ -58,6 +58,7 @@ import 'call/call_parts.dart';
 import 'call/call_transcript.dart';
 import 'call/call_visuals.dart';
 import 'speech_ui.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens a call with the main chat's conversation. [session] gives its id,
 /// creating it for a new chat; [title] heads the page.
@@ -987,7 +988,7 @@ class _RoundKeyState extends State<_RoundKey> {
             width: 40,
             shape: const CircleBorder(),
             blur: widget.blur,
-            child: Icon(widget.icon, size: 18, color: ink.fg.withValues(alpha: onTap == null ? 0.35 : 0.8)),
+            child: DshIcon(widget.icon, size: 18, color: ink.fg.withValues(alpha: onTap == null ? 0.35 : 0.8)),
           ),
         ),
       ),

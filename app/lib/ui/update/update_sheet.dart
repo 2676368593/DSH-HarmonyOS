@@ -25,6 +25,7 @@ import '../star/star_prompt_dialog.dart' show openStarProject;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// The update offer: version, size, notes, and the download → install flow
 /// (progress lives in [appUpdateProvider], so closing the sheet doesn't stop it).
@@ -704,7 +705,7 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
                       key: const ValueKey('update-star'),
                       style: FilledButton.styleFrom(minimumSize: _buttonSize, padding: tight),
                       onPressed: star,
-                      icon: const Icon(AppIcons.starProject, size: 18),
+                      icon: const DshIcon(AppIcons.starProject, size: 18),
                       label: Text(l10n.updateStarProject),
                     ),
                   ),
@@ -802,7 +803,7 @@ class _Notice extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 1),
-              child: Icon(icon, size: 20, color: foreground),
+              child: DshIcon(icon, size: 20, color: foreground),
             ),
             const SizedBox(width: 10),
             Expanded(

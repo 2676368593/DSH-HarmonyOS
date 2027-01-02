@@ -30,6 +30,7 @@ import '../theme/theme.dart';
 import '../plugins/native/native_header_actions.dart';
 import 'header_schedule.dart';
 import 'model_sheet.dart' show ModelChip;
+import '../theme/dsh_icon.dart';
 
 /// 顶栏状态行的内容:状态点 + 一句人话。颜色从不单独表达状态。
 /// 计时只在活动条里,这一行不走秒。
@@ -261,7 +262,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                               onTap: widget.onOpenDrawer,
                               child: Tooltip(
                                 message: chrome?.menuTooltip ?? l10n.chatChats,
-                                child: Center(child: Icon(AppIcons.menu, size: 22, color: colors.onSurface)),
+                                child: Center(child: DshIcon(AppIcons.menu, size: 22, color: colors.onSurface)),
                               ),
                             ),
                           ),
@@ -392,7 +393,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                     onTap: widget.onCall,
                                     child: Tooltip(
                                       message: l10n.speechCallTile,
-                                      child: Center(child: Icon(AppIcons.call, size: 21, color: colors.onSurface)),
+                                      child: Center(child: DshIcon(AppIcons.call, size: 21, color: colors.onSurface)),
                                     ),
                                   ),
                                 ),
@@ -415,7 +416,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                     onTap: widget.onNewChat,
                                     child: Tooltip(
                                       message: l10n.commonNewChat,
-                                      child: Center(child: Icon(AppIcons.newChat, size: 22, color: colors.onSurface)),
+                                      child: Center(child: DshIcon(AppIcons.newChat, size: 22, color: colors.onSurface)),
                                     ),
                                   ),
                                 ),

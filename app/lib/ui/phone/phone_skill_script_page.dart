@@ -16,6 +16,7 @@ import '../theme/theme.dart';
 import 'phone_skill_script_text.dart';
 import 'phone_skills_page.dart';
 import 'phone_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// 回放脚本: a learned skill's script in plain words, its parameters and the
 /// steps the phone replays in order.
@@ -89,7 +90,7 @@ class _PhoneSkillScriptPageState extends ConsumerState<PhoneSkillScriptPage> {
                   subtitle: parameter.label.isEmpty || parameter.label == parameter.name
                       ? null
                       : l10n.phoneSkillScriptParamFrom(parameter.label),
-                  trailing: Icon(AppIcons.edit, size: 18, color: DshColors.of(context).textTertiary),
+                  trailing: DshIcon(AppIcons.edit, size: 18, color: DshColors.of(context).textTertiary),
                   chevron: false,
                   onTap: () => unawaited(_rename(context, ref, skill, parameter)),
                 ),

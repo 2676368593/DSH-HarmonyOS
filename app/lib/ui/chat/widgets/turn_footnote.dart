@@ -11,6 +11,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../run_info.dart';
 import '../usage_sheet.dart' show formatTokens;
+import '../../theme/dsh_icon.dart';
 
 /// 一轮结束后的**回合脚注**:`47 秒 · 12 步 · 约 ¥0.03 · 36 万 tokens · 117 tokens/秒 ›`。
 ///
@@ -82,7 +83,7 @@ class TurnFootnote extends StatelessWidget {
                           ? _noted(text, notes, style, dsh)
                           : Text(text, maxLines: 1, softWrap: false, overflow: TextOverflow.fade, style: style),
                     ),
-                    Icon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
+                    DshIcon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
                   ],
                 );
               },

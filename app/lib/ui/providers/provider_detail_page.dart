@@ -20,6 +20,7 @@ import '../theme/theme.dart';
 import 'provider_form_page.dart';
 import 'provider_model_page.dart';
 import 'provider_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Short protocol name for the hero's figures.
 String _protocolShort(ProviderApi? api) => switch (api) {
@@ -267,7 +268,7 @@ class _ProviderDetailPageState extends ConsumerState<ProviderDetailPage> {
               child: TextButton.icon(
                 style: TextButton.styleFrom(foregroundColor: colors.danger),
                 onPressed: canDelete ? () => _delete(provider) : null,
-                icon: const Icon(AppIcons.delete, size: 19),
+                icon: const DshIcon(AppIcons.delete, size: 19),
                 label: Text(l10n.engineProviderDelete),
               ),
             ),

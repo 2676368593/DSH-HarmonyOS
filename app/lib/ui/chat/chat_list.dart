@@ -74,6 +74,7 @@ import 'widgets/turn_failure_text.dart' show modelRefusalCodes;
 import 'widgets/turn_footnote.dart';
 import 'widgets/turn_process.dart';
 import 'widgets/user_bubble.dart';
+import '../theme/dsh_icon.dart';
 
 part 'chat_list_follow.dart';
 part 'chat_list_landing.dart';
@@ -1878,7 +1879,7 @@ class _VersionNavigation extends ConsumerWidget {
                   .reveal(version.sessionId, promptSeq: version.promptSeq, afterReply: afterReply);
               ref.read(currentSessionProvider.notifier).select(version.sessionId);
             },
-      icon: Icon(icon),
+      icon: DshIcon(icon),
     );
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -2121,11 +2122,11 @@ class _JumpToBottom extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(AppIcons.approval, size: 18, color: dsh.warning),
+              DshIcon(AppIcons.approval, size: 18, color: dsh.warning),
               const SizedBox(width: 8),
               RollingCount(l10n.chatWaitingCount(waiting), style: AppType.tabular(theme.textTheme.labelLarge!)),
               const SizedBox(width: 4),
-              Icon(AppIcons.scrollToBottom, size: 18, color: colors.onSurfaceVariant),
+              DshIcon(AppIcons.scrollToBottom, size: 18, color: colors.onSurfaceVariant),
             ],
           ),
         ),
@@ -2144,7 +2145,7 @@ class _JumpToBottom extends StatelessWidget {
               blur: false,
               circle: true,
               onTap: onTap,
-              child: Center(child: Icon(AppIcons.scrollToBottom, size: 22, color: colors.onSurface)),
+              child: Center(child: DshIcon(AppIcons.scrollToBottom, size: 22, color: colors.onSurface)),
             ),
           ),
           // 无新增计数但有流式续写时，角标圆心落在圆钮 45° 的边上(离右上角 22·(1−cos45°) ≈ 6.4)。

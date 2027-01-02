@@ -21,6 +21,8 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'native_panel.dart' show openNativePanel;
 import 'native_taps.dart' show nativeControlKey, nativeWorkOfProvider, runNativeAction, runNativeTap;
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 /// Maximum plugin rows shown inline in one settings group before folding the
 /// rest into 「更多插件设置」.
@@ -252,7 +254,7 @@ class _NativeSettingsItemTileState extends ConsumerState<NativeSettingsItemTile>
                     ListTile(
                       key: ValueKey('native-settings-option|${_item.package}|${_item.id}|${option.value}'),
                       title: Text(option.label),
-                      trailing: option.value == current ? const Icon(AppIcons.selected, size: 18) : null,
+                      trailing: option.value == current ? const DshIcon(AppIcons.selected, size: 18) : null,
                       onTap: () => Navigator.pop(sheet, option.value),
                     ),
                 ],
@@ -343,7 +345,7 @@ class _NativeSettingsItemTileState extends ConsumerState<NativeSettingsItemTile>
             subtitle: subtitle,
             value: badge,
             onTap: _pending ? null : () => toggle(!checked),
-            trailing: Switch.adaptive(value: checked, onChanged: _pending ? null : toggle),
+            trailing: JellySwitch(value: checked, onChanged: _pending ? null : toggle),
           ),
         );
 

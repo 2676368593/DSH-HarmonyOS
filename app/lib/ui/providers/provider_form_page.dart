@@ -25,6 +25,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'provider_model_page.dart';
 import 'provider_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// What a model added here starts as: most current models take images and
 /// think. 模型设置 keeps both editable per model.
@@ -459,7 +460,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                           error: _errors[_F.key] == null ? null : const SizedBox.shrink(),
                           suffixIcon: IconButton(
                             tooltip: _obscure ? l10n.engineFieldShow : l10n.commonHide,
-                            icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                            icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                             onPressed: () => setState(() => _obscure = !_obscure),
                           ),
                         ),
@@ -478,7 +479,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                     turns: _headersOpen ? 0.5 : 0,
                     duration: AppMotion.of(context, AppMotion.collapse),
                     curve: AppMotion.collapseCurve,
-                    child: const Icon(AppIcons.expand, size: 18),
+                    child: const DshIcon(AppIcons.expand, size: 18),
                   ),
                   onTap: () => setState(() => _headersOpen = !_headersOpen),
                 ),
@@ -544,7 +545,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                           alignment: Alignment.centerLeft,
                           child: TextButton.icon(
                             onPressed: _saving ? null : () => _editHeaders(() => _headers.add(_HeaderDraft('', ''))),
-                            icon: const Icon(AppIcons.add, size: 18),
+                            icon: const DshIcon(AppIcons.add, size: 18),
                             label: Text(l10n.engineProviderHeaderAdd),
                           ),
                         ),
@@ -715,7 +716,7 @@ class _ModelRow extends StatelessWidget {
           tooltip: l10n.engineFieldRemoveItem(model.id),
           visualDensity: VisualDensity.compact,
           color: colors.textTertiary,
-          icon: const Icon(AppIcons.close, size: 20),
+          icon: const DshIcon(AppIcons.close, size: 20),
           onPressed: onRemove,
         ),
       ),
@@ -864,7 +865,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
                   onChanged: (v) => setState(() => _query = v),
                   decoration: InputDecoration(
                     hintText: l10n.engineProviderSearchModels,
-                    prefixIcon: const Icon(AppIcons.search, size: 20),
+                    prefixIcon: const DshIcon(AppIcons.search, size: 20),
                   ),
                 ),
               ),

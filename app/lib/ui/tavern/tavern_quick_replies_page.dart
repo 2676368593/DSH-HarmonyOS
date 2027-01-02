@@ -15,6 +15,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 class TavernQuickRepliesPage extends ConsumerWidget {
   const TavernQuickRepliesPage({super.key});
@@ -53,7 +54,7 @@ class TavernQuickRepliesPage extends ConsumerWidget {
                   trailing: IconButton(
                     key: ValueKey('tavern-qr-delete-$i'),
                     tooltip: l10n.commonDelete,
-                    icon: Icon(AppIcons.delete, size: 18, color: DshColors.of(context).textTertiary),
+                    icon: DshIcon(AppIcons.delete, size: 18, color: DshColors.of(context).textTertiary),
                     onPressed: () {
                       Feel.thud();
                       unawaited(store.removeAt(i));

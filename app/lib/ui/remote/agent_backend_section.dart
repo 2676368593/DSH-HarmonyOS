@@ -19,6 +19,7 @@ import 'agent_scan_widgets.dart';
 import 'agent_settings_page.dart';
 import 'agent_sign_in_page.dart';
 import 'agents_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「Agent 引擎」 in the host sheet: which agent chats run on, DSH or one the
 /// Host has, each with what detection found. Everything else about them
@@ -139,7 +140,7 @@ class AgentBackendSection extends ConsumerWidget {
     VoidCallback? onSettings,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    final check = selected ? Icon(AppIcons.selected, size: 20, color: scheme.primary) : const SizedBox(width: 20);
+    final check = selected ? DshIcon(AppIcons.selected, size: 20, color: scheme.primary) : const SizedBox(width: 20);
     return Semantics(
       selected: selected,
       inMutuallyExclusiveGroup: true,

@@ -24,6 +24,7 @@ import 'step_detail_page.dart';
 import 'usage_sheet.dart' show formatPercent, formatTokens;
 import 'widgets/live_clock.dart';
 import 'widgets/turn_failure_text.dart';
+import '../theme/dsh_icon.dart';
 
 /// 半屏弹层:一轮里每一段的用时,按真实时间排成瀑布。
 Future<void> showTrajectorySheet(BuildContext context, {required String sessionId, required int turn}) {
@@ -551,7 +552,7 @@ class SpanTile extends StatelessWidget {
                     ] else
                       const Spacer(),
                     const SizedBox(width: 8),
-                    if (failed) ...[Icon(AppIcons.failed, size: 14, color: dsh.danger), const SizedBox(width: 2)],
+                    if (failed) ...[DshIcon(AppIcons.failed, size: 14, color: dsh.danger), const SizedBox(width: 2)],
                     Text(
                       timeText,
                       style: AppType.tabular(
@@ -630,7 +631,7 @@ class SpanGlyph extends StatelessWidget {
           shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.all(Radius.circular(size * 0.32))),
         ),
         child: Center(
-          child: icon == null ? ThinkGlyph(size: size * 0.62, color: fg) : Icon(icon, size: size * 0.6, color: fg),
+          child: icon == null ? ThinkGlyph(size: size * 0.62, color: fg) : DshIcon(icon, size: size * 0.6, color: fg),
         ),
       ),
     );
@@ -807,7 +808,7 @@ class _GroupTile extends StatelessWidget {
                             ),
                             if (failed > 0) ...[
                               const SizedBox(width: 6),
-                              Icon(AppIcons.failed, size: 14, color: dsh.danger),
+                              DshIcon(AppIcons.failed, size: 14, color: dsh.danger),
                               Text('$failed', style: AppType.monoLabel(color: dsh.danger)),
                             ],
                             const SizedBox(width: 8),
@@ -822,7 +823,7 @@ class _GroupTile extends StatelessWidget {
                               turns: expanded ? 0.5 : 0,
                               duration: AppMotion.of(context, AppMotion.collapse),
                               curve: AppMotion.collapseCurve,
-                              child: Icon(AppIcons.expand, size: 16, color: colors.onSurfaceVariant),
+                              child: DshIcon(AppIcons.expand, size: 16, color: colors.onSurfaceVariant),
                             ),
                           ],
                         ),

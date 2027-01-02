@@ -47,6 +47,8 @@ import '../../session/conversation_overview.dart' show PanelContextRow;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../new_chat_options.dart' show effectiveNewChatPermission;
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 /// Where a picked attachment comes from.
 enum AttachSource { gallery, camera, files }
@@ -293,7 +295,7 @@ class PlusTile extends StatelessWidget {
                 width: PlusPanelMetrics.square,
                 height: PlusPanelMetrics.square,
                 decoration: ShapeDecoration(color: bg, shape: Squircle.border(AppShape.lg)),
-                child: Icon(icon, size: 26, color: fg),
+                child: DshIcon(icon, size: 26, color: fg),
               ),
               const SizedBox(height: 8),
               Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelLarge),
@@ -391,7 +393,7 @@ class _PlanModeRowState extends ConsumerState<PlanModeRow> {
         icon: widget.icon,
         title: context.l10n.hubSessionPlanMode,
         onTap: _busy ? null : () => unawaited(_togglePlan(!plan)),
-        trailing: Switch.adaptive(value: plan, onChanged: _busy ? null : (v) => unawaited(_togglePlan(v))),
+        trailing: JellySwitch(value: plan, onChanged: _busy ? null : (v) => unawaited(_togglePlan(v))),
       ),
     );
   }
@@ -541,9 +543,9 @@ class _SessionPermissionPageState extends ConsumerState<SessionPermissionPage> {
                     subtitle: permissionHint(o.value, o.description),
                     onTap: _busy ? null : () => unawaited(_pick(o.value, current)),
                     trailing: o.value == current
-                        ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
+                        ? DshIcon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
                         : o.value == 'danger-full-access'
-                        ? Icon(AppIcons.permissionRisky, size: 18, color: dsh.warning)
+                        ? DshIcon(AppIcons.permissionRisky, size: 18, color: dsh.warning)
                         : const SizedBox.square(dimension: 22),
                   ),
                 ),
@@ -564,7 +566,7 @@ class _SessionPermissionPageState extends ConsumerState<SessionPermissionPage> {
                   children: [
                     Text(l10n.nearbySetAsDefault),
                     const SizedBox(width: 2),
-                    const Icon(AppIcons.disclosure, size: 14),
+                    const DshIcon(AppIcons.disclosure, size: 14),
                   ],
                 ),
               ),
@@ -622,7 +624,7 @@ class _ConfirmModePage extends ConsumerWidget {
                   subtitle: mode.detail,
                   chevron: false,
                   trailing: mode == current
-                      ? Icon(AppIcons.selected, size: 22, color: Theme.of(context).colorScheme.primary)
+                      ? DshIcon(AppIcons.selected, size: 22, color: Theme.of(context).colorScheme.primary)
                       : const SizedBox.square(dimension: 22),
                   onTap: () => unawaited(_pick(context, ref, mode, current)),
                 ),

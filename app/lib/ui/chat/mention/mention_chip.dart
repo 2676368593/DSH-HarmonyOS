@@ -8,6 +8,7 @@ import '../../../l10n/l10n.dart';
 import '../../theme/app_icons.dart';
 import '../secret_mask.dart';
 import 'mention_syntax.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 行内引用签:图标 + 名字,很淡的中性底,和一行文字同高。
 ///
@@ -85,7 +86,7 @@ class MentionChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(iconFor(kind), size: MediaQuery.textScalerOf(context).scale(size * 0.8125), color: colors.primary),
+            DshIcon(iconFor(kind), size: MediaQuery.textScalerOf(context).scale(size * 0.8125), color: colors.primary),
             const SizedBox(width: 3),
             Flexible(
               child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false, style: labelStyle),

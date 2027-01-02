@@ -30,6 +30,7 @@ import '../common/progressive_blur.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'hive_map.dart' show HiveTint;
+import '../theme/dsh_icon.dart';
 
 /// One who can be spoken to; [id] null is everybody.
 typedef HiveRecipient = ({String? id, String agent, String name});
@@ -960,7 +961,7 @@ class _Face extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => who.id == null || who.agent.isEmpty
-      ? Icon(
+      ? DshIcon(
           who.id == null ? AppIcons.team : AppIcons.more,
           size: size,
           color: Theme.of(context).colorScheme.onSurfaceVariant,

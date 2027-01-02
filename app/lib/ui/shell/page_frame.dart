@@ -11,6 +11,7 @@ import '../common/side_insets.dart';
 import '../settings/index/spot_anchor.dart' show seekSpot;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Supplies a custom backdrop to descendant [AppPage] widgets in place of the
 /// default [AppBackdrop] (e.g. 伙伴小屋's scene or custom image behind subpages).
@@ -379,7 +380,7 @@ class GlassIconButton extends StatelessWidget {
         child: Center(
           child:
               glyph ??
-              Icon(icon, size: iconSize, color: enabled ? scheme.onSurface : DshColors.of(context).textDisabled),
+              DshIcon(icon, size: iconSize, color: enabled ? scheme.onSurface : DshColors.of(context).textDisabled),
         ),
       ),
     );

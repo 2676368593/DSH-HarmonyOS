@@ -30,6 +30,7 @@ import '../theme/theme.dart';
 import 'share_card.dart';
 import 'share_content.dart';
 import 'share_export.dart';
+import '../theme/dsh_icon.dart';
 
 /// How a card is drawn: the template and what it shows besides the answer.
 /// Shared by the panel's preview and its image page.
@@ -413,7 +414,7 @@ class ShareToggle extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (selected) ...[
-                Icon(
+                DshIcon(
                   AppIcons.selected,
                   key: ValueKey('share-toggle-check-$label'),
                   size: 16,
@@ -546,7 +547,7 @@ class ShareActionBar extends StatelessWidget {
               padding: const EdgeInsets.all(1),
               child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round, color: color),
             )
-          : Icon(data, size: 18),
+          : DshIcon(data, size: 18),
     );
     Widget label(String text) => FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, softWrap: false));
     final idle = busy == null;

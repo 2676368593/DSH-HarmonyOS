@@ -6,6 +6,7 @@ import '../../l10n/l10n.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'hive_tint.dart';
+import '../theme/dsh_icon.dart';
 
 typedef HiveMenuItem = ({Key? key, IconData icon, String label, bool danger, VoidCallback onTap});
 
@@ -69,7 +70,7 @@ class _HiveMenuState extends State<HiveMenu> {
                   mainAxisSize: MainAxisSize.min,
                   spacing: 9,
                   children: [
-                    Icon(item.icon, size: 16, color: item.danger ? colors.danger : theme.colorScheme.onSurfaceVariant),
+                    DshIcon(item.icon, size: 16, color: item.danger ? colors.danger : theme.colorScheme.onSurfaceVariant),
                     Text(
                       item.label,
                       style: theme.textTheme.bodyMedium?.copyWith(color: item.danger ? colors.danger : null),
@@ -81,7 +82,7 @@ class _HiveMenuState extends State<HiveMenu> {
           child: SizedBox.square(
             key: widget.dots,
             dimension: widget.size ?? (isDesktop ? 36 : 44),
-            child: Center(child: Icon(AppIcons.more, size: 16, color: colors.textTertiary)),
+            child: Center(child: DshIcon(AppIcons.more, size: 16, color: colors.textTertiary)),
           ),
         ),
       ),

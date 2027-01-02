@@ -23,6 +23,7 @@ import 'hive_bits.dart';
 import 'hive_menu.dart';
 import 'hive_doing.dart';
 import 'room_actions.dart';
+import '../theme/dsh_icon.dart';
 
 class HiveRoomCard extends StatelessWidget {
   const HiveRoomCard({super.key, required this.room, required this.model, required this.now, required this.onTap});
@@ -224,7 +225,7 @@ class HiveNewRoomRow extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 8,
             children: [
-              Icon(AppIcons.add, size: 16, color: scheme.primary),
+              DshIcon(AppIcons.add, size: 16, color: scheme.primary),
               Flexible(
                 child: Text(
                   context.l10n.hiveNewRoom,

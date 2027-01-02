@@ -17,6 +17,7 @@ import '../common/list_page_row.dart';
 import '../session/workspace_files.dart' show formatBytes;
 import '../theme/app_icons.dart';
 import 'phone_widgets.dart';
+import '../common/jelly_switch.dart';
 
 /// What a failed step's code means for the user. Null for codes that need no words.
 String phoneLinkFailureText(L10n l10n, String code) => switch (code) {
@@ -180,7 +181,7 @@ class PhoneLinkSection extends ConsumerWidget {
           done: status.enabled,
           title: l10n.iosPhoneLinkStepEnable,
           subtitle: enableLine,
-          trailing: Switch.adaptive(
+          trailing: JellySwitch(
             value: status.enabled,
             // Off always works; on needs a record (the native side asks first).
             onChanged: feelToggle(
@@ -280,7 +281,7 @@ class PhoneLinkExtrasSection extends ConsumerWidget {
           title: l10n.iosPhoneLinkXctest,
           subtitle: xctestFailure ?? l10n.iosPhoneLinkXctestHint,
           subtitleMaxLines: 4,
-          trailing: Switch.adaptive(
+          trailing: JellySwitch(
             value: status.xctestEnabled,
             onChanged: feelToggle(
               busy ? null : (on) => unawaited(link.run(on ? PhoneLinkStep.xctestOn : PhoneLinkStep.xctestOff)),

@@ -25,6 +25,8 @@ import '../theme/app_icons.dart';
 import 'tavern_pack_preview_page.dart';
 import 'tavern_pack_widgets.dart';
 import 'tavern_widgets.dart' show kTavernSheetMargin, showTavernActions;
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 class TavernPackBindingsPage extends ConsumerStatefulWidget {
   const TavernPackBindingsPage({super.key, required this.scope, this.adding, this.characterId, this.chatId});
@@ -320,7 +322,7 @@ class _TavernPackBindingsPageState extends ConsumerState<TavernPackBindingsPage>
                 key: ValueKey('tavern-pack-pick-${v.ref.packVersion}'),
                 tinted: false,
                 title: v.ref.packVersion,
-                trailing: v.ref.packVersion == row.packRef.packVersion ? const Icon(AppIcons.selected, size: 20) : null,
+                trailing: v.ref.packVersion == row.packRef.packVersion ? const DshIcon(AppIcons.selected, size: 20) : null,
                 chevron: false,
                 onTap: () {
                   Navigator.of(sheet).pop();
@@ -437,7 +439,7 @@ class _TavernPackBindingsPageState extends ConsumerState<TavernPackBindingsPage>
         subtitle: notes.join(' · '),
         trailing: row.removed
             ? null
-            : Switch(
+            : JellySwitch(
                 key: ValueKey('tavern-pack-binding-on-${row.id}'),
                 value: row.enabled,
                 onChanged: feelToggle(_busy ? null : (value) => _edit(() => row.enabled = value)),

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// 选中行的 ✓,放进 `ListPageRow.trailing`。
 ///
@@ -31,7 +32,7 @@ class RowCheck extends StatelessWidget {
     child: visible
         ? Transform.translate(
             offset: const Offset(nudge, 0),
-            child: Icon(AppIcons.selected, size: size, color: Theme.of(context).colorScheme.primary),
+            child: DshIcon(AppIcons.selected, size: size, color: Theme.of(context).colorScheme.primary),
           )
         : null,
   );
@@ -63,7 +64,7 @@ class RowExpandArrow extends StatelessWidget {
         turns: open ? 0.5 : 0,
         duration: AppMotion.of(context, AppMotion.standard),
         curve: AppMotion.std,
-        child: Icon(AppIcons.expand, size: size, color: DshColors.of(context).textTertiary),
+        child: DshIcon(AppIcons.expand, size: size, color: DshColors.of(context).textTertiary),
       ),
     ),
   );

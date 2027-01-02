@@ -25,6 +25,7 @@ import 'directory_picker.dart';
 import 'text_prompt.dart';
 import 'workspace_format.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// Picks a folder and registers it as a workspace, then shows that
 /// workspace in the drawer. Returns it, or null when dismissed or failed.
@@ -285,7 +286,7 @@ class _GroupPicker extends ConsumerWidget {
     final prefs = ref.read(workspacePrefsProvider.notifier);
     final sheet = SheetNavigator.of(context);
 
-    Widget check(bool on) => on ? Icon(AppIcons.selected, size: 20, color: scheme.primary) : const SizedBox(width: 20);
+    Widget check(bool on) => on ? DshIcon(AppIcons.selected, size: 20, color: scheme.primary) : const SizedBox(width: 20);
 
     Future<void> pick(String? group) async {
       await prefs.setGroup(workspaceId, group);

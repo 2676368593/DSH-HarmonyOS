@@ -32,6 +32,7 @@ import 'launch_screen_section.dart';
 import 'theme_packs_section.dart';
 import 'tile_style_picker.dart';
 import 'wallpaper_section.dart';
+import '../../common/jelly_switch.dart';
 
 export 'hue_slider.dart' show HueSlider;
 
@@ -819,7 +820,7 @@ class _WallpaperRow extends ConsumerWidget {
         title: l10n.pluginsFollowWallpaper,
         value: AccentDot(color: seed),
         onTap: () => set(!on),
-        trailing: Switch.adaptive(value: on, onChanged: feelToggle(set)),
+        trailing: JellySwitch(value: on, onChanged: feelToggle(set)),
       ),
     );
   }

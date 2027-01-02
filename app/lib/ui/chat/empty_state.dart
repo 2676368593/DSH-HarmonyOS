@@ -18,6 +18,7 @@ import '../theme/theme.dart';
 import 'empty_actions.dart';
 import 'widgets/stream_row.dart' show StreamChevron;
 import 'widgets/whale_tail.dart';
+import '../theme/dsh_icon.dart';
 
 /// 一条建议:一枚带色底的线性小图标 + 标题 + 一行说明,点了把 [prompt] 填进输入条
 /// 或执行自定义 [onTap]（ui.json / 插件 starter）。
@@ -653,7 +654,7 @@ class _CollapsibleSuggestionsState extends State<_CollapsibleSuggestions> {
                   padding: EdgeInsets.symmetric(horizontal: widget.editorial ? 16 : 8, vertical: 10),
                   child: Row(
                     children: [
-                      Icon(AppIcons.tip, size: 17, color: muted),
+                      DshIcon(AppIcons.tip, size: 17, color: muted),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(widget.label, style: theme.textTheme.titleSmall?.copyWith(color: muted)),

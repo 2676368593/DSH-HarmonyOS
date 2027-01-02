@@ -16,6 +16,7 @@ import '../../ui/remote/ssh_host_form.dart';
 import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';
 import 'desktop_bits.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 class SshHostsCard extends ConsumerWidget {
   const SshHostsCard({super.key});
@@ -51,7 +52,7 @@ class SshHostsCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(
+              DshIcon(
                 hostKindIcon(HostKind.ssh),
                 size: 17,
                 color: anyInHive ? theme.colorScheme.primary : colors.textTertiary,
@@ -202,7 +203,7 @@ class _SshHostRowState extends ConsumerState<_SshHostRow> {
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
-          Icon(
+          DshIcon(
             hostKindIcon(HostKind.ssh),
             size: 18,
             color: observeLive ? theme.colorScheme.onSurface : colors.textTertiary,

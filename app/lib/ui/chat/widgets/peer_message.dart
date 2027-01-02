@@ -21,6 +21,7 @@ import '../empty_actions.dart' show quietCardRim;
 import '../render/markdown_body.dart';
 import '../tool_view.dart';
 import 'stream_row.dart';
+import '../../theme/dsh_icon.dart';
 
 /// What people call the agent at [address].
 String peerName(String address) {
@@ -482,7 +483,7 @@ class _PeerBubbleState extends State<_PeerBubble> {
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(file.isImage ? AppIcons.image : AppIcons.file, size: 14, color: colors.textTertiary),
+                              DshIcon(file.isImage ? AppIcons.image : AppIcons.file, size: 14, color: colors.textTertiary),
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
@@ -590,7 +591,7 @@ class _RoomContextStripState extends State<_RoomContextStrip> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(AppIcons.hive, size: 13, color: tint.honey),
+                  DshIcon(AppIcons.hive, size: 13, color: tint.honey),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
@@ -687,7 +688,7 @@ class _RoomContextStripState extends State<_RoomContextStrip> {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Icon(icon, size: 12, color: color),
+            child: DshIcon(icon, size: 12, color: color),
           ),
           const SizedBox(width: 6),
           Expanded(

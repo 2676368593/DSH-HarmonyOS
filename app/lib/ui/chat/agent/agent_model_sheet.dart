@@ -40,6 +40,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../composer.dart' show Composer;
 import '../model_sheet.dart' show ComposerFootPill, ModelCardGrid, effortLabel;
+import '../../theme/dsh_icon.dart';
 
 /// A model id the backend gave no label for, without its vendor path and
 /// release date: `anthropic/claude-sonnet-4-5-20250929` → `claude-sonnet-4-5`.
@@ -131,7 +132,7 @@ class AgentModelChip extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  Icon(AppIcons.expand, size: 16, color: theme.colorScheme.onSurfaceVariant),
+                  DshIcon(AppIcons.expand, size: 16, color: theme.colorScheme.onSurfaceVariant),
                 ],
               ),
             ),
@@ -299,7 +300,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                   children: [
                     Text(l10n.agentSettingsTitle),
                     const SizedBox(width: 2),
-                    const Icon(AppIcons.disclosure, size: 14),
+                    const DshIcon(AppIcons.disclosure, size: 14),
                   ],
                 ),
               ),

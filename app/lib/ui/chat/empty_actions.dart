@@ -24,6 +24,7 @@ import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'empty_state.dart' show ChatSuggestion;
+import '../theme/dsh_icon.dart';
 
 /// The sizes every empty-state control shares (measured in
 /// `test/chat/empty_actions_test.dart`).
@@ -215,7 +216,7 @@ class QuietChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: EmptyActions.iconSize, color: muted),
+            DshIcon(icon, size: EmptyActions.iconSize, color: muted),
             const SizedBox(width: EmptyActions.iconGap),
           ],
           Flexible(
@@ -228,7 +229,7 @@ class QuietChip extends StatelessWidget {
           ),
           if (trailing != null) ...[
             const SizedBox(width: 2),
-            Icon(trailing, size: EmptyActions.chevronSize, color: muted),
+            DshIcon(trailing, size: EmptyActions.chevronSize, color: muted),
           ],
         ],
       ),
@@ -398,7 +399,7 @@ class SuggestionCard extends StatelessWidget {
                     ),
                     child: SizedBox.square(
                       dimension: SuggestionCardMetrics.badge,
-                      child: Icon(suggestion.icon, size: SuggestionCardMetrics.glyph, color: iconColor),
+                      child: DshIcon(suggestion.icon, size: SuggestionCardMetrics.glyph, color: iconColor),
                     ),
                   ),
                   const SizedBox(width: SuggestionCardMetrics.badgeGap),
@@ -556,7 +557,7 @@ class _DesktopGlassSuggestionCardState extends State<_DesktopGlassSuggestionCard
                         ),
                         child: SizedBox.square(
                           dimension: SuggestionCardMetrics.desktopBadge,
-                          child: Icon(
+                          child: DshIcon(
                             widget.suggestion.icon,
                             size: SuggestionCardMetrics.glyph,
                             color: widget.iconColor,
@@ -847,7 +848,7 @@ class _TipLineState extends State<TipLine> with WidgetsBindingObserver {
           Padding(
             // Sit the bulb on the first line's centre.
             padding: const EdgeInsets.only(top: 1),
-            child: Icon(AppIcons.tip, size: 16, color: dsh.warning),
+            child: DshIcon(AppIcons.tip, size: 16, color: dsh.warning),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -880,7 +881,7 @@ class _TipLineState extends State<TipLine> with WidgetsBindingObserver {
             const SizedBox(width: 6),
             Padding(
               padding: const EdgeInsets.only(top: 1),
-              child: Icon(AppIcons.disclosure, size: 14, color: dsh.textTertiary),
+              child: DshIcon(AppIcons.disclosure, size: 14, color: dsh.textTertiary),
             ),
           ],
         ],
@@ -950,7 +951,7 @@ class SetupItem extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14, color: muted),
+            DshIcon(icon, size: 14, color: muted),
             const SizedBox(width: 5),
             Flexible(
               child: Text(
@@ -961,7 +962,7 @@ class SetupItem extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 2),
-            Icon(AppIcons.expand, size: 14, color: dsh.textTertiary),
+            DshIcon(AppIcons.expand, size: 14, color: dsh.textTertiary),
           ],
         ),
       ),

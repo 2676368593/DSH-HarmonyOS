@@ -14,6 +14,7 @@ import '../common/sheet_title_bar.dart';
 import '../hive/hive_bits.dart';
 import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
 
 /// What the Host in use calls [id]; its bare name when it is not there.
 String _label(List<KnownAgent> known, String id) =>
@@ -65,7 +66,7 @@ class CompanionHelpersSheet extends ConsumerWidget {
         title: name,
         subtitle: away ? l10n.companionHiveHelpersNotHere : null,
         chevron: false,
-        trailing: on ? const Icon(AppIcons.selected, size: 20) : null,
+        trailing: on ? const DshIcon(AppIcons.selected, size: 20) : null,
         onTap: () => pick([
           for (final each in picked ?? const <String>[])
             if (each != id) each,
@@ -95,7 +96,7 @@ class CompanionHelpersSheet extends ConsumerWidget {
                   title: l10n.companionHiveHelpersAll,
                   subtitle: l10n.companionHiveHelpersAllAbout,
                   chevron: false,
-                  trailing: picked == null ? const Icon(AppIcons.selected, size: 20) : null,
+                  trailing: picked == null ? const DshIcon(AppIcons.selected, size: 20) : null,
                   onTap: () => pick(null),
                 ),
               ],

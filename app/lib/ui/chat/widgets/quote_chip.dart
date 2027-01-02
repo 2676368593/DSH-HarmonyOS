@@ -11,6 +11,7 @@ import '../../common/expand_reveal.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../secret_mask.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 引用片:输入框上方的一行,引号 + 单行省略的引文 + ✕。
 ///
@@ -68,7 +69,7 @@ class QuoteChip extends StatelessWidget {
                 dimension: height,
                 child: Center(
                   child: ExcludeSemantics(
-                    child: Icon(AppIcons.quote, size: glyph, color: muted),
+                    child: DshIcon(AppIcons.quote, size: glyph, color: muted),
                   ),
                 ),
               ),
@@ -93,7 +94,7 @@ class QuoteChip extends StatelessWidget {
                   child: SizedBox.square(
                     dimension: height,
                     child: Center(
-                      child: Icon(AppIcons.close, size: glyph, color: colors.onSurfaceVariant),
+                      child: DshIcon(AppIcons.close, size: glyph, color: colors.onSurfaceVariant),
                     ),
                   ),
                 ),

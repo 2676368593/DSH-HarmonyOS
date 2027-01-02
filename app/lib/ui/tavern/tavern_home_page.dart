@@ -42,6 +42,7 @@ import 'tavern_quick_replies_page.dart';
 import 'tavern_settings_page.dart';
 import 'tavern_arrive.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// The home's four sections.
 enum TavernSection { shelf, chats, library, me }
@@ -583,7 +584,7 @@ class _ChatRow extends ConsumerWidget {
                 Row(
                   children: [
                     if (group) ...[
-                      Icon(
+                      DshIcon(
                         AppIcons.groupChat,
                         key: ValueKey('tavern-chat-group-${chat.id}'),
                         size: 14,
@@ -689,13 +690,13 @@ class _ShelfLabel extends ConsumerWidget {
               IconButton(
                 key: const ValueKey('tavern-shelf-export'),
                 tooltip: l10n.tavernShelfExport,
-                icon: const Icon(AppIcons.share, size: 20),
+                icon: const DshIcon(AppIcons.share, size: 20),
                 onPressed: picked == 0 ? null : onExport,
               ),
               IconButton(
                 key: const ValueKey('tavern-shelf-delete'),
                 tooltip: l10n.commonDelete,
-                icon: Icon(AppIcons.delete, size: 20, color: picked == 0 ? null : dsh.danger),
+                icon: DshIcon(AppIcons.delete, size: 20, color: picked == 0 ? null : dsh.danger),
                 onPressed: picked == 0 ? null : onDelete,
               ),
               TextButton(
@@ -733,7 +734,7 @@ class _ShelfLabel extends ConsumerWidget {
                 ]),
               ),
               iconAlignment: IconAlignment.end,
-              icon: Icon(AppIcons.dropdown, size: 16, color: dsh.textTertiary),
+              icon: DshIcon(AppIcons.dropdown, size: 16, color: dsh.textTertiary),
               label: Text(
                 name(order),
                 semanticsLabel: '${l10n.tavernShelfSort}：${name(order)}',
@@ -818,7 +819,7 @@ class _CharacterTile extends ConsumerWidget {
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(3),
-                            child: Icon(AppIcons.done, size: 14, color: picked ? Colors.white : Colors.transparent),
+                            child: DshIcon(AppIcons.done, size: 14, color: picked ? Colors.white : Colors.transparent),
                           ),
                         ),
                       ),
@@ -836,7 +837,7 @@ class _CharacterTile extends ConsumerWidget {
                                 ),
                                 child: const Padding(
                                   padding: EdgeInsets.all(5),
-                                  child: Icon(AppIcons.favoriteActive, size: 14, color: Colors.white),
+                                  child: DshIcon(AppIcons.favoriteActive, size: 14, color: Colors.white),
                                 ),
                               )
                             : const SizedBox.shrink(),

@@ -28,6 +28,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'share_code_widgets.dart';
 import 'share_out.dart';
+import '../theme/dsh_icon.dart';
 
 /// The link (or file) for [payload], and the ways out.
 class ShareCodePanel extends ConsumerStatefulWidget {
@@ -358,7 +359,7 @@ class _GistLinkState extends ConsumerState<_GistLink> {
         children: [
           Row(
             children: [
-              Icon(
+              DshIcon(
                 widget.made ? AppIcons.success : AppIcons.document,
                 size: 18,
                 color: widget.made ? colors.success : colors.textTertiary,

@@ -14,6 +14,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'stream_row.dart';
 import 'turn_failure_text.dart';
+import '../../theme/dsh_icon.dart';
 
 /// pi-ai's wording when a subscription's stored grant can't be refreshed
 /// (revoked, expired, signed out elsewhere) or is gone from its route.
@@ -170,7 +171,7 @@ class _NoticeRowState extends State<NoticeRow> {
                     color: isError ? dsh.dangerContainer : null,
                     shape: Squircle.border(StreamRow.lead * 0.32),
                   ),
-                  child: Icon(
+                  child: DshIcon(
                     icon,
                     size: isError ? StreamRow.lead * 0.6 : 16,
                     color: isError ? dsh.onDangerContainer : dsh.textTertiary,
@@ -333,7 +334,7 @@ class _ErrorBannerState extends State<ErrorBanner> with WidgetsBindingObserver {
     );
     final row = Row(
       children: [
-        Icon(info ? AppIcons.info : AppIcons.error, size: 17, color: accent),
+        DshIcon(info ? AppIcons.info : AppIcons.error, size: 17, color: accent),
         const SizedBox(width: 8),
         Expanded(
           child: details == null
@@ -350,7 +351,7 @@ class _ErrorBannerState extends State<ErrorBanner> with WidgetsBindingObserver {
               turns: _open ? 0.5 : 0,
               duration: AppMotion.of(context, AppMotion.quick),
               curve: AppMotion.std,
-              child: const Icon(AppIcons.expand),
+              child: const DshIcon(AppIcons.expand),
             ),
           ),
         if (widget.action case final action?)
@@ -365,7 +366,7 @@ class _ErrorBannerState extends State<ErrorBanner> with WidgetsBindingObserver {
             onPressed: onDismiss,
             iconSize: 18,
             style: IconButton.styleFrom(minimumSize: const Size(40, 40), foregroundColor: onContainer),
-            icon: const Icon(AppIcons.close),
+            icon: const DshIcon(AppIcons.close),
           ),
       ],
     );
@@ -419,7 +420,7 @@ class _ErrorBannerState extends State<ErrorBanner> with WidgetsBindingObserver {
                                   visualDensity: VisualDensity.compact,
                                 ),
                                 onPressed: _copy,
-                                icon: const Icon(AppIcons.copy, size: 16),
+                                icon: const DshIcon(AppIcons.copy, size: 16),
                                 label: Text(l10n.commonCopy),
                               ),
                             ),

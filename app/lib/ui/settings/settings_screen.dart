@@ -75,6 +75,7 @@ import 'search/settings_search_page.dart';
 import 'settings_widgets.dart';
 import 'system_access_page.dart';
 import 'voice_settings_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// One hue per group on the hub: rows of a group share it.
 abstract final class SettingsHues {
@@ -621,7 +622,7 @@ class _DesktopSettingsSearch extends StatelessWidget {
               SizedBox(
                 width: SearchCapsule.slot,
                 height: height,
-                child: Icon(AppIcons.search, size: 19, color: dsh.textTertiary),
+                child: DshIcon(AppIcons.search, size: 19, color: dsh.textTertiary),
               ),
               const SizedBox(width: SearchCapsule.textGap),
               Expanded(

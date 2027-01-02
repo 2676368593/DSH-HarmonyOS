@@ -15,6 +15,7 @@ import '../common/app_sheet.dart';
 import '../engine/log_view.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// "今天" is decided against this clock; tests pin it.
 DateTime Function() safeModeClock = DateTime.now;
@@ -337,12 +338,12 @@ abstract final class SafeModeActions {
             actions: [
               IconButton(
                 tooltip: l10n.phoneLogCopyAll,
-                icon: const Icon(AppIcons.copy, size: 20),
+                icon: const DshIcon(AppIcons.copy, size: 20),
                 onPressed: lines.isEmpty ? null : () => LogActions.copy(sheet, lines),
               ),
               IconButton(
                 tooltip: l10n.commonShare,
-                icon: const Icon(AppIcons.share, size: 20),
+                icon: const DshIcon(AppIcons.share, size: 20),
                 onPressed: lines.isEmpty ? null : () => unawaited(LogActions.share(lines)),
               ),
             ],

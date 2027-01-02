@@ -24,6 +24,8 @@ import '../providers/provider_widgets.dart' show FormFieldBlock, FormFieldLabel;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// Middle-truncates a long executable path while preserving its root/drive
 /// prefix and executable filename (e.g. `C:\Users\…\npm\claude.cmd`).
@@ -189,7 +191,7 @@ class _AgentWslCardState extends ConsumerState<AgentWslCard> {
             title: l10n.agentWslScanToggle,
             subtitle: l10n.agentWslNoAutoWake,
             subtitleMaxLines: 2,
-            trailing: Switch(value: wsl.enabled, onChanged: _toggling ? null : _toggle),
+            trailing: JellySwitch(value: wsl.enabled, onChanged: _toggling ? null : _toggle),
             onTap: _toggling ? null : () => unawaited(_toggle(!wsl.enabled)),
           ),
           if (wsl.enabled && wsl.distros.isEmpty)
@@ -258,7 +260,7 @@ class AgentCliDetailsSection extends ConsumerWidget {
                   subtitle: truncateCliPath(path),
                   subtitleMaxLines: 2,
                   meta: source,
-                  trailing: Icon(AppIcons.copy, size: 16, color: colors.textTertiary),
+                  trailing: DshIcon(AppIcons.copy, size: 16, color: colors.textTertiary),
                   chevron: false,
                   onTap: () => _copyPath(context, path),
                 ),
@@ -426,7 +428,7 @@ class _CustomCliPathSheetState extends ConsumerState<_CustomCliPathSheet> {
                               ? IconButton(
                                   key: const ValueKey('custom-cli-path-browse'),
                                   tooltip: l10n.agentScanBrowseFile,
-                                  icon: const Icon(AppIcons.folderOpen, size: 18),
+                                  icon: const DshIcon(AppIcons.folderOpen, size: 18),
                                   onPressed: _saving ? null : () => unawaited(_browse()),
                                 )
                               : null,
@@ -635,7 +637,7 @@ class _ManualAgentPathSheetState extends ConsumerState<_ManualAgentPathSheet> {
                               ? IconButton(
                                   key: const ValueKey('manual-agent-path-browse'),
                                   tooltip: l10n.agentScanBrowseFile,
-                                  icon: const Icon(AppIcons.folderOpen, size: 18),
+                                  icon: const DshIcon(AppIcons.folderOpen, size: 18),
                                   onPressed: _saving ? null : () => unawaited(_browse()),
                                 )
                               : null,

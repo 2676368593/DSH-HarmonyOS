@@ -27,6 +27,7 @@ import 'outfit_card.dart';
 import 'porch_sheets.dart';
 import 'porch_style.dart';
 import 'postcard.dart';
+import '../../theme/dsh_icon.dart';
 
 class PorchPage extends ConsumerStatefulWidget {
   const PorchPage({super.key, required this.herName});
@@ -496,7 +497,7 @@ class _StalledVisit extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
       child: Row(
         children: [
-          Icon(AppIcons.retry, size: 18, color: colors.textTertiary),
+          DshIcon(AppIcons.retry, size: 18, color: colors.textTertiary),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -527,7 +528,7 @@ class _QuietNote extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       child: Row(
         children: [
-          Icon(icon, size: 22, color: colors.textTertiary),
+          DshIcon(icon, size: 22, color: colors.textTertiary),
           const SizedBox(width: 14),
           Expanded(
             child: Text(
@@ -620,7 +621,7 @@ class _NeighborRow extends StatelessWidget {
                       ],
                       if (neighbor.pinned) ...[
                         const SizedBox(width: 6),
-                        Icon(AppIcons.pinActive, size: 13, color: colors.textTertiary),
+                        DshIcon(AppIcons.pinActive, size: 13, color: colors.textTertiary),
                       ],
                     ],
                   ),

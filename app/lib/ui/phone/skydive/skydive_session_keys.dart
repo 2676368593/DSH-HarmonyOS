@@ -77,8 +77,8 @@ class _MainKeyState extends State<_MainKey> {
     final glyph = switch (action) {
       _MainAction.signIn => null,
       _MainAction.signingIn => QuietArc(size: 15, color: ink),
-      _MainAction.start => Icon(widget.voice ? AppIcons.voice : AppIcons.play, size: 17, color: ink),
-      _ => Icon(AppIcons.stopGenerating, size: 16, color: ink),
+      _MainAction.start => DshIcon(widget.voice ? AppIcons.voice : AppIcons.play, size: 17, color: ink),
+      _ => DshIcon(AppIcons.stopGenerating, size: 16, color: ink),
     };
     return Pressable(
       enabled: onTap != null,
@@ -217,7 +217,7 @@ class _RoundToggle extends StatelessWidget {
               curve: AppMotion.std,
               builder: (context, drawn, child) =>
                   CustomPaint(foregroundPainter: _StrikePainter(drawn, ink, tint), child: child),
-              child: Icon(icon, size: 20, color: ink),
+              child: DshIcon(icon, size: 20, color: ink),
             ),
           ),
         ),
@@ -297,7 +297,7 @@ class _ModeKey extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 4),
-            Icon(AppIcons.expand, size: 14, color: scheme.onSurfaceVariant),
+            DshIcon(AppIcons.expand, size: 14, color: scheme.onSurfaceVariant),
           ],
         ),
       ),

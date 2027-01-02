@@ -18,6 +18,7 @@ import '../common/sheet_title_bar.dart';
 import '../common/smooth_size.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// A subscription's monogram letter (a plain letter, no brand mark).
 String subscriptionLetter(Subscription s) => switch (s) {
@@ -254,7 +255,7 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glyph = Icon(icon, size: 28, color: color ?? Theme.of(context).colorScheme.onSurfaceVariant);
+    final glyph = DshIcon(icon, size: 28, color: color ?? Theme.of(context).colorScheme.onSurfaceVariant);
     return SizedBox.square(
       dimension: 64,
       child: fill == null
@@ -525,7 +526,7 @@ class _PromptBodyState extends State<_PromptBody> with FieldPaste<_PromptBody> {
             errorMaxLines: 3,
             suffixIcon: IconButton(
               tooltip: l10n.commonPaste,
-              icon: const Icon(AppIcons.paste, size: 20),
+              icon: const DshIcon(AppIcons.paste, size: 20),
               onPressed: widget.busy ? null : _paste,
             ),
           ),

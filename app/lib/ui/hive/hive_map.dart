@@ -24,6 +24,7 @@ import 'hive_map_paint.dart';
 import 'hive_map_parts.dart';
 import 'hive_motion.dart';
 import 'hive_tint.dart';
+import '../theme/dsh_icon.dart';
 
 export 'hive_map_parts.dart' show hiveCellLabel, hiveCellState;
 export 'hive_tint.dart';
@@ -330,7 +331,7 @@ class _HiveMapState extends State<HiveMap> with SingleTickerProviderStateMixin {
                           behavior: HitTestBehavior.opaque,
                           onTap: () => widget.onPickDevice?.call(index),
                           child: Center(
-                            child: Icon(
+                            child: DshIcon(
                               model.devices[index].mobile ? AppIcons.thisPhone : AppIcons.computer,
                               size: radius * 0.66,
                               color: tint.ink.withValues(alpha: 0.5),

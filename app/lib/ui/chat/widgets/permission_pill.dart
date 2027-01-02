@@ -11,6 +11,7 @@ import '../../../l10n/l10n.dart';
 import '../../features/feature_format.dart' show permissionName;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 export 'auto_approve_pill.dart' show AutoApprovePill;
 
@@ -42,7 +43,7 @@ class PermissionPill extends StatelessWidget {
     final fg = dsh.onWarningContainer;
     final name = permissionName(preset);
     const side = PermissionPillMetrics.inset;
-    final glyph = Icon(AppIcons.permissionRisky, size: PermissionPillMetrics.icon, color: fg);
+    final glyph = DshIcon(AppIcons.permissionRisky, size: PermissionPillMetrics.icon, color: fg);
     return Semantics(
       button: true,
       label: l10n.nearbyPermissionPill(name),
@@ -80,7 +81,7 @@ class PermissionPill extends StatelessWidget {
                         const SizedBox(width: 4),
                         SizedBox.square(
                           dimension: PermissionPillMetrics.icon,
-                          child: Icon(AppIcons.disclosure, size: 14, color: fg),
+                          child: DshIcon(AppIcons.disclosure, size: 14, color: fg),
                         ),
                       ],
                     ),
@@ -196,7 +197,7 @@ class _StripRiskChipState extends State<StripRiskChip> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(widget.icon, size: StripRiskChip.glyph, color: fg),
+                  DshIcon(widget.icon, size: StripRiskChip.glyph, color: fg),
                   AnimatedSize(
                     duration: AppMotion.of(context, AppMotion.standard),
                     curve: AppMotion.std,
@@ -218,7 +219,7 @@ class _StripRiskChipState extends State<StripRiskChip> {
                       width: StripRiskChip.glyph,
                       height: StripRiskChip.glyph,
                       decoration: BoxDecoration(color: fg.withValues(alpha: 0.12), shape: BoxShape.circle),
-                      child: Icon(AppIcons.close, size: 12, color: fg),
+                      child: DshIcon(AppIcons.close, size: 12, color: fg),
                     ),
                   ],
                 ],

@@ -10,6 +10,7 @@ import '../common/status_chip.dart';
 import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Dot colour + one word for a provider's state.
 class ProviderHealthView {
@@ -138,7 +139,7 @@ class SelectionTick extends StatelessWidget {
         child: AnimatedOpacity(
           duration: quick,
           opacity: checked ? 1 : 0,
-          child: Icon(AppIcons.selected, size: 14, color: scheme.onPrimary),
+          child: DshIcon(AppIcons.selected, size: 14, color: scheme.onPrimary),
         ),
       ),
     );

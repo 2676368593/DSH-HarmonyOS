@@ -21,6 +21,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'workshop_text.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// The disclosure as a sheet. Completes with the offer the person agreed to
 /// (the object that was on screen), or null when they did not.
@@ -79,7 +80,7 @@ class WorkshopDisclosureView extends StatelessWidget {
                 child: GlassSurface(
                   tier: GlassTier.card,
                   circle: true,
-                  child: Center(child: Icon(AppIcons.apiKey, size: 22, color: theme.colorScheme.onSurfaceVariant)),
+                  child: Center(child: DshIcon(AppIcons.apiKey, size: 22, color: theme.colorScheme.onSurfaceVariant)),
                 ),
               ),
               const SizedBox(height: 16),

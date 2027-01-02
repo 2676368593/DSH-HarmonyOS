@@ -12,6 +12,7 @@ import '../common/list_page_row.dart';
 import '../common/segmented_pill.dart';
 import '../features/feature_widgets.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
 
 /// Host settings only: changing these defaults never selects a model in the
 /// conversation currently open behind the settings page.
@@ -182,7 +183,7 @@ class _NewChatDefaultsCardState extends ConsumerState<NewChatDefaultsCard> {
                 trailing: async.hasError || catalogAsync.hasError || _error != null
                     ? IconButton(
                         tooltip: l10n.commonRetry,
-                        icon: const Icon(AppIcons.refresh),
+                        icon: const DshIcon(AppIcons.refresh),
                         onPressed: _saving
                             ? null
                             : () {

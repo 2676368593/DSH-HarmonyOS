@@ -15,6 +15,8 @@ import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';
 import '../this_computer.dart';
 import 'desktop_bits.dart';
+import '../../ui/theme/dsh_icon.dart';
+import '../../ui/common/jelly_switch.dart';
 
 class RelayCard extends ConsumerStatefulWidget {
   const RelayCard({super.key, required this.relay});
@@ -194,7 +196,7 @@ class _RelayCardState extends ConsumerState<RelayCard> {
         children: [
           Row(
             children: [
-              Icon(
+              DshIcon(
                 AppIcons.pathRelay,
                 size: 17,
                 color: relay.enabled ? theme.colorScheme.primary : colors.textTertiary,
@@ -259,7 +261,7 @@ class _RelayCardState extends ConsumerState<RelayCard> {
                 ),
               ),
               const SizedBox(width: 4),
-              Switch(
+              JellySwitch(
                 key: const ValueKey('devices-relay-switch'),
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 value: relay.enabled,
@@ -291,7 +293,7 @@ class _RelayCardState extends ConsumerState<RelayCard> {
                         mainAxisSize: MainAxisSize.min,
                         spacing: 4,
                         children: [
-                          Icon(AppIcons.lock, size: 11, color: colors.textTertiary),
+                          DshIcon(AppIcons.lock, size: 11, color: colors.textTertiary),
                           Text(
                             l10n.desktopRelayTokenConfigured,
                             style: theme.textTheme.labelSmall?.copyWith(color: colors.textTertiary),
@@ -315,7 +317,7 @@ class _RelayCardState extends ConsumerState<RelayCard> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 1.5),
-                  child: Icon(AppIcons.warning, size: 14, color: colors.danger),
+                  child: DshIcon(AppIcons.warning, size: 14, color: colors.danger),
                 ),
                 Expanded(
                   child: Text(
@@ -410,7 +412,7 @@ class _RelayCardState extends ConsumerState<RelayCard> {
                         ? l10n.desktopRelayTokenKeepHint
                         : l10n.desktopRelayTokenHint,
                     suffix: IconButton(
-                      icon: Icon(_obscureToken ? AppIcons.showSecret : AppIcons.hideSecret, size: 17),
+                      icon: DshIcon(_obscureToken ? AppIcons.showSecret : AppIcons.hideSecret, size: 17),
                       onPressed: () => setState(() => _obscureToken = !_obscureToken),
                     ),
                   ),

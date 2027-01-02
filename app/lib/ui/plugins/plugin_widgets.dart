@@ -12,6 +12,7 @@ import '../theme/theme.dart';
 import '../common/brief_notice.dart';
 import '../common/display_image.dart';
 import '../common/fluid_bits.dart';
+import '../theme/dsh_icon.dart';
 
 /// Plugin icon, app-store style: a rounded square (continuous corners, about
 /// a quarter of the side) holding a lazily loaded https image or an inline
@@ -298,7 +299,7 @@ class _PluginLogBoxState extends State<PluginLogBox> {
               turns: _open ? 0.5 : 0,
               duration: AppMotion.of(context, AppMotion.collapse),
               curve: AppMotion.collapseCurve,
-              child: const Icon(AppIcons.expand, size: 18),
+              child: const DshIcon(AppIcons.expand, size: 18),
             ),
             label: Text(_open ? l10n.commonCollapse : (widget.title ?? l10n.pluginsViewDetails)),
           ),
@@ -324,7 +325,7 @@ class _PluginLogBoxState extends State<PluginLogBox> {
                     visualDensity: VisualDensity.compact,
                     icon: _copied && AppMotion.fluid(context)
                         ? DrawnCheck(size: 16, color: theme.colorScheme.primary)
-                        : Icon(
+                        : DshIcon(
                             _copied ? AppIcons.done : AppIcons.copy,
                             size: 16,
                             color: _copied ? theme.colorScheme.primary : colors.textTertiary,
@@ -397,7 +398,7 @@ class PluginTrustNote extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(AppIcons.permissions, size: 18, color: colors.onWarningContainer),
+            DshIcon(AppIcons.permissions, size: 18, color: colors.onWarningContainer),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -471,7 +472,7 @@ class _PluginCommandBoxState extends State<PluginCommandBox> {
             tooltip: _copied ? l10n.commonCopied : l10n.pluginsCopyCommand,
             icon: _copied && AppMotion.fluid(context)
                 ? DrawnCheck(size: 18, color: theme.colorScheme.primary)
-                : Icon(
+                : DshIcon(
                     _copied ? AppIcons.done : AppIcons.copy,
                     size: 18,
                     color: _copied ? theme.colorScheme.primary : colors.textTertiary,

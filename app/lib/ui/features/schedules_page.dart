@@ -35,6 +35,7 @@ import '../common/smooth_size.dart';
 import 'schedule_editor/schedule_editor_page.dart';
 import 'schedule_editor/schedule_pickers.dart' show zoneLabel;
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 enum ScheduleFilter { all, active, ended }
 
@@ -354,7 +355,7 @@ class _ScheduleDetailPageState extends ConsumerState<ScheduleDetailPage> {
           ),
           child: SizedBox.square(
             dimension: 56,
-            child: Icon(
+            child: DshIcon(
               task.recurring ? AppIcons.recurring : AppIcons.automation,
               size: 26,
               color: task.active ? colors.onIdentity[5] : colors.textTertiary,

@@ -23,6 +23,7 @@ import '../common/sheet_title_bar.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../workshop/workshop_sign_in.dart' show showGitHubSignInSheet;
+import '../theme/dsh_icon.dart';
 
 /// What the row says, or null when it should not show.
 String? pullRequestRowValue(L10n l10n, PullRequestLookup lookup, {required bool signedIn}) {
@@ -68,7 +69,7 @@ Widget _stateGlyph(BuildContext context, PullState state, {double size = 20}) {
   final (icon, color) = pullStateGlyph(context, state);
   return Semantics(
     label: pullStateLabel(context.l10n, state),
-    child: Icon(icon, size: size, color: color),
+    child: DshIcon(icon, size: size, color: color),
   );
 }
 
@@ -305,7 +306,7 @@ class PullRequestSheet extends ConsumerWidget {
                         key: const ValueKey('pull-request-open'),
                         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                         onPressed: () => unawaited(_open(context, ref, web)),
-                        icon: const Icon(AppIcons.openExternal, size: 18),
+                        icon: const DshIcon(AppIcons.openExternal, size: 18),
                         label: Text(l10n.pullRequestOpenOnGitHub),
                       ),
                     ),
@@ -444,7 +445,7 @@ class _PullChecksState extends State<_PullChecks> {
               turns: _all ? 0.5 : 0,
               duration: AppMotion.of(context, AppMotion.collapse),
               curve: AppMotion.collapseCurve,
-              child: Icon(AppIcons.expand, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              child: DshIcon(AppIcons.expand, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             title: _all ? l10n.pullRequestChecksHideRest : l10n.pullRequestChecksShowRest(rest),
             chevron: false,

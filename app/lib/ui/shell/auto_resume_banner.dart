@@ -21,6 +21,7 @@ import '../common/sheet_title_bar.dart';
 import '../common/status_chip.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Sends [decision] once; never replayed after an unclear answer. False
 /// when it did not go through (the person is told).
@@ -140,7 +141,7 @@ class _Card extends ConsumerWidget {
                               padding: const EdgeInsets.all(2),
                               child: CircularProgressIndicator(strokeWidth: 1.8, color: colors.primary),
                             )
-                          : Icon(AppIcons.history, size: 20, color: colors.primary),
+                          : DshIcon(AppIcons.history, size: 20, color: colors.primary),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -383,7 +384,7 @@ class _ItemRow extends StatelessWidget {
             scale: chosen ? 1 : 0,
             duration: duration,
             curve: Curves.easeOutBack,
-            child: Icon(AppIcons.done, size: 12, color: colors.onPrimary),
+            child: DshIcon(AppIcons.done, size: 12, color: colors.onPrimary),
           ),
         ),
         null,
@@ -396,16 +397,16 @@ class _ItemRow extends StatelessWidget {
         null,
       ),
       'resumed' => (
-        Icon(AppIcons.done, size: 18, color: dsh.success),
+        DshIcon(AppIcons.done, size: 18, color: dsh.success),
         item.errorCode == 'SESSION_AUTO_RESUME_UNFLUSHED' ? l10n.autoResumeUnflushed : l10n.autoResumeResumed,
         item.errorCode == null ? null : dsh.warning,
       ),
       'failed' => (
-        Icon(AppIcons.error, size: 18, color: dsh.warning),
+        DshIcon(AppIcons.error, size: 18, color: dsh.warning),
         item.error ?? l10n.autoResumeFailedItem,
         dsh.warning,
       ),
-      _ => (Icon(AppIcons.history, size: 18, color: dsh.textTertiary), item.status, null),
+      _ => (DshIcon(AppIcons.history, size: 18, color: dsh.textTertiary), item.status, null),
     };
     return ListPageRow(
       leading: SizedBox.square(

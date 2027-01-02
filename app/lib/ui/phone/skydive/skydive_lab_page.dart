@@ -31,6 +31,8 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../dnd_mode_page.dart';
 import '../phone_widgets.dart';
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 part 'skydive_feedback_card.dart';
 part 'skydive_more_sheet.dart';

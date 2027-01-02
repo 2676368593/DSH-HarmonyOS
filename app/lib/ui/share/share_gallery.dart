@@ -23,6 +23,7 @@ import '../chat/render/markdown_image.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'share_content.dart';
+import '../theme/dsh_icon.dart';
 
 /// The conversation and shared decode limit for a card's galleries.
 class ShareImageScope extends InheritedWidget {
@@ -516,7 +517,7 @@ class _Placeholder extends StatelessWidget {
     return ColoredBox(
       color: color,
       child: glyph
-          ? Center(child: Icon(AppIcons.image, size: 20, color: colors.textTertiary.withValues(alpha: 0.7)))
+          ? Center(child: DshIcon(AppIcons.image, size: 20, color: colors.textTertiary.withValues(alpha: 0.7)))
           : null,
     );
   }

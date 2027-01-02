@@ -46,6 +46,7 @@ import 'tavern_runs_page.dart';
 import 'tavern_search_page.dart';
 import 'tavern_storybook_page.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 enum TavernStageTab { session, state, director, turn }
 
@@ -959,7 +960,7 @@ class _StateViewState extends ConsumerState<_StateView> {
                                   AnimatedRotation(
                                     turns: open ? 0.25 : 0,
                                     duration: AppMotion.of(context, AppMotion.standard),
-                                    child: Icon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
+                                    child: DshIcon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
                                   ),
                                 ],
                               ],

@@ -23,6 +23,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'tavern_ink.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// One page of the story: a paragraph of a message, or part of a long one.
 class TavernPage {
@@ -787,7 +788,7 @@ class _TavernVisualNovelViewState extends State<TavernVisualNovelView> with Sing
                                 iconSize: _BoxKey.glyph,
                                 color: dsh.textTertiary,
                                 onPressed: _openLog,
-                                icon: Icon(AppIcons.history),
+                                icon: DshIcon(AppIcons.history),
                               ),
                             ),
                           ],

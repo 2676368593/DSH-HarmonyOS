@@ -26,6 +26,7 @@ import 'workshop_mine_reason_field.dart';
 import 'workshop_mine_text.dart';
 import 'workshop_text.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens the report form for [entry] (the release the detail sheet shows).
 Future<void> showWorkshopReportSheet(BuildContext context, WorkshopEntry entry) {
@@ -178,7 +179,7 @@ class _WorkshopReportSheetState extends ConsumerState<WorkshopReportSheet> {
                     children: [
                       Row(
                         children: [
-                          Icon(AppIcons.warning, size: 18, color: colors.warning),
+                          DshIcon(AppIcons.warning, size: 18, color: colors.warning),
                           const SizedBox(width: 8),
                           Expanded(child: Text(l10n.workshopReportUnknownTitle, style: theme.textTheme.titleSmall)),
                         ],

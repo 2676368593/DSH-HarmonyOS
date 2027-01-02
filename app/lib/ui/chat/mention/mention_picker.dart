@@ -11,6 +11,7 @@ import '../../theme/theme.dart';
 import '../slash_palette.dart';
 import 'mention_chip.dart';
 import 'mention_controller.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 输入框上方的引用面板:和指令面板同一个玻璃浮层、同样的行解剖。
 ///
@@ -60,7 +61,7 @@ class MentionPicker extends StatelessWidget {
                         dimension: 16,
                         child: CircularProgressIndicator(strokeWidth: 2, color: dsh.textTertiary),
                       )
-                    : Icon(AppIcons.noResults, size: 20, color: dsh.textTertiary),
+                    : DshIcon(AppIcons.noResults, size: 20, color: dsh.textTertiary),
               ),
             ),
             const SizedBox(width: 10),
@@ -189,7 +190,7 @@ class _MentionTile extends StatelessWidget {
             children: [
               SizedBox(
                 width: 32,
-                child: Icon(
+                child: DshIcon(
                   item.icon ?? (item.subagent ? AppIcons.subagents : MentionChip.iconFor(item.kind)),
                   size: 20,
                   color: colors.onSurfaceVariant,
@@ -227,7 +228,7 @@ class _MentionTile extends StatelessWidget {
                 duration: AppMotion.of(context, AppMotion.quick),
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8),
-                  child: Icon(AppIcons.enterKey, size: 16, color: dsh.textTertiary),
+                  child: DshIcon(AppIcons.enterKey, size: 16, color: dsh.textTertiary),
                 ),
               ),
               if (onDrill case final drill?)
@@ -237,7 +238,7 @@ class _MentionTile extends StatelessWidget {
                   child: SizedBox(
                     width: 40,
                     height: 36,
-                    child: Icon(AppIcons.disclosure, size: 20, color: dsh.textTertiary),
+                    child: DshIcon(AppIcons.disclosure, size: 20, color: dsh.textTertiary),
                   ),
                 ),
             ],

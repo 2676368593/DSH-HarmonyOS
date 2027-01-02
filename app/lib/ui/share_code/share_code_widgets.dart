@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// One action of [ShareActionRow].
 class ShareAction {
@@ -85,7 +86,7 @@ class ShareActionRow extends StatelessWidget {
                                     color: scheme.onSurfaceVariant,
                                   ),
                                 )
-                              : Icon(
+                              : DshIcon(
                                   a.done ? AppIcons.done : a.icon,
                                   key: ValueKey(a.done),
                                   size: 22,
@@ -149,7 +150,7 @@ class ShareCheck extends StatelessWidget {
               : BorderSide(color: enabled ? scheme.outline : colors.textDisabled.withValues(alpha: 0.5), width: 1.5),
         ),
       ),
-      child: on ? Icon(AppIcons.selected, size: 15, color: scheme.surface) : null,
+      child: on ? DshIcon(AppIcons.selected, size: 15, color: scheme.surface) : null,
     );
   }
 }
@@ -168,7 +169,7 @@ class ProfileTile extends StatelessWidget {
       decoration: ShapeDecoration(color: colors.identity[slot], shape: Squircle.border(size * 0.25)),
       child: SizedBox.square(
         dimension: size,
-        child: Icon(AppIcons.configure, size: size * 0.46, color: colors.onIdentity[slot]),
+        child: DshIcon(AppIcons.configure, size: size * 0.46, color: colors.onIdentity[slot]),
       ),
     );
   }

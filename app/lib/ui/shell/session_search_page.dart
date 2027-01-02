@@ -27,6 +27,7 @@ import '../theme/theme.dart';
 import 'drawer/session_deletion.dart';
 import 'page_frame.dart';
 import 'sessions_drawer.dart' show sessionSelectionColor, sessionTitle;
+import '../theme/dsh_icon.dart';
 
 /// "搜索对话" at the top of the sessions drawer. Opens [SessionSearchPage];
 /// picking a result opens that conversation and closes the drawer.
@@ -72,7 +73,7 @@ class SessionSearchBar extends ConsumerWidget {
           constraints: const BoxConstraints(minHeight: 40),
           child: Row(
             children: [
-              Icon(AppIcons.search, size: 20, color: tertiary),
+              DshIcon(AppIcons.search, size: 20, color: tertiary),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
@@ -393,7 +394,7 @@ class _SearchField extends StatelessWidget {
             isCollapsed: true,
             hintText: hint ?? l10n.shellSearchChats,
             hintStyle: theme.textTheme.bodyLarge?.copyWith(fontSize: 15, height: 1.3, color: tertiary),
-            prefixIcon: Icon(AppIcons.search, size: 20, color: tertiary),
+            prefixIcon: DshIcon(AppIcons.search, size: 20, color: tertiary),
             prefixIconConstraints: const BoxConstraints(minWidth: 42, minHeight: 44),
             suffixIcon: ValueListenableBuilder<TextEditingValue>(
               valueListenable: controller,
@@ -406,7 +407,7 @@ class _SearchField extends StatelessWidget {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         minimumSize: const Size(40, 40),
                       ),
-                      icon: Icon(AppIcons.clear, size: 18, color: tertiary),
+                      icon: DshIcon(AppIcons.clear, size: 18, color: tertiary),
                     ),
             ),
             suffixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 44),
@@ -601,7 +602,7 @@ Future<void> _openArchived(
               SheetGroup(
                 children: [
                   ListTile(
-                    leading: const Icon(AppIcons.unarchive),
+                    leading: const DshIcon(AppIcons.unarchive),
                     title: Text(context.l10n.shellRestoreAndOpen),
                     onTap: () => Navigator.pop(sheet, _ArchivedAction.restore),
                   ),
@@ -748,7 +749,7 @@ class SearchResultTile extends StatelessWidget {
                       ),
                       if (highlighted) ...[
                         const SizedBox(width: 8),
-                        Icon(AppIcons.enterKey, size: 14, color: colors.textTertiary),
+                        DshIcon(AppIcons.enterKey, size: 14, color: colors.textTertiary),
                       ],
                     ],
                   ),
@@ -756,7 +757,7 @@ class SearchResultTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Row(
                       children: [
-                        Icon(AppIcons.workspace, size: 13, color: colors.textTertiary),
+                        DshIcon(AppIcons.workspace, size: 13, color: colors.textTertiary),
                         const SizedBox(width: 4),
                         Flexible(
                           child: HighlightedText(

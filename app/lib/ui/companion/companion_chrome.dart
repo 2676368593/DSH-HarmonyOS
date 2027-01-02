@@ -32,6 +32,7 @@ import 'companion_live_process.dart';
 import 'companion_log_rows.dart' show CompanionEven, CompanionLogPane, CompanionYourWords;
 import 'companion_shore.dart';
 import 'companion_water.dart' show CompanionPondering;
+import '../theme/dsh_icon.dart';
 
 /// Screen edge to floating controls (polish-guide.md §1).
 const companionEdge = 12.0;
@@ -554,7 +555,7 @@ class CompanionPill extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 7,
       children: [
-        Icon(icon, size: 15, color: onTap == null ? color : scheme.primary),
+        DshIcon(icon, size: 15, color: onTap == null ? color : scheme.primary),
         Flexible(
           child: Text(
             label,
@@ -563,7 +564,7 @@ class CompanionPill extends StatelessWidget {
             style: theme.textTheme.bodySmall?.copyWith(color: color),
           ),
         ),
-        if (onTap != null) Icon(AppIcons.disclosure, size: 13, color: quiet),
+        if (onTap != null) DshIcon(AppIcons.disclosure, size: 13, color: quiet),
       ],
     );
     if (onTap == null) return Padding(padding: const EdgeInsets.fromLTRB(10, 5, 10, 8), child: line);

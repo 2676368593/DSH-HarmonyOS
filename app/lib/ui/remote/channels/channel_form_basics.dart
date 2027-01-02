@@ -24,6 +24,7 @@ import '../../settings/settings_widgets.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'channel_draft.dart';
+import '../../theme/dsh_icon.dart';
 
 class ChannelBasicsSection extends StatelessWidget {
   const ChannelBasicsSection({
@@ -220,7 +221,7 @@ class ChannelBasicsSection extends StatelessWidget {
                         error: keyError == null ? null : const SizedBox.shrink(),
                         suffixIcon: IconButton(
                           tooltip: draft.key.masked ? l10n.engineFieldShow : l10n.commonHide,
-                          icon: Icon(draft.key.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                          icon: DshIcon(draft.key.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                           onPressed: () => setLocal(() => draft.key.masked = !draft.key.masked),
                         ),
                       ),

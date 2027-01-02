@@ -21,6 +21,7 @@ import 'dsh_ui_plugin_figures.dart';
 import 'dsh_ui_plugin_styles.dart';
 import 'dsh_ui_style.dart';
 import 'dsh_ui_widgets.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 插件视图的上下文：点按交给谁、同源图片怎么取、要不要播生长动画。
 /// 有它就按插件视图画（options / confirm 走 invoke）；[onAction] 为 null 时
@@ -260,7 +261,7 @@ class _DshUiListBlockState extends State<DshUiListBlock> with _Invoking {
                 dimension: 20,
                 child: item.icon == null
                     ? null
-                    : Icon(
+                    : DshIcon(
                         nativeIcon(item.icon!) ?? AppIcons.running,
                         size: 20,
                         color: tone ?? colors.onSurfaceVariant,
@@ -314,7 +315,7 @@ class _DshUiListBlockState extends State<DshUiListBlock> with _Invoking {
                 dimension: 16,
                 child: waiting
                     ? const _Spinner(size: 14)
-                    : Icon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
+                    : DshIcon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
               ),
             ],
           ],
@@ -664,7 +665,7 @@ class DshUiActionButton extends StatelessWidget {
                         : Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: 6)],
+                              if (icon != null) ...[DshIcon(icon, size: 18, color: fg), const SizedBox(width: 6)],
                               Flexible(
                                 child: Text(
                                   label,
@@ -800,7 +801,7 @@ class _Unavailable extends StatelessWidget {
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(AppIcons.imageBroken, size: 16, color: dsh.textTertiary),
+                DshIcon(AppIcons.imageBroken, size: 16, color: dsh.textTertiary),
                 const SizedBox(width: 8),
                 Text(
                   context.l10n.plugViewImageUnavailable,
@@ -1075,7 +1076,7 @@ class DshUiEmptyStateBlock extends StatelessWidget {
                 height: DshUiGalleryMetrics.emptyBadge,
                 decoration: BoxDecoration(color: badge, shape: BoxShape.circle),
                 alignment: Alignment.center,
-                child: Icon(
+                child: DshIcon(
                   (node.icon == null ? null : nativeIcon(node.icon)) ?? AppIcons.empty,
                   size: DshUiGalleryMetrics.emptyIcon,
                   color: colors.primary,
@@ -1267,7 +1268,7 @@ class _DshUiGalleryBlockState extends State<DshUiGalleryBlock> with _Invoking {
       height: height,
       decoration: ShapeDecoration(color: well, shape: Squircle.border(DshUiGalleryMetrics.radius)),
       alignment: Alignment.center,
-      child: Icon(AppIcons.imageBroken, size: 20, color: colors.onSurfaceVariant),
+      child: DshIcon(AppIcons.imageBroken, size: 20, color: colors.onSurfaceVariant),
     );
     Widget picture = provider == null
         ? placeholder

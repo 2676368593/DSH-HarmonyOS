@@ -23,6 +23,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'workspace_actions.dart';
 import 'workspace_format.dart';
+import '../theme/dsh_icon.dart';
 
 /// The row in the drawer. Hidden until the host's workspace list arrives
 /// (and on hosts without one).
@@ -73,7 +74,7 @@ class WorkspaceSwitcher extends ConsumerWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
+                    DshIcon(
                       selected == null && retained?.scoped != true ? AppIcons.conversations : AppIcons.workspace,
                       size: 18,
                       color: theme.colorScheme.onSurfaceVariant,
@@ -88,7 +89,7 @@ class WorkspaceSwitcher extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: 2),
-                    Icon(AppIcons.expand, size: 18, color: tertiary),
+                    DshIcon(AppIcons.expand, size: 18, color: tertiary),
                   ],
                 ),
               ),

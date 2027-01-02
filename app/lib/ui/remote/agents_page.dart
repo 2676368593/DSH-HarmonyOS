@@ -57,6 +57,7 @@ import 'agent_scan_widgets.dart';
 import 'agent_settings_page.dart';
 import 'model_channels_page.dart';
 import 'agent_sign_in_page.dart' show AgentRowSpinner, agentSignInSummary;
+import '../theme/dsh_icon.dart';
 
 class AgentsPage extends ConsumerStatefulWidget {
   const AgentsPage({super.key, this.onSelected});
@@ -509,7 +510,7 @@ Future<void> showStartupAgentSheet(BuildContext context, WidgetRef ref) async {
               SizedBox(
                 width: 22,
                 child: selected
-                    ? Icon(AppIcons.isDefault, size: 20, color: scheme.primary)
+                    ? DshIcon(AppIcons.isDefault, size: 20, color: scheme.primary)
                     : null,
               ),
             ],

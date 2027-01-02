@@ -29,6 +29,7 @@ import '../hive/hive_mode_badge.dart' show hiveModeLabel;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'companion_backdrop.dart' show companionCardGlass;
+import '../theme/dsh_icon.dart';
 
 /// Strict 3-axis editorial grid shared across `CompanionProcessCard`,
 /// [CompanionToolCard], and [CompanionToolGroupCard]:
@@ -370,7 +371,7 @@ class _CompanionToolCardState extends State<CompanionToolCard> {
                           width: CompanionProcessGrid.lead,
                           height: 18,
                           child: Center(
-                            child: Icon(ToolGlyphs.iconFor(entry.name), size: 15, color: iconColor),
+                            child: DshIcon(ToolGlyphs.iconFor(entry.name), size: 15, color: iconColor),
                           ),
                         ),
                         const SizedBox(width: CompanionProcessGrid.gap),
@@ -891,8 +892,8 @@ class _CompanionToolGroupCardState extends State<CompanionToolGroupCard> {
                   ? QuietArc(size: 13.5, color: scheme.primary)
                   : ThinkingOrb(state: companionToolOrbState(activeEntry), size: OrbSize.px20, displaySize: 15))
             : failedCount > 0
-            ? Icon(AppIcons.error, size: 14.5, color: dsh.danger)
-            : Icon(ToolGlyphs.iconFor(leadName), size: 15, color: leadToneColor),
+            ? DshIcon(AppIcons.error, size: 14.5, color: dsh.danger)
+            : DshIcon(ToolGlyphs.iconFor(leadName), size: 15, color: leadToneColor),
       ),
     );
 
@@ -1093,7 +1094,7 @@ class CompanionLiveToolBadge extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 6,
           children: [
-            Icon(ToolGlyphs.iconFor(name), size: 15, color: iconColor),
+            DshIcon(ToolGlyphs.iconFor(name), size: 15, color: iconColor),
             Flexible(
               child: TextShimmer(
                 label,
@@ -1152,7 +1153,7 @@ class _ProcessChevron extends StatelessWidget {
     turns: open ? 0.5 : 0.0,
     duration: AppMotion.of(context, AppMotion.quick),
     curve: AppMotion.collapseCurve,
-    child: Icon(
+    child: DshIcon(
       AppIcons.expand,
       size: CompanionProcessGrid.chevronSize,
       color: DshColors.of(context).textTertiary,
@@ -1170,18 +1171,18 @@ class _StatusTrail extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final dsh = DshColors.of(context);
     if (entry.isNeedsApproval) {
-      return Icon(AppIcons.approval, size: 13, color: dsh.warning);
+      return DshIcon(AppIcons.approval, size: 13, color: dsh.warning);
     }
     return switch (entry.status) {
       CompanionToolStatus.running => AppMotion.fluid(context)
           ? QuietArc(size: 13, color: scheme.primary)
           : ThinkingOrb(state: companionToolOrbState(entry), size: OrbSize.px20, displaySize: 14.5),
       CompanionToolStatus.succeeded => AppMotion.reduced(context)
-          ? Icon(AppIcons.done, size: 13, color: dsh.success)
+          ? DshIcon(AppIcons.done, size: 13, color: dsh.success)
           : DrawnCheck(size: 13, color: dsh.success),
-      CompanionToolStatus.failed => Icon(AppIcons.failed, size: 13, color: dsh.danger),
-      CompanionToolStatus.denied => Icon(AppIcons.blocked, size: 13, color: dsh.warning),
-      CompanionToolStatus.cancelled => Icon(AppIcons.stopped, size: 13, color: dsh.textTertiary),
+      CompanionToolStatus.failed => DshIcon(AppIcons.failed, size: 13, color: dsh.danger),
+      CompanionToolStatus.denied => DshIcon(AppIcons.blocked, size: 13, color: dsh.warning),
+      CompanionToolStatus.cancelled => DshIcon(AppIcons.stopped, size: 13, color: dsh.textTertiary),
     };
   }
 }
@@ -1323,7 +1324,7 @@ class _RoomLink extends StatelessWidget {
         ),
         if (onTap != null) ...[
           const SizedBox(width: 1),
-          Icon(AppIcons.disclosure, size: 11, color: linkColor.withValues(alpha: 0.85)),
+          DshIcon(AppIcons.disclosure, size: 11, color: linkColor.withValues(alpha: 0.85)),
         ],
       ],
     );
@@ -1381,7 +1382,7 @@ class _InlineTag extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     spacing: 3,
     children: [
-      if (icon != null) Icon(icon, size: 11.5, color: color),
+      if (icon != null) DshIcon(icon, size: 11.5, color: color),
       Text(
         label,
         maxLines: 1,
@@ -1505,7 +1506,7 @@ class _ExpandedBody extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 4,
                       children: [
-                        Icon(AppIcons.hive, size: 12.5, color: linkColor),
+                        DshIcon(AppIcons.hive, size: 12.5, color: linkColor),
                         Text(
                           openRoomLabel,
                           style: theme.textTheme.labelSmall?.copyWith(
@@ -1514,7 +1515,7 @@ class _ExpandedBody extends StatelessWidget {
                             fontSize: 12,
                           ),
                         ),
-                        Icon(AppIcons.disclosure, size: 11.5, color: linkColor.withValues(alpha: 0.85)),
+                        DshIcon(AppIcons.disclosure, size: 11.5, color: linkColor.withValues(alpha: 0.85)),
                       ],
                     ),
                   ),

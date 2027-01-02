@@ -12,6 +12,7 @@ import '../../../l10n/l10n.dart';
 import '../../common/smooth_size.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Where list items' text starts, in ems of its text: the same column for
 /// bullets and numbers, so a nested list's markers sit under its parent's
@@ -850,7 +851,7 @@ class _MarkdownDisclosureState extends State<MarkdownDisclosure> {
                   turns: _open ? 0.25 : 0,
                   duration: duration,
                   curve: AppMotion.std,
-                  child: Icon(AppIcons.disclosure, size: fontSize * 1.25, color: theme.colorScheme.onSurfaceVariant),
+                  child: DshIcon(AppIcons.disclosure, size: fontSize * 1.25, color: theme.colorScheme.onSurfaceVariant),
                 ),
                 SizedBox(width: fontSize * 0.25),
                 Flexible(

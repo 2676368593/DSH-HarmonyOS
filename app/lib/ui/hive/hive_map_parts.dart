@@ -17,6 +17,7 @@ import 'hive_layout.dart';
 import 'hive_map_paint.dart' show hiveVeil;
 import 'hive_motion.dart';
 import 'hive_tint.dart';
+import '../theme/dsh_icon.dart';
 
 /// A cell in words, for a screen reader and the panel: who, where, doing what.
 String hiveCellLabel(L10n l10n, HiveModel model, HiveCell cell) =>
@@ -120,7 +121,7 @@ class HiveCellMark extends StatelessWidget {
                 duration: slide,
                 curve: AppMotion.glide,
                 child: cell.isYou
-                    ? Icon(AppIcons.account, size: size * 0.96, color: theme.colorScheme.onSurfaceVariant)
+                    ? DshIcon(AppIcons.account, size: size * 0.96, color: theme.colorScheme.onSurfaceVariant)
                     : AgentGlyph(id: cell.agent, label: cell.name, size: size),
               ),
             ),
@@ -183,7 +184,7 @@ class HiveDeviceName extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 5,
             children: [
-              Icon(
+              DshIcon(
                 device.mobile ? AppIcons.thisPhone : AppIcons.computer,
                 size: 13,
                 color: tint.ink.withValues(alpha: 0.75),

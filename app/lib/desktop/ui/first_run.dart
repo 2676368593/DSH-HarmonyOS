@@ -29,6 +29,7 @@ import '../dsh_presence.dart';
 import '../this_computer.dart';
 import 'desktop_bits.dart';
 import 'first_run_steps.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 class DesktopFirstRun extends ConsumerStatefulWidget {
   const DesktopFirstRun({super.key, required this.onDone});
@@ -434,7 +435,7 @@ class _ScanState extends ConsumerState<_Scan> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
-              Icon(AppIcons.error, size: 18, color: scheme.error),
+              DshIcon(AppIcons.error, size: 18, color: scheme.error),
               const SizedBox(width: 10),
               Expanded(child: Text(l10n.desktopFailed, style: theme.textTheme.bodyMedium)),
             ],
@@ -510,7 +511,7 @@ class _ScanState extends ConsumerState<_Scan> {
               onPressed: looking || rescanning ? null : () => _retryOrRescan(hasError, computerPhase, connectionFailed),
               icon: rescanning
                   ? const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 1.8))
-                  : const Icon(AppIcons.refresh, size: 16),
+                  : const DshIcon(AppIcons.refresh, size: 16),
               label: Text(
                 hasError
                     ? l10n.commonRetry

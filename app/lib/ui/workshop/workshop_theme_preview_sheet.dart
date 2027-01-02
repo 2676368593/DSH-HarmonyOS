@@ -28,6 +28,8 @@ import '../settings/appearance/theme_studio_preview.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'workshop_text.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// Opens the temporary theme preview sheet for [entry].
 /// Returns `true` if the user chose "直接安装 / Install now", else `null`.
@@ -339,7 +341,7 @@ class _WorkshopThemePreviewSheetState extends ConsumerState<WorkshopThemePreview
                 title: l10n.workshopThemePreviewApplyApp,
                 subtitle: l10n.workshopThemePreviewApplyHint,
                 subtitleMaxLines: 2,
-                trailing: Switch(
+                trailing: JellySwitch(
                   key: const ValueKey('workshop-theme-preview-apply-switch'),
                   value: _applyAcrossApp,
                   onChanged: _toggleApplyAcrossApp,
@@ -352,7 +354,7 @@ class _WorkshopThemePreviewSheetState extends ConsumerState<WorkshopThemePreview
             const SizedBox(height: 10),
             Row(
               children: [
-                Icon(AppIcons.info, size: 15, color: scheme.primary),
+                DshIcon(AppIcons.info, size: 15, color: scheme.primary),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(

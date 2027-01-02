@@ -27,6 +27,7 @@ import '../../theme/theme.dart';
 import '../render/markdown_body.dart';
 import 'stream_pacer.dart';
 import 'stream_row.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 思考过程:**和工具行同一套解剖的一行**。
 ///
@@ -817,7 +818,7 @@ class _TranslateChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14, color: fg),
+            DshIcon(icon, size: 14, color: fg),
             const SizedBox(width: 4),
             Text(label, style: theme.textTheme.labelMedium?.copyWith(fontSize: 12.5, height: 1.2, color: fg)),
           ],

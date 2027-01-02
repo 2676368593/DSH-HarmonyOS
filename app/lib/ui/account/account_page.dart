@@ -19,6 +19,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'account_widgets.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// 账号: the DeepSeek account of the on-device engine (profile, wallets, top-up,
 /// sign-out; the browser sign-in otherwise) and the API Key, the other way in.
@@ -217,7 +218,7 @@ class _SignedInView extends ConsumerWidget {
           child: TextButton.icon(
             onPressed: onSignOut,
             style: TextButton.styleFrom(foregroundColor: colors.danger),
-            icon: const Icon(AppIcons.logout, size: 19),
+            icon: const DshIcon(AppIcons.logout, size: 19),
             label: Text(l10n.commonSignOut),
           ),
         ),

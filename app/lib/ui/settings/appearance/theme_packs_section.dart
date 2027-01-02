@@ -24,6 +24,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../../workshop/workshop_screen.dart';
 import 'theme_studio_sheet.dart';
+import '../../theme/dsh_icon.dart';
 
 export 'theme_studio_sheet.dart' show ThemeStudioSheet;
 
@@ -231,7 +232,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
           title: english ? 'Morning Mist (Default)' : '晨雾流光（默认）',
           subtitle: english ? 'Liquid glass, morning-mist gradients and flowing light edges' : '液态玻璃 · 晨雾渐变 · 流光边与极光星芒',
           trailing: activeId == null && previewId == null
-              ? Icon(AppIcons.selected, size: 18, color: Theme.of(context).colorScheme.primary)
+              ? DshIcon(AppIcons.selected, size: 18, color: Theme.of(context).colorScheme.primary)
               : null,
           onTap: () => unawaited(_selectPack(null)),
         ),
@@ -449,7 +450,7 @@ class _PluginThemeNoticeRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(ListPageRow.horizontal, 4, ListPageRow.horizontal, 6),
       child: Row(
         children: [
-          Icon(AppIcons.info, size: 15, color: scheme.onSurfaceVariant),
+          DshIcon(AppIcons.info, size: 15, color: scheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -544,14 +545,14 @@ class _PluginThemeRow extends StatelessWidget {
                 const SizedBox(width: 4),
                 IconButton(
                   key: ValueKey('plugin-theme-cancel-preview-${pack.id}'),
-                  icon: Icon(AppIcons.close, size: 18, color: scheme.onSurfaceVariant),
+                  icon: DshIcon(AppIcons.close, size: 18, color: scheme.onSurfaceVariant),
                   visualDensity: VisualDensity.compact,
                   onPressed: onCancelPreview,
                 ),
               ],
             )
           : selected
-          ? Icon(AppIcons.selected, size: 18, color: scheme.primary)
+          ? DshIcon(AppIcons.selected, size: 18, color: scheme.primary)
           : TextButton(
               key: ValueKey('plugin-theme-preview-${pack.id}'),
               style: TextButton.styleFrom(
@@ -609,10 +610,10 @@ class _ThemePackRow extends StatelessWidget {
           if (selected)
             Padding(
               padding: const EdgeInsets.only(right: 4),
-              child: Icon(AppIcons.selected, size: 18, color: scheme.primary),
+              child: DshIcon(AppIcons.selected, size: 18, color: scheme.primary),
             ),
           PopupMenuButton<_PackMenuAction>(
-            icon: Icon(AppIcons.more, size: 18, color: scheme.onSurfaceVariant),
+            icon: DshIcon(AppIcons.more, size: 18, color: scheme.onSurfaceVariant),
             tooltip: english ? 'More actions' : '更多操作',
             onSelected: (action) {
               Feel.tick();

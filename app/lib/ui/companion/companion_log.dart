@@ -44,6 +44,7 @@ import 'companion_talk.dart';
 import 'companion_tide.dart';
 import 'companion_tool_card.dart' show CompanionToolEntry;
 import 'companion_water.dart' show CompanionPondering;
+import '../theme/dsh_icon.dart';
 
 export 'companion_log_entries.dart';
 export 'companion_log_rows.dart' show CompanionLogRichScope;
@@ -1378,7 +1379,7 @@ class _CompanionLogState extends State<CompanionLog> with TickerProviderStateMix
                 spacing: 9,
                 children: [
                   const SizedBox(width: 5),
-                  Icon(AppIcons.search, size: 16, color: colors.textTertiary),
+                  DshIcon(AppIcons.search, size: 16, color: colors.textTertiary),
                   Expanded(
                     child: TextField(
                       controller: _search,
@@ -1469,7 +1470,7 @@ class _Chip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 5,
             children: [
-              if (icon != null) Icon(icon, size: 14, color: color),
+              if (icon != null) DshIcon(icon, size: 14, color: color),
               Text(
                 label,
                 style: theme.textTheme.labelLarge?.copyWith(
@@ -1543,7 +1544,7 @@ class _Latest extends StatelessWidget {
                               ),
                             ),
                           ),
-                        Icon(AppIcons.scrollToBottom, size: 18, color: theme.colorScheme.onSurface),
+                        DshIcon(AppIcons.scrollToBottom, size: 18, color: theme.colorScheme.onSurface),
                       ],
                     ),
                   ),

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/theme.dart';
 import '../empty_actions.dart' show quietCardRim, quietChipFill;
+import '../../theme/dsh_icon.dart';
 
 /// The asset of [id]'s mark, and whether it is a one-colour mask; null when
 /// the agent has none. A custom agent named Goose gets Goose's.
@@ -71,7 +72,7 @@ class AgentMark extends StatelessWidget {
     final mark = id == null ? null : agentMarkOf(id!, label: label ?? '');
     final Widget child;
     if (icon != null) {
-      child = Icon(icon, size: size * 0.57, color: scheme.onSurfaceVariant);
+      child = DshIcon(icon, size: size * 0.57, color: scheme.onSurfaceVariant);
     } else if (mark != null) {
       child = Image.asset(
         mark.asset,

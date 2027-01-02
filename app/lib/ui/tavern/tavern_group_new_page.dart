@@ -17,6 +17,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'tavern_chat_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// How a group takes turns, as the reader picks it; 导演 is the director's
 /// call, chosen from the group's own settings once it has one.
@@ -135,7 +136,7 @@ class _TavernGroupNewPageState extends ConsumerState<TavernGroupNewPage> {
                         0 => Text(l10n.tavernGroupHost),
                         final n => Text('${n + 1}'),
                       },
-                      trailing: Icon(
+                      trailing: DshIcon(
                         _picked.contains(c.id) ? AppIcons.checkboxOn : AppIcons.checkboxOff,
                         color: _picked.contains(c.id) ? theme.colorScheme.primary : dsh.textTertiary,
                       ),

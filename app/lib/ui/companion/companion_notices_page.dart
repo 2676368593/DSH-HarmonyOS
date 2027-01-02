@@ -16,6 +16,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Kinds of apps people most often want her to watch: messages, SMS,
 /// calendar, mail, parcels. They lead the list but are never preselected.
@@ -139,7 +140,7 @@ class _CompanionNoticesPageState extends ConsumerState<CompanionNoticesPage> {
                           title: title,
                           subtitle: hint,
                           chevron: false,
-                          trailing: level == chosen ? const Icon(AppIcons.selected, size: 20) : null,
+                          trailing: level == chosen ? const DshIcon(AppIcons.selected, size: 20) : null,
                           onTap: () {
                             Navigator.of(sheet).pop();
                             if (level != chosen) unawaited(_change(() => _notices.setLevel(pkg, level)));

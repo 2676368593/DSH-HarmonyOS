@@ -22,6 +22,7 @@ import 'native_panel.dart';
 import 'native_taps.dart';
 import 'native_tone.dart';
 import 'rise_reveal.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Strip geometry, shared with the geometry tests.
 abstract final class StripMetrics {
@@ -105,7 +106,7 @@ class ComposerStrip extends ConsumerWidget {
                   key: const ValueKey('strip-mark'),
                   dimension: StripMetrics.icon,
                   child: glyph != null
-                      ? Icon(glyph, size: 16, color: dsh.textTertiary)
+                      ? DshIcon(glyph, size: 16, color: dsh.textTertiary)
                       : PluginAvatar(name: package, title: title, icon: avatar, size: StripMetrics.icon),
                 ),
                 const SizedBox(width: StripMetrics.iconGap),

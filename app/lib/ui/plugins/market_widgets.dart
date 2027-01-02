@@ -11,6 +11,7 @@ import '../common/list_page_row.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'plugin_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「官方」 / 「适配 DSHOS」, then the risk tag: none for low, amber for
 /// medium, red for high.
@@ -132,7 +133,7 @@ class MarketRiskCard extends StatelessWidget {
           children: [
             if (listing.flags.isEmpty)
               ListPageRow(
-                leading: Icon(AppIcons.verified, size: 20, color: colors.success),
+                leading: DshIcon(AppIcons.verified, size: 20, color: colors.success),
                 title: l10n.marketChecksClean,
               )
             else
@@ -221,7 +222,7 @@ class MarketScreenshots extends StatelessWidget {
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final placeholder = ColoredBox(
       color: scheme.surfaceContainerHighest,
-      child: Center(child: Icon(AppIcons.image, size: 24, color: colors.textTertiary)),
+      child: Center(child: DshIcon(AppIcons.image, size: 24, color: colors.textTertiary)),
     );
     return SizedBox(
       height: height,

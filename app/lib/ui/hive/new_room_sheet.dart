@@ -26,6 +26,7 @@ import 'hive_how.dart';
 import 'hive_member_config_sheet.dart';
 import 'hive_mode_badge.dart';
 import 'new_room_who.dart';
+import '../theme/dsh_icon.dart';
 
 /// The room opened, once it is there; null when the person left it.
 Future<String?> showNewRoomSheet(BuildContext context) =>
@@ -492,7 +493,7 @@ class _NewRoomSheetState extends ConsumerState<_NewRoomSheet> {
                           label: cwd == null || cwd.isEmpty ? l10n.hiveNewRoomHome : hiveFolderTail(cwd),
                           leading: Padding(
                             padding: const EdgeInsetsDirectional.only(start: 4),
-                            child: Icon(AppIcons.folder, size: 16, color: scheme.onSurfaceVariant),
+                            child: DshIcon(AppIcons.folder, size: 16, color: scheme.onSurfaceVariant),
                           ),
                           height: 36,
                           onTap: () => showWorkspaceSheet(
@@ -570,7 +571,7 @@ class _More extends StatelessWidget {
             child: Row(
               spacing: 13,
               children: [
-                SizedBox(width: 24, child: Icon(AppIcons.add, size: 17, color: scheme.primary)),
+                SizedBox(width: 24, child: DshIcon(AppIcons.add, size: 17, color: scheme.primary)),
                 Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.primary)),
               ],
             ),

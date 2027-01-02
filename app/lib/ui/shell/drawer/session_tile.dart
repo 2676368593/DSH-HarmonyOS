@@ -10,6 +10,7 @@ import '../../common/status_dot.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../sessions_drawer.dart' show sessionSelectionColor;
+import '../../theme/dsh_icon.dart';
 
 /// One conversation row: 44 high, the highlight on the 10 line, the title on
 /// the 20 line (plus [indent] inside a folder). At the end, one marker at
@@ -150,7 +151,7 @@ class SessionTile extends StatelessWidget {
                   ?badge,
                   if (pinned) ...[
                     const SizedBox(width: 8),
-                    Icon(AppIcons.pinActive, size: 14, color: colors.textTertiary),
+                    DshIcon(AppIcons.pinActive, size: 14, color: colors.textTertiary),
                   ],
                   AnimatedSwitcher(
                     duration: AppMotion.of(context, AppMotion.quick),
@@ -223,7 +224,7 @@ class _CheckSlot extends StatelessWidget {
                   decoration: ShapeDecoration(color: scheme.onSurface, shape: const CircleBorder()),
                   child: SizedBox.square(
                     dimension: 20,
-                    child: Icon(AppIcons.selected, size: 14, color: scheme.surface),
+                    child: DshIcon(AppIcons.selected, size: 14, color: scheme.surface),
                   ),
                 )
               : DecoratedBox(

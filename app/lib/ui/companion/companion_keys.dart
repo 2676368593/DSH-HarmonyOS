@@ -17,6 +17,7 @@ import '../theme/surfaces.dart' show GlassTier;
 import '../theme/motion.dart';
 import '../theme/semantic_colors.dart';
 import '../theme/typography.dart';
+import '../theme/dsh_icon.dart';
 
 /// How tall the bar is; a key is as wide as there is room for.
 const companionKeySize = 40.0;
@@ -148,7 +149,7 @@ class CompanionKey extends StatelessWidget {
                 opacity: animation,
                 child: ScaleTransition(scale: Tween(begin: 0.8, end: 1.0).animate(animation), child: child),
               ),
-              child: Icon(
+              child: DshIcon(
                 icon,
                 key: ValueKey((icon, active)),
                 size: 20,
@@ -225,7 +226,7 @@ class CompanionHiveKey extends ConsumerWidget {
               decoration: BoxDecoration(color: colors.warning, shape: BoxShape.circle),
             ),
           if (autoApprove)
-            Icon(
+            DshIcon(
               AppIcons.autoApprove,
               key: const ValueKey('companion-hive-badge-auto-approve'),
               size: 10,

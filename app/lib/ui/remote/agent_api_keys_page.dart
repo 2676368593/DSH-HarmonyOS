@@ -25,6 +25,7 @@ import '../theme/theme.dart';
 import 'agent_api_key_form_page.dart';
 import 'agent_providers_page.dart' show agentSignsInPerService;
 import 'agent_sign_in_page.dart' show AgentRowSpinner, agentApiKeyHint;
+import '../theme/dsh_icon.dart';
 
 class AgentApiKeysPage extends ConsumerStatefulWidget {
   const AgentApiKeysPage({super.key, required this.backendId});
@@ -254,7 +255,7 @@ class _KeyRow extends StatelessWidget {
     final menu = PopupMenuButton<VoidCallback>(
       enabled: onEdit != null,
       padding: EdgeInsets.zero,
-      icon: Icon(AppIcons.more, size: 18, color: DshColors.of(context).textTertiary),
+      icon: DshIcon(AppIcons.more, size: 18, color: DshColors.of(context).textTertiary),
       tooltip: l10n.commonMore,
       onSelected: (run) => run(),
       itemBuilder: (_) => [

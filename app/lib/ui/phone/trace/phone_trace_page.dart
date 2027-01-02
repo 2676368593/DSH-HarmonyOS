@@ -15,6 +15,7 @@ import '../../common/brief_notice.dart';
 import '../../common/list_page_row.dart';
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
+import '../../theme/dsh_icon.dart';
 
 /// A deliberately small developer view of the bounded local task records.
 class PhoneTracePage extends ConsumerStatefulWidget {
@@ -79,7 +80,7 @@ class _PhoneTracePageState extends ConsumerState<PhoneTracePage> {
       title: '${l10n.phoneControlTitle} · ${l10n.activityTraceTitle}',
       actions: [
         IconButton(
-          icon: const Icon(AppIcons.refresh),
+          icon: const DshIcon(AppIcons.refresh),
           tooltip: l10n.phoneActionLogRefresh,
           onPressed: () => setState(() => _entries = _channel.list()),
         ),
@@ -104,12 +105,12 @@ class _PhoneTracePageState extends ConsumerState<PhoneTracePage> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               IconButton(
-                                icon: const Icon(AppIcons.copy),
+                                icon: const DshIcon(AppIcons.copy),
                                 tooltip: l10n.commonCopy,
                                 onPressed: _exporting == null ? () => _export(entry, save: false) : null,
                               ),
                               IconButton(
-                                icon: const Icon(AppIcons.download),
+                                icon: const DshIcon(AppIcons.download),
                                 tooltip: l10n.phoneDiagnosticsSave,
                                 onPressed: _exporting == null ? () => _export(entry, save: true) : null,
                               ),

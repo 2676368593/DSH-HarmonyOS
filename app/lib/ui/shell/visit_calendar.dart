@@ -27,6 +27,7 @@ import '../theme/theme.dart';
 import '../star/star_prompt_dialog.dart' show openStarProject;
 import 'brand_mark.dart';
 import 'talk_heatmap.dart';
+import '../theme/dsh_icon.dart';
 
 Future<void> showVisitCalendar(BuildContext context) =>
     showAppSheet<void>(context, isScrollControlled: true, builder: (_) => const VisitCalendar());
@@ -163,12 +164,12 @@ class _VisitCalendarState extends ConsumerState<VisitCalendar> with SingleTicker
                       IconButton(
                         tooltip: l10n.visitMonthPrevious,
                         onPressed: back ? () => go(-1) : null,
-                        icon: const Icon(AppIcons.pagePrevious, size: 18),
+                        icon: const DshIcon(AppIcons.pagePrevious, size: 18),
                       ),
                       IconButton(
                         tooltip: l10n.visitMonthNext,
                         onPressed: on ? () => go(1) : null,
-                        icon: const Icon(AppIcons.pageNext, size: 18),
+                        icon: const DshIcon(AppIcons.pageNext, size: 18),
                       ),
                     ],
                   ),
@@ -210,7 +211,7 @@ class _VisitCalendarState extends ConsumerState<VisitCalendar> with SingleTicker
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(AppIcons.starProject, size: 13, color: scheme.onSurfaceVariant),
+                          DshIcon(AppIcons.starProject, size: 13, color: scheme.onSurfaceVariant),
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(

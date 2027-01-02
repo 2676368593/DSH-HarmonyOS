@@ -17,6 +17,8 @@ import '../common/risk_notice.dart';
 import '../common/sheet_title_bar.dart';
 import '../terminal/terminal_open.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 Future<void> showRootSettingsSheet(BuildContext context) =>
     showAppSheet<void>(context, isScrollControlled: true, builder: (_) => const RootSettingsSheet());
@@ -177,7 +179,7 @@ class _RootSettingsSheetState extends ConsumerState<RootSettingsSheet> {
               inMutuallyExclusiveGroup: true,
               child: ListPageRow(
                 key: ValueKey('root-policy-${policy.name}'),
-                leading: Icon(status.policy == policy ? AppIcons.radioOn : AppIcons.radioOff),
+                leading: DshIcon(status.policy == policy ? AppIcons.radioOn : AppIcons.radioOff),
                 title: policyTitle(policy),
                 titleMaxLines: 2,
                 subtitle: policy == RootApprovalPolicy.timedSession && status.policy == policy && until != null
@@ -196,7 +198,7 @@ class _RootSettingsSheetState extends ConsumerState<RootSettingsSheet> {
             titleMaxLines: 2,
             subtitle: l10n.rootSettingsBridgeHint,
             subtitleMaxLines: 4,
-            trailing: Switch(
+            trailing: JellySwitch(
               key: const ValueKey('root-settings-bridge'),
               value: status.bridgeEnabled,
               onChanged: feelToggle(_busy ? null : (value) => unawaited(_setBridge(value))),

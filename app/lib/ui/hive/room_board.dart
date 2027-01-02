@@ -17,6 +17,7 @@ import '../theme/theme.dart';
 import 'hive_bits.dart';
 import 'hive_doing.dart';
 import 'hive_map.dart' show HiveTint;
+import '../theme/dsh_icon.dart';
 
 class RoomBoard extends StatefulWidget {
   const RoomBoard({
@@ -84,7 +85,7 @@ class _RoomBoardState extends State<RoomBoard> {
                             turns: _folded ? 0 : 0.25,
                             duration: AppMotion.of(context, AppMotion.standard),
                             curve: AppMotion.glide,
-                            child: Icon(AppIcons.disclosure, size: 12, color: DshColors.of(context).textTertiary),
+                            child: DshIcon(AppIcons.disclosure, size: 12, color: DshColors.of(context).textTertiary),
                           ),
                         ],
                       ),
@@ -194,7 +195,7 @@ class _RoomTaskListState extends State<RoomTaskList> {
                             child: Row(
                               spacing: 9,
                               children: [
-                                Icon(AppIcons.add, size: 16, color: DshColors.of(context).textTertiary),
+                                DshIcon(AppIcons.add, size: 16, color: DshColors.of(context).textTertiary),
                                 Text(l10n.roomAddTask, style: quiet),
                               ],
                             ),

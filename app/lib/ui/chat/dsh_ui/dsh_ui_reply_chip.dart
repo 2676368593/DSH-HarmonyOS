@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 用户点选视图后发出的那条消息,在对话里画成一枚靠右的小标签:
 ///
@@ -35,7 +36,7 @@ class DshUiReplyChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(AppIcons.selected, size: 16, color: colors.primary),
+                DshIcon(AppIcons.selected, size: 16, color: colors.primary),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(

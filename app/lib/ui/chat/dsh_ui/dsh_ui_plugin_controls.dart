@@ -21,6 +21,8 @@ import 'dsh_ui_plugin_tones.dart';
 import 'dsh_ui_plugin_styles.dart';
 import 'dsh_ui_style.dart';
 import 'dsh_ui_widgets.dart';
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 class PluginControlsScope extends InheritedNotifier<PluginDraftController> {
   const PluginControlsScope({super.key, required PluginDraftController controller, required super.child})
@@ -144,12 +146,12 @@ class DshUiControlButton extends StatelessWidget {
                   child:
                       iconWidget ??
                       (icon != null
-                          ? Transform.flip(flipX: mirrorIcon, child: Icon(icon, size: 20))
+                          ? Transform.flip(flipX: mirrorIcon, child: DshIcon(icon, size: 20))
                           : leadingWidget != null || leadingIcon != null
                           ? Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                leadingWidget ?? Icon(leadingIcon, size: small ? 16 : 18),
+                                leadingWidget ?? DshIcon(leadingIcon, size: small ? 16 : 18),
                                 const SizedBox(width: 6),
                                 Flexible(child: Text(label, textAlign: TextAlign.center)),
                               ],
@@ -161,7 +163,7 @@ class DshUiControlButton extends StatelessWidget {
                               children: [
                                 Flexible(child: Text(label, textAlign: TextAlign.center)),
                                 const SizedBox(width: 8),
-                                Icon(trailingIcon, size: 20),
+                                DshIcon(trailingIcon, size: 20),
                               ],
                             )),
                 ),
@@ -559,7 +561,7 @@ class _DshUiInputViewState extends State<DshUiInputView> {
                                       ),
                                     ),
                                     leadingIcon: option.value == value
-                                        ? const Icon(AppIcons.done, size: 20)
+                                        ? const DshIcon(AppIcons.done, size: 20)
                                         : const SizedBox.square(dimension: 20),
                                     onPressed: () {
                                       _menu.close();
@@ -886,7 +888,7 @@ class _DshUiPickerFieldState extends State<DshUiPickerField> {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Icon(widget.icon, size: 20, color: widget.onPressed == null ? tones.inactive : tones.muted),
+                    DshIcon(widget.icon, size: 20, color: widget.onPressed == null ? tones.inactive : tones.muted),
                   ],
                 ),
               ),
@@ -978,7 +980,7 @@ class _PluginToggleState extends State<_PluginToggle> {
     final label = Text(widget.label, style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurface));
     // The row and its switch alike: the toggle felt either way.
     final change = feelToggle(widget.onChanged);
-    final toggle = Switch.adaptive(
+    final toggle = JellySwitch(
       key: const ValueKey('plugin-toggle-switch'),
       value: widget.value,
       onChanged: change,
@@ -1355,7 +1357,7 @@ class _FoldHeader extends StatelessWidget {
                       turns: open ? 0.5 : 0,
                       duration: AppMotion.of(context, AppMotion.collapse),
                       curve: AppMotion.collapseCurve,
-                      child: Icon(AppIcons.expand, size: 20, color: tones.muted),
+                      child: DshIcon(AppIcons.expand, size: 20, color: tones.muted),
                     ),
                   ],
                 ),
@@ -1522,7 +1524,7 @@ class _PluginAvatar extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final placeholder = ColoredBox(
       color: colors.surface,
-      child: Center(child: Icon(AppIcons.image, size: 24, color: colors.onSurface)),
+      child: Center(child: DshIcon(AppIcons.image, size: 24, color: colors.onSurface)),
     );
     return Semantics(
       image: true,

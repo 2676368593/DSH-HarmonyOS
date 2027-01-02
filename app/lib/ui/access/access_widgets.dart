@@ -10,6 +10,7 @@ import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'access_text.dart';
+import '../theme/dsh_icon.dart';
 
 /// Top of a step, drawn as `OnboardingHeader` is (52 tile, 22, title, 6, one
 /// line), with an optional counter level with the tile's centre and the tile
@@ -57,7 +58,7 @@ class AccessHeader extends StatelessWidget {
                     opacity: animation,
                     child: ScaleTransition(scale: Tween(begin: 0.85, end: 1.0).animate(animation), child: child),
                   ),
-                  child: Icon(
+                  child: DshIcon(
                     done ? AppIcons.done : icon,
                     key: ValueKey(done),
                     size: 26,
@@ -188,7 +189,7 @@ class CheckRow extends StatelessWidget {
                     dimension: box,
                     child: AnimatedSwitcher(
                       duration: AppMotion.of(context, AppMotion.quick),
-                      child: Icon(
+                      child: DshIcon(
                         selected ? AppIcons.checkboxOn : AppIcons.checkboxOff,
                         key: ValueKey(selected),
                         size: box,

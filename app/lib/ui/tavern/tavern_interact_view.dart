@@ -12,6 +12,7 @@ import '../chat/render/markdown_body.dart';
 import '../common/app_dialog.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart' show DshColors;
+import '../theme/dsh_icon.dart';
 
 /// Shows [kind]'s request with [fields] and answers it once.
 ///
@@ -298,7 +299,7 @@ Future<TavernInteractAnswer> _echo(BuildContext context, TavernInteractFields f,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 18, color: DefaultTextStyle.of(bar).style.color),
+              DshIcon(icon, size: 18, color: DefaultTextStyle.of(bar).style.color),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(

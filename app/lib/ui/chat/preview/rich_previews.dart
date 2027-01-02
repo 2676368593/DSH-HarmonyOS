@@ -740,7 +740,7 @@ class _AudioCover extends StatelessWidget {
     final placeholder = GlassSurface(
       tier: GlassTier.card,
       borderRadius: radius,
-      child: Center(child: Icon(AppIcons.audio, size: size * 0.3, color: dsh.textTertiary)),
+      child: Center(child: DshIcon(AppIcons.audio, size: size * 0.3, color: dsh.textTertiary)),
     );
     final picture = artwork;
     return AnimatedScale(
@@ -805,7 +805,7 @@ class _PlayButton extends StatelessWidget {
           scale: Tween(begin: 0.7, end: 1.0).animate(animation),
           child: FadeTransition(opacity: animation, child: child),
         ),
-        child: Icon(playing ? AppIcons.mediaPause : AppIcons.mediaPlay, key: ValueKey(playing)),
+        child: DshIcon(playing ? AppIcons.mediaPause : AppIcons.mediaPlay, key: ValueKey(playing)),
       ),
     );
   }
@@ -830,7 +830,7 @@ class _SkipButton extends StatelessWidget {
       icon: Stack(
         alignment: Alignment.center,
         children: [
-          Icon(forward ? AppIcons.skipForward : AppIcons.skipBack, size: 32, color: color),
+          DshIcon(forward ? AppIcons.skipForward : AppIcons.skipBack, size: 32, color: color),
           Padding(
             padding: const EdgeInsets.only(top: 1),
             child: Text(
@@ -1166,7 +1166,7 @@ class _ZipFileRow extends StatelessWidget {
       title: entry.name,
       subtitle: subtitle,
       badge: entry.encrypted
-          ? Icon(AppIcons.lock, size: 14, color: dsh.textTertiary, semanticLabel: context.l10n.viewZipEncrypted)
+          ? DshIcon(AppIcons.lock, size: 14, color: dsh.textTertiary, semanticLabel: context.l10n.viewZipEncrypted)
           : null,
       meta: formatBytes(entry.size),
     );

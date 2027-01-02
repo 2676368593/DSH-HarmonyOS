@@ -13,6 +13,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'phone_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 extension AppRuleText on AppRule {
   String get label => switch (this) {
@@ -165,7 +166,7 @@ class _AppRow extends ConsumerWidget {
                     subtitle: rule.detail,
                     chevron: false,
                     trailing: rule == current
-                        ? Icon(AppIcons.selected, size: 22, color: Theme.of(sheet).colorScheme.primary)
+                        ? DshIcon(AppIcons.selected, size: 22, color: Theme.of(sheet).colorScheme.primary)
                         : const SizedBox.square(dimension: 22),
                     onTap: () => Navigator.pop(sheet, rule),
                   ),

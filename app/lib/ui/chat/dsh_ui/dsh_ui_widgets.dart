@@ -25,6 +25,7 @@ import 'dsh_ui_plugin_styles.dart';
 import 'dsh_ui_reply.dart';
 import 'dsh_ui_scope.dart';
 import 'dsh_ui_style.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 一张视图：卡片外框（圆角 20）+ 标题 + 组件。回答组件的状态从
 /// [DshUiScope] 读；没有 scope 时只读展示。
@@ -919,8 +920,8 @@ class _StepGlyph extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final dsh = DshColors.of(context);
     return switch (status) {
-      DshUiStepStatus.done => Icon(AppIcons.success, size: 18, color: dsh.success),
-      DshUiStepStatus.failed => Icon(AppIcons.stepFailed, size: 18, color: dsh.danger),
+      DshUiStepStatus.done => DshIcon(AppIcons.success, size: 18, color: dsh.success),
+      DshUiStepStatus.failed => DshIcon(AppIcons.stepFailed, size: 18, color: dsh.danger),
       DshUiStepStatus.current => Container(
         width: 16,
         height: 16,
@@ -972,7 +973,7 @@ class _CalloutView extends StatelessWidget {
           children: [
             SizedBox(
               height: line + 4,
-              child: Center(child: Icon(icon, size: 18, color: fg)),
+              child: Center(child: DshIcon(icon, size: 18, color: fg)),
             ),
             const SizedBox(width: 8),
             Expanded(
@@ -1022,7 +1023,7 @@ class _PlaceholderView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Row(
           children: [
-            Icon(AppIcons.cannotDisplay, size: 16, color: dsh.textTertiary),
+            DshIcon(AppIcons.cannotDisplay, size: 16, color: dsh.textTertiary),
             const SizedBox(width: 8),
             Expanded(child: Text(_message(l10n, node.type), style: style)),
           ],
@@ -1323,7 +1324,7 @@ class DshUiOptionRow extends StatelessWidget {
                                 )
                               : AnimatedSwitcher(
                                   duration: duration,
-                                  child: Icon(
+                                  child: DshIcon(
                                     icon,
                                     key: ValueKey(icon),
                                     size: 20,
@@ -1531,7 +1532,7 @@ class DshUiConfirmButton extends StatelessWidget {
                             key: ValueKey(chosen),
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (chosen) ...[Icon(AppIcons.selected, size: 18, color: fg), const SizedBox(width: 6)],
+                              if (chosen) ...[DshIcon(AppIcons.selected, size: 18, color: fg), const SizedBox(width: 6)],
                               Flexible(
                                 child: Text(
                                   label,

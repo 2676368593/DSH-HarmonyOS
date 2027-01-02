@@ -11,6 +11,7 @@ import '../../l10n/l10n.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'tavern_number_tile.dart';
+import '../theme/dsh_icon.dart';
 
 /// − value +. Keys: `$keyName-down`, `$keyName-value`, `$keyName-up`.
 class TavernStepper extends StatelessWidget {
@@ -59,7 +60,7 @@ class TavernStepper extends StatelessWidget {
       children: [
         IconButton(
           key: ValueKey('$keyName-down'),
-          icon: const Icon(AppIcons.decrement, size: 18),
+          icon: const DshIcon(AppIcons.decrement, size: 18),
           onPressed: value > min ? feelTap(() => onChanged((value - step).clamp(min, max)), Haptic.tick) : null,
         ),
         InkWell(
@@ -80,7 +81,7 @@ class TavernStepper extends StatelessWidget {
         ),
         IconButton(
           key: ValueKey('$keyName-up'),
-          icon: const Icon(AppIcons.increment, size: 18),
+          icon: const DshIcon(AppIcons.increment, size: 18),
           onPressed: value < max ? feelTap(() => onChanged((value + step).clamp(min, max)), Haptic.tick) : null,
         ),
       ],

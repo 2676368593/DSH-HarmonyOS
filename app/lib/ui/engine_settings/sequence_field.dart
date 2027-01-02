@@ -7,11 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/engine_settings_state.dart';
+import '../common/jelly_switch.dart';
 import '../theme/app_icons.dart';
 import '../web/dsh_web_launcher.dart';
 import '../web/web_target.dart';
 import 'field_sheets.dart';
 import 'schema_fields.dart';
+import '../theme/dsh_icon.dart';
 
 /// Tuple positions and boolean arrays use native controls; unconstrained `any`
 /// uses a JSON value editor because its value may be scalar, null or nested.
@@ -138,7 +140,7 @@ class _SequenceFieldSheetState extends ConsumerState<SequenceFieldSheet> {
     final value = _draft[index];
     final kind = kindOf(source);
     if (kind == FieldKind.toggle) {
-      return SwitchListTile.adaptive(
+      return JellySwitchListTile(
         title: Text(title),
         value: value == true,
         contentPadding: EdgeInsets.zero,
@@ -288,7 +290,7 @@ class RemoveItemKey extends StatelessWidget {
     ),
     icon: Transform.translate(
       offset: const Offset(inkInset, 0),
-      child: const Icon(AppIcons.remove, size: glyph),
+      child: const DshIcon(AppIcons.remove, size: glyph),
     ),
   );
 }

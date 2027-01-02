@@ -12,6 +12,7 @@ import 'dsh_ui_plugin_figures.dart';
 import 'dsh_ui_plugin_row.dart';
 import 'dsh_ui_plugin_tones.dart';
 import 'dsh_ui_widgets.dart';
+import '../../theme/dsh_icon.dart';
 
 Color _color(DshUiColorPair pair, BuildContext context) =>
     Color(0xFF000000 | pair.at(Theme.of(context).brightness == Brightness.dark));
@@ -104,7 +105,7 @@ class DshUiPluginStyles extends StatelessWidget {
         color: background,
         child: Row(
           children: [
-            Icon(
+            DshIcon(
               AppIcons.plugin,
               key: const ValueKey('plugin-v2-attribution'),
               size: 14,
@@ -144,7 +145,7 @@ class DshUiPluginStyles extends StatelessWidget {
                 child: Row(
                   key: const ValueKey('plugin-v2-attribution'),
                   children: [
-                    Icon(AppIcons.plugin, size: 14, color: muted),
+                    DshIcon(AppIcons.plugin, size: 14, color: muted),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -564,7 +565,7 @@ class _DshUiV2ActionButtonState extends State<DshUiV2ActionButton> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (widget.icon != null) ...[
-                              Icon(widget.icon, size: 18, color: foreground),
+                              DshIcon(widget.icon, size: 18, color: foreground),
                               const SizedBox(width: 8),
                             ],
                             Flexible(

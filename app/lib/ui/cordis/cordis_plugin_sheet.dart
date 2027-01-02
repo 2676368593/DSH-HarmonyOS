@@ -27,6 +27,7 @@ import '../theme/theme.dart';
 import '../web/dsh_web_launcher.dart';
 import '../web/web_target.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 Future<void> showCordisPluginSheet(BuildContext context, CordisPlugin plugin) =>
     showAppSheet<void>(context, isScrollControlled: true, builder: (_) => CordisPluginSheet(initial: plugin));
@@ -267,7 +268,7 @@ class _FailureLine extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 44),
               child: Row(
                 children: [
-                  Icon(AppIcons.error, size: 18, color: colors.danger),
+                  DshIcon(AppIcons.error, size: 18, color: colors.danger),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: colors.danger)),

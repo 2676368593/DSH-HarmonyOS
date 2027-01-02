@@ -4,6 +4,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'edge_fade.dart';
 import 'pressable.dart';
+import '../theme/dsh_icon.dart';
 
 /// Breadcrumb capsules in one scrolling row, kept scrolled to the current
 /// (last) one; [gap] below it.
@@ -61,7 +62,7 @@ class _BreadcrumbRowState extends State<BreadcrumbRow> {
           itemCount: widget.crumbs.length,
           separatorBuilder: (_, _) => SizedBox(
             width: 20,
-            child: Center(child: Icon(AppIcons.disclosure, size: 16, color: DshColors.of(context).textTertiary)),
+            child: Center(child: DshIcon(AppIcons.disclosure, size: 16, color: DshColors.of(context).textTertiary)),
           ),
           itemBuilder: (context, i) => BreadcrumbCapsule(
             label: widget.crumbs[i].label,

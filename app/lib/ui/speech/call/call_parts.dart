@@ -12,6 +12,7 @@ import 'package:flutter/scheduler.dart';
 import '../../../feel/feel.dart';
 import '../../theme/theme.dart';
 import 'call_visuals.dart';
+import '../../theme/dsh_icon.dart';
 
 /// A round key on frosted glass; [on] fills it white. Gives a little under
 /// the finger and springs back.
@@ -65,7 +66,7 @@ class _CallKeyState extends State<CallKey> {
               child: FadeTransition(opacity: animation, child: child),
             ),
           ),
-          child: Icon(
+          child: DshIcon(
             widget.icon,
             key: ValueKey(widget.icon),
             size: widget.size * 0.38,
@@ -169,7 +170,7 @@ class _HangUpKeyState extends State<HangUpKey> {
                 child: AnimatedRotation(
                   turns: _down ? -0.06 : 0,
                   duration: AppMotion.of(context, AppMotion.quick),
-                  child: Icon(widget.icon, color: Colors.white, size: widget.size * 0.42),
+                  child: DshIcon(widget.icon, color: Colors.white, size: widget.size * 0.42),
                 ),
               ),
             ),

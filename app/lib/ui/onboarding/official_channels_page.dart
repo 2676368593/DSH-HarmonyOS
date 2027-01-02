@@ -15,6 +15,7 @@ import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'onboarding_scaffold.dart';
+import '../theme/dsh_icon.dart';
 
 /// Full-screen official-channels and anti-tampering notice shown once on fresh
 /// installs (right after the welcome screen) and once to existing users on
@@ -87,7 +88,7 @@ class OfficialChannelsPage extends ConsumerWidget {
       key: ValueKey(key),
       title: title,
       subtitle: subtitle,
-      trailing: Icon(AppIcons.openExternal, size: 18, color: DshColors.of(context).textTertiary),
+      trailing: DshIcon(AppIcons.openExternal, size: 18, color: DshColors.of(context).textTertiary),
       onTap: () => unawaited(_openChannel(context, ref, Uri.parse(url))),
     ),
   );

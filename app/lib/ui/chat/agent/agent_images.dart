@@ -10,6 +10,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../dsh_ui/dsh_ui_blocks.dart' show ViewerPicture;
 import '../media/media_viewer.dart' show openPictureViewer;
+import '../../theme/dsh_icon.dart';
 
 /// An agent image's bytes, fetched from the Host's bridge once per session.
 final agentImageProvider = FutureProvider.autoDispose.family<Uint8List?, (String, String)>((ref, key) async {
@@ -79,7 +80,7 @@ class _Thumb extends ConsumerWidget {
           child: switch (bytes) {
             AsyncData(value: final data?) => Image.memory(data, fit: BoxFit.cover, gaplessPlayback: true),
             AsyncLoading() => const SizedBox.shrink(),
-            _ => Center(child: Icon(AppIcons.imageBroken, color: DshColors.of(context).textTertiary)),
+            _ => Center(child: DshIcon(AppIcons.imageBroken, color: DshColors.of(context).textTertiary)),
           },
         ),
       ),

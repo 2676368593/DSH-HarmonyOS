@@ -32,6 +32,7 @@ import 'room_chronicle.dart';
 import 'room_live.dart' show roomSpan;
 import 'room_made.dart';
 import 'room_members.dart';
+import '../theme/dsh_icon.dart';
 
 export 'room_members.dart' show RoomAddMemberButton, RoomMemberRow, RoomMembersEmpty;
 export 'room_side_sheet.dart';
@@ -142,7 +143,7 @@ class RoomSide extends StatelessWidget {
                     visualDensity: VisualDensity.compact,
                     color: scheme.primary,
                     onPressed: feelTap(() => unawaited(showAddHiveMemberSheet(context, room: room, model: model))),
-                    icon: const Icon(AppIcons.addMember),
+                    icon: const DshIcon(AppIcons.addMember),
                   )
                 : watch != null && view.seats.length >= hiveMaxRoomSeats
                 ? Padding(
@@ -191,7 +192,7 @@ class RoomSide extends StatelessWidget {
                   unawaited(Clipboard.setData(ClipboardData(text: cwd)));
                   ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(l10n.commonCopied)));
                 },
-                icon: const Icon(AppIcons.copy),
+                icon: const DshIcon(AppIcons.copy),
               ),
             ),
             Padding(

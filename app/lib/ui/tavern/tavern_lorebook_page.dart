@@ -22,6 +22,7 @@ import '../theme/theme.dart';
 import 'tavern_lorebook_test_page.dart';
 import 'tavern_stepper.dart';
 import 'tavern_widgets.dart';
+import '../common/jelly_switch.dart';
 
 /// One entry of the book, at [index] in its entries array.
 typedef TavernBookEntry = ({int index, Map<String, Object?> entry});
@@ -206,7 +207,7 @@ class TavernBookEntryRow extends StatelessWidget {
                 ),
               ),
             ),
-            Switch(value: on, onChanged: feelToggle(onEnabled)),
+            JellySwitch(value: on, onChanged: feelToggle(onEnabled)),
           ],
         ),
       ),

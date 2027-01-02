@@ -19,6 +19,7 @@ import 'dsh_ui_live.dart';
 import 'dsh_ui_live_controls.dart' show DshUiLiveSubmit;
 import 'dsh_ui_model.dart';
 import 'dsh_ui_style.dart';
+import '../../theme/dsh_icon.dart';
 
 class DshUiQuizView extends StatefulWidget {
   const DshUiQuizView({super.key, required this.node});
@@ -201,7 +202,7 @@ class _QuizRowState extends State<_QuizRow> with SingleTickerProviderStateMixin 
     final letter = String.fromCharCode(0x41 + widget.index);
     final Widget badge = switch (state) {
       _RowState.right => DrawnCheck(key: const ValueKey('right'), size: 16, color: dsh.success),
-      _RowState.wrong => Icon(AppIcons.close, key: const ValueKey('wrong'), size: 16, color: dsh.danger),
+      _RowState.wrong => DshIcon(AppIcons.close, key: const ValueKey('wrong'), size: 16, color: dsh.danger),
       _ => Text(
         letter,
         key: ValueKey('letter$state'),
@@ -317,7 +318,7 @@ class _Verdict extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(right ? AppIcons.success : AppIcons.info, size: 18, color: tone),
+                DshIcon(right ? AppIcons.success : AppIcons.info, size: 18, color: tone),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -327,7 +328,7 @@ class _Verdict extends StatelessWidget {
                 ),
                 TextButton.icon(
                   onPressed: onRetry,
-                  icon: const Icon(AppIcons.retry, size: 16),
+                  icon: const DshIcon(AppIcons.retry, size: 16),
                   label: Text(context.l10n.viewUiQuizRetry),
                   style: TextButton.styleFrom(
                     foregroundColor: theme.colorScheme.onSurfaceVariant,

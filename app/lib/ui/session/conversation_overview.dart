@@ -50,6 +50,7 @@ import '../workspace/text_prompt.dart';
 import 'exec_host_sheet.dart';
 import 'pull_request_panel.dart';
 import 'session_detail_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// How many rows a card lists before 「还有 N 个」.
 const panelCardRows = 3;
@@ -156,7 +157,7 @@ class PanelCard extends StatelessWidget {
                               child: summary,
                             ),
                           ),
-                        if (onMore != null) Icon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
+                        if (onMore != null) DshIcon(AppIcons.disclosure, size: 16, color: dsh.textTertiary),
                       ],
                     ),
                   ),
@@ -293,7 +294,7 @@ class _Title extends ConsumerWidget {
                     if (!readOnly)
                       Padding(
                         padding: const EdgeInsets.only(left: 6, top: 3),
-                        child: Icon(AppIcons.rename, size: 16, color: dsh.textTertiary),
+                        child: DshIcon(AppIcons.rename, size: 16, color: dsh.textTertiary),
                       ),
                   ],
                 ),

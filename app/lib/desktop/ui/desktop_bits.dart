@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../../ui/theme/theme.dart';
 import 'right_click.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 /// The fill under a hovered row or key: the same faint ink in every place.
 Color desktopHoverFill(BuildContext context, {bool pressed = false}) =>
@@ -144,7 +145,7 @@ class DesktopKey extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       child: SizedBox.square(
         dimension: size,
-        child: Icon(icon, size: 17, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        child: DshIcon(icon, size: 17, color: Theme.of(context).colorScheme.onSurfaceVariant),
       ),
     ),
   );

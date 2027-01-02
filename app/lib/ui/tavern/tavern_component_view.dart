@@ -13,6 +13,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'tavern_arrive.dart';
 import 'tavern_ink.dart' show tavernNameColor;
+import '../theme/dsh_icon.dart';
 
 /// [component] as a card in the story.
 class TavernComponentView extends StatelessWidget {
@@ -130,7 +131,7 @@ class _Heading extends StatelessWidget {
     final dsh = DshColors.of(context);
     return Row(
       children: [
-        Icon(icon, size: 16, color: theme.colorScheme.primary),
+        DshIcon(icon, size: 16, color: theme.colorScheme.primary),
         const SizedBox(width: 8),
         Expanded(
           child: Text(title, style: theme.textTheme.labelLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -203,7 +204,7 @@ class _Item extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.12), borderRadius: AppShape.radiusSm),
-            child: Icon(AppIcons.badgeEarned, size: 20, color: scheme.primary),
+            child: DshIcon(AppIcons.badgeEarned, size: 20, color: scheme.primary),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -390,7 +391,7 @@ class _Roll extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(AppIcons.goal, size: 16, color: theme.colorScheme.primary),
+              DshIcon(AppIcons.goal, size: 16, color: theme.colorScheme.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -446,7 +447,7 @@ class _Line extends StatelessWidget {
             if (icon != null) ...[
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
-                child: Icon(icon, size: 14, color: dsh.textTertiary),
+                child: DshIcon(icon, size: 14, color: dsh.textTertiary),
               ),
               const TextSpan(text: ' '),
             ],

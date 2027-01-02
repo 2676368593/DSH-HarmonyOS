@@ -28,6 +28,7 @@ import '../theme/theme.dart';
 import 'hive_bits.dart';
 import 'hive_comb.dart';
 import 'hive_items.dart';
+import '../theme/dsh_icon.dart';
 
 typedef HiveAskOption = ({String id, String label, String kind});
 
@@ -297,7 +298,7 @@ class _HiveAsksState extends State<HiveAsks> {
                     spacing: 4,
                     children: [
                       Text(_all ? l10n.roomLess : l10n.hiveAsksMore(more)),
-                      Icon(_all ? AppIcons.collapse : AppIcons.expand, size: 12),
+                      DshIcon(_all ? AppIcons.collapse : AppIcons.expand, size: 12),
                     ],
                   ),
                 ),
@@ -652,7 +653,7 @@ class HiveAskHead extends StatelessWidget {
             padding: EdgeInsets.zero,
             iconSize: 13,
             onPressed: onOpen,
-            icon: Icon(AppIcons.disclosure, color: colors.textTertiary),
+            icon: DshIcon(AppIcons.disclosure, color: colors.textTertiary),
           ),
       ],
     );
@@ -754,7 +755,7 @@ class _MoreKey extends StatelessWidget {
         turns: open ? 0.5 : 0,
         duration: AppMotion.of(context, AppMotion.collapse),
         curve: AppMotion.collapseCurve,
-        child: Icon(AppIcons.expand, color: scheme.onSurfaceVariant),
+        child: DshIcon(AppIcons.expand, color: scheme.onSurfaceVariant),
       ),
     );
   }
@@ -797,7 +798,7 @@ class _MoreRow extends StatelessWidget {
                   dimension: 16,
                   child: sending
                       ? QuietArc(size: 15, color: ink)
-                      : Icon(icon, size: 16, color: ink.withValues(alpha: 0.8)),
+                      : DshIcon(icon, size: 16, color: ink.withValues(alpha: 0.8)),
                 ),
                 Expanded(
                   child: Text(

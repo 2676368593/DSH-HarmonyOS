@@ -76,6 +76,7 @@ import '../../theme/theme.dart';
 import 'diff_view.dart' show DiffLineKind, parseUnifiedDiff;
 import 'markdown_blocks.dart' show MarkdownReplyScope;
 import 'mermaid_preview.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 超过该长度不做语法高亮(纯等宽渲染),避免大输出卡顿。
 const _kHighlightMaxChars = 20000;
@@ -661,7 +662,7 @@ class _CodeBlockState extends State<CodeBlock> {
                     children: [
                       const SizedBox(width: 16),
                       if (_mermaid) ...[
-                        Icon(AppIcons.diagram, size: 14, color: colors.onSurfaceVariant),
+                        DshIcon(AppIcons.diagram, size: 14, color: colors.onSurfaceVariant),
                         const SizedBox(width: 6),
                       ],
                       Expanded(
@@ -735,13 +736,13 @@ class _HeaderButton extends StatelessWidget {
             height: text == null ? 28 : _headerButtonHeight(context),
             width: text == null ? 28 : null,
             child: text == null
-                ? Icon(icon, size: 16, color: ink)
+                ? DshIcon(icon, size: 16, color: ink)
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(icon, size: 14, color: ink),
+                        DshIcon(icon, size: 14, color: ink),
                         const SizedBox(width: 4),
                         Text(text, style: theme.textTheme.labelSmall?.copyWith(color: ink, fontSize: 12)),
                       ],
@@ -860,7 +861,7 @@ class _CopyButton extends StatelessWidget {
                       if (copied && AppMotion.fluid(context))
                         DrawnCheck(size: 14, color: color)
                       else
-                        Icon(copied ? AppIcons.done : AppIcons.copy, size: 14, color: color),
+                        DshIcon(copied ? AppIcons.done : AppIcons.copy, size: 14, color: color),
                       const SizedBox(width: 4),
                       Text(
                         copied ? l10n.commonCopied : l10n.commonCopy,

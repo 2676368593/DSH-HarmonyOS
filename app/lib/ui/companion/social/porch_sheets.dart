@@ -26,6 +26,7 @@ import '../../theme/shapes.dart';
 import 'outfit_card.dart';
 import 'porch_style.dart';
 import 'social_glyphs.dart';
+import '../../theme/dsh_icon.dart';
 
 // ── 收拾行囊 ──────────────────────────────────────────────────────────────────
 
@@ -492,7 +493,7 @@ class _CodePaneState extends ConsumerState<_CodePane> {
                       unawaited(Clipboard.setData(ClipboardData(text: invite.link.toString())));
                       showBriefNotice(context, l10n.porchPairCopied);
                     },
-              icon: const Icon(AppIcons.copy, size: 18),
+              icon: const DshIcon(AppIcons.copy, size: 18),
               label: Text(l10n.porchPairCopy),
             ),
           ],
@@ -756,7 +757,7 @@ class _NeighborSheet extends ConsumerWidget {
                         .read(companionSocialProvider.notifier)
                         .setPinned(fishId, pinned: !neighbor.pinned),
                   ),
-                  icon: Icon(neighbor.pinned ? AppIcons.pinActive : AppIcons.pin, size: 16),
+                  icon: DshIcon(neighbor.pinned ? AppIcons.pinActive : AppIcons.pin, size: 16),
                   label: Text(neighbor.pinned ? l10n.porchNeighborUnpin : l10n.porchNeighborPin),
                 ),
                 TextButton(
@@ -859,7 +860,7 @@ class _PaceSheet extends ConsumerWidget {
             ?extra,
             SizedBox(
               width: 24,
-              child: selected ? Icon(AppIcons.selected, size: 18, color: theme.colorScheme.primary) : null,
+              child: selected ? DshIcon(AppIcons.selected, size: 18, color: theme.colorScheme.primary) : null,
             ),
           ],
         ),
@@ -935,12 +936,12 @@ class _Stepper extends StatelessWidget {
     children: [
       IconButton(
         onPressed: feelTap(onLess, Haptic.tick),
-        icon: const Icon(AppIcons.decrement, size: 16),
+        icon: const DshIcon(AppIcons.decrement, size: 16),
         visualDensity: VisualDensity.compact,
       ),
       IconButton(
         onPressed: feelTap(onMore, Haptic.tick),
-        icon: const Icon(AppIcons.increment, size: 16),
+        icon: const DshIcon(AppIcons.increment, size: 16),
         visualDensity: VisualDensity.compact,
       ),
     ],

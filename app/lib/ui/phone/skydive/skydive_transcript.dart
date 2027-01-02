@@ -99,7 +99,7 @@ class _SessionMessagesState extends ConsumerState<_SessionMessages> {
                       turns: expanded ? 0.5 : 0,
                       duration: AppMotion.of(context, AppMotion.quick),
                       curve: AppMotion.std,
-                      child: Icon(AppIcons.expand, size: 15, color: scheme.primary),
+                      child: DshIcon(AppIcons.expand, size: 15, color: scheme.primary),
                     ),
                   ],
                 ),
@@ -197,7 +197,7 @@ class _SessionMessagesState extends ConsumerState<_SessionMessages> {
           duration: AppMotion.quick,
           child: TextButton.icon(
             onPressed: _latest,
-            icon: const Icon(AppIcons.scrollToBottom, size: 16),
+            icon: const DshIcon(AppIcons.scrollToBottom, size: 16),
             label: Text(context.l10n.skydiveLatest),
           ),
         ),

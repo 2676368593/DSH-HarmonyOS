@@ -12,6 +12,7 @@ import '../common/segmented_pill.dart';
 import '../settings/settings_widgets.dart' show SettingsLineIcon, SettingsMetrics, settingsTitleStyle;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「已修改」: a quiet tag after a title whose value is the user's own.
 class FieldBadge extends StatelessWidget {
@@ -303,7 +304,7 @@ class DisclosureChevron extends StatelessWidget {
       alignment: inkCentre,
       duration: AppMotion.of(context, AppMotion.standard),
       curve: AppMotion.std,
-      child: ExcludeSemantics(child: Icon(AppIcons.disclosure, size: 20, color: DshColors.of(context).textTertiary)),
+      child: ExcludeSemantics(child: DshIcon(AppIcons.disclosure, size: 20, color: DshColors.of(context).textTertiary)),
     ),
   );
 }
@@ -326,7 +327,7 @@ class ExternalGlyph extends StatelessWidget {
   Widget build(BuildContext context) => Transform.translate(
     offset: const Offset(_shift, 0),
     child: ExcludeSemantics(
-      child: Icon(AppIcons.openExternal, size: size, color: DshColors.of(context).textTertiary),
+      child: DshIcon(AppIcons.openExternal, size: size, color: DshColors.of(context).textTertiary),
     ),
   );
 }

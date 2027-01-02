@@ -9,6 +9,7 @@ import '../../runtime/runtime_state.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'file_sharing_actions.dart';
+import '../theme/dsh_icon.dart';
 
 /// Persistent banner shown in the drawer, chat, and engine screens while
 /// Ubuntu rootfs maintenance mode is active and engine startup is locked.
@@ -75,7 +76,7 @@ class _RootMaintenanceBannerState extends ConsumerState<RootMaintenanceBanner> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 1),
-                        child: Icon(AppIcons.tool, size: 20, color: foreground),
+                        child: DshIcon(AppIcons.tool, size: 20, color: foreground),
                       ),
                       const SizedBox(width: 10),
                       Expanded(

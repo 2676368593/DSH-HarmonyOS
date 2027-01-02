@@ -20,6 +20,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'lineage_sheet.dart';
 import 'team_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// What the header shows for the conversation on screen; null for a new chat.
 final _currentAgentsProvider = Provider.autoDispose<(String, HeaderAgents)?>((ref) {
@@ -141,7 +142,7 @@ class HeaderBackPill extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(AppIcons.back, size: 20, color: theme.colorScheme.onSurface),
+                DshIcon(AppIcons.back, size: 20, color: theme.colorScheme.onSurface),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
@@ -186,7 +187,7 @@ class HeaderAgentsKey extends StatelessWidget {
         : running
         ? l10n.botsSubagentRunningCount(count, agents.running)
         : l10n.botsSubagentCount(count);
-    final icon = Icon(
+    final icon = DshIcon(
       team != null ? AppIcons.team : AppIcons.subagents,
       size: glyph,
       color: theme.colorScheme.onSurface,

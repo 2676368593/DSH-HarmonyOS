@@ -15,6 +15,7 @@ import '../../common/edge_fade.dart';
 import '../../common/read_list_status.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// One row of filter capsules, the first one's edge on the drawer's 10 line.
 /// Scrolls sideways when a large text size needs it. Hidden while the list is
@@ -183,7 +184,7 @@ class DrawerViewButton extends StatelessWidget {
             onTap: onTap,
             child: SizedBox.square(
               dimension: size,
-              child: Icon(AppIcons.more, size: 20, color: DshColors.of(context).textTertiary),
+              child: DshIcon(AppIcons.more, size: 20, color: DshColors.of(context).textTertiary),
             ),
           ),
         ),

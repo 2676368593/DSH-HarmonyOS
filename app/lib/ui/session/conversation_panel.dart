@@ -16,6 +16,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'conversation_overview.dart' show openConversationTab;
 import 'conversation_panes.dart';
+import '../theme/dsh_icon.dart';
 
 /// Which side is showing, and which plugin; they come back as they were left.
 class ConversationPaneController extends Notifier<String> {
@@ -151,7 +152,7 @@ class _Plugins extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(AppIcons.plugin, size: 28, color: theme.colorScheme.onSurfaceVariant),
+              DshIcon(AppIcons.plugin, size: 28, color: theme.colorScheme.onSurfaceVariant),
               const SizedBox(height: 12),
               Text(
                 l10n.shellPanelNoPlugins,
@@ -239,7 +240,7 @@ class PanelChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 16, color: content),
+              DshIcon(icon, size: 16, color: content),
               const SizedBox(width: 5),
               Text(label, maxLines: 1, style: theme.textTheme.labelMedium?.copyWith(color: content)),
             ],
@@ -271,7 +272,7 @@ class PanelKey extends StatelessWidget {
         child: InkResponse(
           onTap: onTap,
           radius: 22,
-          child: SizedBox.square(dimension: 40, child: Icon(icon, size: 20, color: colors.onSurfaceVariant)),
+          child: SizedBox.square(dimension: 40, child: DshIcon(icon, size: 20, color: colors.onSurfaceVariant)),
         ),
       ),
     );

@@ -139,6 +139,8 @@ import 'social/porch_page.dart';
 import 'social/porch_sheets.dart';
 import 'social/porch_style.dart' show socialFailureText;
 import 'social/postcard.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// The person removed her pack: the one inside the app waits to be asked for.
 const _packRemovedKey = 'companion_pack_removed';
@@ -1806,12 +1808,12 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                 children: [
                   IconButton(
                     tooltip: l10n.companionMovesTry,
-                    icon: const Icon(AppIcons.play, size: 20),
+                    icon: const DshIcon(AppIcons.play, size: 20),
                     onPressed: () => move.kind == CompanionMoveKind.expression
                         ? _stage.command('emotion', {'name': move.raw, 'hold': 2600, 'native': true})
                         : _stage.command('action', {'name': move.raw, 'native': true}),
                   ),
-                  Switch(
+                  JellySwitch(
                     value: move.ai,
                     onChanged: feelToggle((ai) => change(move.copyWith(ai: ai))),
                   ),
@@ -3744,7 +3746,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                       title: title,
                       subtitle: hint,
                       chevron: false,
-                      trailing: (mode == CompanionMode.light) == light ? const Icon(AppIcons.selected, size: 20) : null,
+                      trailing: (mode == CompanionMode.light) == light ? const DshIcon(AppIcons.selected, size: 20) : null,
                       onTap: () {
                         Navigator.of(sheet).pop();
                         unawaited(ref.read(companionModeProvider.notifier).choose(mode));
@@ -3802,7 +3804,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                             title: title,
                             subtitle: hint,
                             chevron: false,
-                            trailing: pace == chosen ? const Icon(AppIcons.selected, size: 20) : null,
+                            trailing: pace == chosen ? const DshIcon(AppIcons.selected, size: 20) : null,
                             onTap: !ready
                                 ? null
                                 : () {

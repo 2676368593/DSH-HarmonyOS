@@ -27,6 +27,7 @@ import '../../settings/settings_widgets.dart';
 import '../../settings/voice_settings_page.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The largest picture kept for a backdrop.
 const _maxBytes = 30 * 1024 * 1024;
@@ -502,7 +503,7 @@ class _Placeholder extends StatelessWidget {
         colors: [Color(0xFF1B2440), Color(0xFF0B1022)],
       ),
     ),
-    child: Center(child: Icon(icon, color: Colors.white70, size: 28)),
+    child: Center(child: DshIcon(icon, color: Colors.white70, size: 28)),
   );
 }
 

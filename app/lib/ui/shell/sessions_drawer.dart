@@ -73,6 +73,7 @@ import 'drawer/drawer_list.dart';
 import 'drawer/selection_bars.dart';
 import 'drawer/session_deletion.dart';
 import 'session_search_page.dart';
+import '../theme/dsh_icon.dart';
 
 export '../../state/drawer_view_state.dart' show SessionDay, sessionDayOf;
 export 'drawer/drawer_destination.dart';
@@ -438,7 +439,7 @@ class NewChatButton extends StatelessWidget {
                   ? Center(
                       widthFactor: 1,
                       heightFactor: 1,
-                      child: Icon(AppIcons.newChat, size: 20, color: scheme.onPrimary),
+                      child: DshIcon(AppIcons.newChat, size: 20, color: scheme.onPrimary),
                     )
                   : Padding(
                       // The glyph carries ~3dp of its own air on the left: 12 + 3
@@ -447,7 +448,7 @@ class NewChatButton extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(AppIcons.newChat, size: 20, color: scheme.onPrimary),
+                          DshIcon(AppIcons.newChat, size: 20, color: scheme.onPrimary),
                           const SizedBox(width: 4),
                           Text(
                             l10n.commonNewChat,
@@ -633,32 +634,32 @@ class DrawerSessionList extends ConsumerWidget {
                     // Pinning lives in the host's workspace registry.
                     if (workspaces.ready)
                       ListTile(
-                        leading: Icon(pinned ? AppIcons.pinActive : AppIcons.pin),
+                        leading: DshIcon(pinned ? AppIcons.pinActive : AppIcons.pin),
                         title: Text(pinned ? context.l10n.shellUnpin : context.l10n.commonPin),
                         onTap: () => Navigator.pop(sheet, pinned ? 'unpin' : 'pin'),
                       ),
                     ListTile(
-                      leading: const Icon(AppIcons.rename),
+                      leading: const DshIcon(AppIcons.rename),
                       title: Text(context.l10n.commonRename),
                       onTap: () => Navigator.pop(sheet, 'rename'),
                     ),
                     ListTile(
-                      leading: const Icon(AppIcons.moveToFolder),
+                      leading: const DshIcon(AppIcons.moveToFolder),
                       title: Text(inFolder ? context.l10n.shellMoveToOtherFolder : context.l10n.shellMoveToFolder),
                       onTap: () => Navigator.pop(sheet, 'folder'),
                     ),
                     ListTile(
-                      leading: const Icon(AppIcons.share),
+                      leading: const DshIcon(AppIcons.share),
                       title: Text(context.l10n.commonShare),
                       onTap: () => Navigator.pop(sheet, 'share'),
                     ),
                     ListTile(
-                      leading: const Icon(AppIcons.multiSelect),
+                      leading: const DshIcon(AppIcons.multiSelect),
                       title: Text(context.l10n.shellMultiSelect),
                       onTap: () => Navigator.pop(sheet, 'select'),
                     ),
                     ListTile(
-                      leading: const Icon(AppIcons.archive),
+                      leading: const DshIcon(AppIcons.archive),
                       title: Text(context.l10n.shellArchive),
                       subtitle: Text(context.l10n.shellArchiveStopsTurn),
                       onTap: () => Navigator.pop(sheet, 'archive'),
@@ -789,7 +790,7 @@ class _SessionPluginActionGroups extends ConsumerWidget {
     return ListTile(
       key: ValueKey('drawer-session-action|${action.package}|${action.id}'),
       enabled: enabled,
-      leading: Icon(action.icon ?? AppIcons.plugin),
+      leading: DshIcon(action.icon ?? AppIcons.plugin),
       title: Text(action.label),
       subtitle: busy ? Text(work.label ?? context.l10n.plugslotsWorking) : null,
       trailing: busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 1.8)) : null,
@@ -842,7 +843,7 @@ class DsBotDrawerRow extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Row(
                   children: [
-                    Icon(AppIcons.bot, size: 20, color: scheme.onSurfaceVariant),
+                    DshIcon(AppIcons.bot, size: 20, color: scheme.onSurfaceVariant),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -1177,7 +1178,7 @@ class IdentityBar extends ConsumerWidget {
                     decoration: ShapeDecoration(color: colors.identity[tint], shape: const CircleBorder()),
                     child: SizedBox.square(
                       dimension: 36,
-                      child: Icon(hostKindIcon(host.kind), size: 19, color: colors.onIdentity[tint]),
+                      child: DshIcon(hostKindIcon(host.kind), size: 19, color: colors.onIdentity[tint]),
                     ),
                   ),
                 ),
@@ -1237,7 +1238,7 @@ class IdentityBar extends ConsumerWidget {
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              Icon(AppIcons.dropdown, size: 18, color: colors.textTertiary),
+                              DshIcon(AppIcons.dropdown, size: 18, color: colors.textTertiary),
                             ],
                           ),
                         ),
@@ -1281,7 +1282,7 @@ class _RoundButton extends StatelessWidget {
         tier: GlassTier.pill,
         circle: true,
         onTap: onTap,
-        child: Center(child: Icon(icon, size: 22, color: Theme.of(context).colorScheme.onSurface)),
+        child: Center(child: DshIcon(icon, size: 22, color: Theme.of(context).colorScheme.onSurface)),
       ),
     );
     if (hold != null) {

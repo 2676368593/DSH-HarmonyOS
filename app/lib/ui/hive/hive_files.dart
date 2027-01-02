@@ -16,6 +16,7 @@ import '../common/expand_reveal.dart';
 import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 String hiveFileSize(int bytes) =>
     bytes >= 1 << 20 ? '${(bytes / (1 << 20)).toStringAsFixed(1)} MB' : '${(bytes / 1024).ceil()} KB';
@@ -75,12 +76,12 @@ class HiveAttachKey extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(AppIcons.image),
+            leading: const DshIcon(AppIcons.image),
             title: Text(l10n.hiveFilesPictures),
             onTap: () => Navigator.of(context).pop(true),
           ),
           ListTile(
-            leading: const Icon(AppIcons.file),
+            leading: const DshIcon(AppIcons.file),
             title: Text(l10n.hiveFilesFiles),
             onTap: () => Navigator.of(context).pop(false),
           ),
@@ -120,7 +121,7 @@ class HiveAttachKey extends ConsumerWidget {
           dimension: size,
           child: DecoratedBox(
             decoration: ShapeDecoration(shape: const CircleBorder(), color: scheme.onSurface.withValues(alpha: 0.06)),
-            child: Icon(AppIcons.add, size: size * 0.5, color: scheme.onSurfaceVariant),
+            child: DshIcon(AppIcons.add, size: size * 0.5, color: scheme.onSurfaceVariant),
           ),
         ),
       ),
@@ -168,7 +169,7 @@ class HiveFileTray extends StatelessWidget {
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(4),
-                      child: Icon(AppIcons.close, size: 10, color: Theme.of(context).colorScheme.onInverseSurface),
+                      child: DshIcon(AppIcons.close, size: 10, color: Theme.of(context).colorScheme.onInverseSurface),
                     ),
                   ),
                 ),
@@ -215,7 +216,7 @@ class _Tile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
-          Icon(AppIcons.file, size: 20, color: scheme.onSurfaceVariant),
+          DshIcon(AppIcons.file, size: 20, color: scheme.onSurfaceVariant),
           Flexible(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

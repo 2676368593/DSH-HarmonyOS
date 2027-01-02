@@ -32,6 +32,7 @@ import '../common/list_page_row.dart';
 import '../features/feature_kit.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
+import '../common/jelly_switch.dart';
 
 /// The row value for 始终允许: 未开启 / 已允许 N 个应用; null while unread.
 String? phoneAlwaysAllowSummary(L10n l10n, PhonePolicies? policies) {
@@ -142,7 +143,7 @@ class _PhoneAlwaysAllowPageState extends ConsumerState<PhoneAlwaysAllowPage> {
                           dimension: 22,
                           child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round),
                         )
-                      : Switch(
+                      : JellySwitch(
                           key: const ValueKey('always-allow-switch'),
                           value: on,
                           onChanged: feelToggle(policies == null ? null : (value) => unawaited(_setEnabled(value))),

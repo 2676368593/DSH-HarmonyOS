@@ -20,6 +20,7 @@ import '../theme/theme.dart';
 import 'onboarding_scaffold.dart';
 import 'runtime_choice.dart';
 import 'setup_progress.dart';
+import '../theme/dsh_icon.dart';
 
 enum _SetupView { choose, waiting, installing, done, failed }
 
@@ -238,9 +239,9 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
                   key: const ValueKey('figure'),
                   value: shown,
                   done: view == _SetupView.done,
-                  check: Icon(AppIcons.done, size: 48, color: Colors.white),
+                  check: DshIcon(AppIcons.done, size: 48, color: Colors.white),
                 ),
-                _SetupView.failed => Icon(
+                _SetupView.failed => DshIcon(
                   AppIcons.attention,
                   key: const ValueKey('failed'),
                   size: 44,
@@ -307,7 +308,7 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(notifies ? AppIcons.notifications : AppIcons.localOnly, size: 16, color: colors.textTertiary),
+              DshIcon(notifies ? AppIcons.notifications : AppIcons.localOnly, size: 16, color: colors.textTertiary),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -369,7 +370,7 @@ Future<void> showRuntimeLogSheet(BuildContext context, {String? title}) {
               actions: [
                 IconButton(
                   tooltip: context.l10n.commonCopy,
-                  icon: const Icon(AppIcons.copy, size: 20),
+                  icon: const DshIcon(AppIcons.copy, size: 20),
                   onPressed: logs.isEmpty ? null : () => LogActions.copy(context, logs),
                 ),
               ],

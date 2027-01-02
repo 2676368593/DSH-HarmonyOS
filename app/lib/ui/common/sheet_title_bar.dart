@@ -10,6 +10,7 @@ import '../theme/app_icons.dart';
 import 'app_sheet.dart' show groupTitleStyle;
 import 'sheet_navigator.dart';
 import 'sheet_dismissal.dart';
+import '../theme/dsh_icon.dart';
 
 /// Shared title row. Draggable sheets use their handle for dismissal;
 /// button-only and standalone headers keep the close key. The title has
@@ -151,7 +152,7 @@ class SheetIconButton extends StatelessWidget {
                 ),
                 child: SizedBox.square(
                   dimension: SheetTitleBar.keySize,
-                  child: Icon(icon, size: 18, color: scheme.onSurfaceVariant),
+                  child: DshIcon(icon, size: 18, color: scheme.onSurfaceVariant),
                 ),
               ),
             ),

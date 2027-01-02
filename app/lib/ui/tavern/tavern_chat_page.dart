@@ -96,6 +96,7 @@ import 'tavern_vn_view.dart';
 import 'tavern_tool_strip.dart';
 import 'tavern_transcript.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 typedef _CanvasText = ({String source, String html, bool unmarked});
 
@@ -1537,7 +1538,7 @@ class _TavernChatPageState extends ConsumerState<TavernChatPage> {
                   trailing: IconButton(
                     key: ValueKey('tavern-qr-all-edit-$i'),
                     tooltip: l10n.commonEdit,
-                    icon: const Icon(AppIcons.edit, size: 18),
+                    icon: const DshIcon(AppIcons.edit, size: 18),
                     onPressed: () => Navigator.of(sheet).pop((reply, false)),
                   ),
                   onTap: () => Navigator.of(sheet).pop((reply, true)),
@@ -2569,7 +2570,7 @@ class _ComposerKey extends StatelessWidget {
           radius: 20,
           child: SizedBox.square(
             dimension: TavernPersonaKey.size,
-            child: Icon(icon, size: 20, color: scheme.onSurface.withValues(alpha: 0.7)),
+            child: DshIcon(icon, size: 20, color: scheme.onSurface.withValues(alpha: 0.7)),
           ),
         ),
       ),
@@ -3099,7 +3100,7 @@ class _HiddenTag extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(AppIcons.hideSecret, size: 14, color: color),
+        DshIcon(AppIcons.hideSecret, size: 14, color: color),
         const SizedBox(width: 4),
         Text(context.l10n.tavernHiddenFromModel, style: theme.textTheme.labelSmall?.copyWith(color: color)),
       ],
@@ -3118,7 +3119,7 @@ class _BookmarkTag extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(AppIcons.bookmarkActive, size: 14, color: color),
+        DshIcon(AppIcons.bookmarkActive, size: 14, color: color),
         const SizedBox(width: 4),
         Text(context.l10n.tavernBookmarks, style: theme.textTheme.labelSmall?.copyWith(color: color)),
       ],
@@ -3411,7 +3412,7 @@ class _Alternatives extends StatelessWidget {
       iconSize: _glyph,
       color: dsh.textTertiary,
       onPressed: onPressed,
-      icon: Icon(icon),
+      icon: DshIcon(icon),
     );
     // The keys' own air would indent the row; line its ‹ up with the text.
     return Transform.translate(
@@ -3750,7 +3751,7 @@ class _KeyMissing extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
         child: Row(
           children: [
-            Icon(AppIcons.noApiKey, size: 18, color: dsh.textTertiary),
+            DshIcon(AppIcons.noApiKey, size: 18, color: dsh.textTertiary),
             const SizedBox(width: 10),
             Expanded(child: Text(l10n.tavernKeyMissing, style: theme.textTheme.bodySmall)),
             TextButton(onPressed: onAdd, child: Text(l10n.tavernKeyMissingAction)),
@@ -3829,7 +3830,7 @@ class _Notice extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 6, 2, 6),
       child: Row(
         children: [
-          Icon(AppIcons.info, size: 18, color: dsh.textTertiary),
+          DshIcon(AppIcons.info, size: 18, color: dsh.textTertiary),
           const SizedBox(width: 10),
           Expanded(
             child: switch (action) {
@@ -3874,7 +3875,7 @@ class _Notice extends StatelessWidget {
           IconButton(
             onPressed: onDismiss,
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            icon: Icon(AppIcons.close, size: 16, color: dsh.textTertiary),
+            icon: DshIcon(AppIcons.close, size: 16, color: dsh.textTertiary),
           ),
         ],
       ),

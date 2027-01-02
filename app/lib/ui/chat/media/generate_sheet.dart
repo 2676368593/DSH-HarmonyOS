@@ -24,6 +24,7 @@ import '../../settings/media_settings_page.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'media_format.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Opens the sheet on [params]; every change goes to [onChanged].
 Future<void> showGenerateSheet(
@@ -301,7 +302,7 @@ class _ModelPage extends ConsumerWidget {
                     meta: price(e.model),
                     chevron: false,
                     trailing: e.key == selected
-                        ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
+                        ? DshIcon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
                         : const SizedBox.square(dimension: 22),
                     onTap: () {
                       onPick(e, ref.read(mediaCatalogProvider));

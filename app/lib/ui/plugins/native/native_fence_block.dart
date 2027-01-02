@@ -29,6 +29,7 @@ import '../../theme/theme.dart';
 import '../view/plugin_view.dart';
 import 'native_message_scope.dart';
 import 'native_taps.dart';
+import '../../theme/dsh_icon.dart';
 
 const _maxFenceContentBytes = 16384;
 const _maxFenceCacheEntries = 64;
@@ -273,7 +274,7 @@ class _NativeFenceBlockState extends ConsumerState<NativeFenceBlock> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(_showSource ? AppIcons.plugin : AppIcons.code, size: 14, color: colors.onSurfaceVariant),
+              DshIcon(_showSource ? AppIcons.plugin : AppIcons.code, size: 14, color: colors.onSurfaceVariant),
               const SizedBox(width: 4),
               Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant)),
             ],

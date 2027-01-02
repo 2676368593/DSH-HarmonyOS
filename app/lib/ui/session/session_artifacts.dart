@@ -12,6 +12,7 @@ import '../common/list_page_row.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Newest first, each path once (its latest turn).
 List<Artifact> latestArtifacts(List<TurnArtifacts> groups) {
@@ -66,7 +67,7 @@ class SessionArtifactsSection extends ConsumerWidget {
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                     child: Row(
                       children: [
-                        Icon(AppIcons.artifacts, size: 16, color: colors.onSurfaceVariant),
+                        DshIcon(AppIcons.artifacts, size: 16, color: colors.onSurfaceVariant),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -80,7 +81,7 @@ class SessionArtifactsSection extends ConsumerWidget {
                               : l10n.featuresArtifactsCount(files.length),
                           style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
                         ),
-                        Icon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
+                        DshIcon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
                       ],
                     ),
                   ),

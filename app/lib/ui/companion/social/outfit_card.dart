@@ -16,6 +16,7 @@ import '../../theme/semantic_colors.dart';
 import '../../theme/shapes.dart';
 import '../../theme/surfaces.dart';
 import 'porch_style.dart';
+import '../../theme/dsh_icon.dart';
 
 enum OutfitField { fishName, ownerAlias, persona, tags, greeting }
 
@@ -155,7 +156,7 @@ class _AddField extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(AppIcons.add, size: 14, color: color),
+          DshIcon(AppIcons.add, size: 14, color: color),
           const SizedBox(width: 4),
           Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color)),
         ],
@@ -403,7 +404,7 @@ class OutfitCardSection extends StatelessWidget {
         children: [
           TextButton.icon(
             onPressed: onShowCode,
-            icon: const Icon(AppIcons.qrCode, size: 18),
+            icon: const DshIcon(AppIcons.qrCode, size: 18),
             label: Text(l10n.porchCardShowCode),
           ),
           const SizedBox(width: 4),

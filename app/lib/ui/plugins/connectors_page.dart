@@ -33,6 +33,8 @@ import 'mcp/mcp_probe.dart';
 import 'mcp/mcp_server_form_page.dart';
 import 'official_connectors.dart';
 import 'plugin_detail_sheet.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// MCP servers the Host manages, live; null when it does not say.
 final mcpServersProvider = StreamProvider.autoDispose<List<McpManagedServer>?>((ref) {
@@ -363,7 +365,7 @@ class _ServerRow extends StatelessWidget {
             ? _rowSpinner
             : PopupMenuButton<VoidCallback>(
                 key: const ValueKey('menu'),
-                icon: Icon(AppIcons.more, size: 18, color: dsh.textTertiary),
+                icon: DshIcon(AppIcons.more, size: 18, color: dsh.textTertiary),
                 tooltip: l10n.connectorsActions,
                 onSelected: (run) => run(),
                 itemBuilder: (_) => [
@@ -423,7 +425,7 @@ class _CustomServerRow extends StatelessWidget {
         duration: AppMotion.of(context, AppMotion.quick),
         child: busy
             ? _rowSpinner
-            : Switch.adaptive(
+            : JellySwitch(
                 key: const ValueKey('switch'),
                 value: server.state != 'off',
                 onChanged: raw == null ? null : onSwitch,
@@ -477,7 +479,7 @@ class _HostServerRow extends StatelessWidget {
         duration: AppMotion.of(context, AppMotion.quick),
         child: busy
             ? _rowSpinner
-            : Switch.adaptive(key: const ValueKey('switch'), value: server.enabled, onChanged: onSwitch),
+            : JellySwitch(key: const ValueKey('switch'), value: server.enabled, onChanged: onSwitch),
       ),
     );
   }

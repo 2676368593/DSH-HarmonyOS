@@ -37,6 +37,7 @@ import '../run_info.dart' show formatClock, formatSpan;
 import '../usage_sheet.dart' show formatPercent, formatTokens;
 import '../widgets/live_clock.dart';
 import 'agent_usage_sheet.dart';
+import '../../theme/dsh_icon.dart';
 
 /// A task's name: the first line of its description, else its command.
 String _taskName(AgentTask task) {
@@ -274,7 +275,7 @@ class _GoalStripState extends ConsumerState<_GoalStrip> {
                       turns: _open ? 0.5 : 0,
                       duration: AppMotion.of(context, AppMotion.standard),
                       curve: AppMotion.std,
-                      child: Icon(AppIcons.collapse, size: DockGlyph.iconSize, color: dsh.textTertiary),
+                      child: DshIcon(AppIcons.collapse, size: DockGlyph.iconSize, color: dsh.textTertiary),
                     ),
                   ),
                 ),
@@ -583,7 +584,7 @@ class _QueuedRow extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 12, color: muted),
+                DshIcon(icon, size: 12, color: muted),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(label, style: theme.textTheme.labelSmall?.copyWith(color: muted)),

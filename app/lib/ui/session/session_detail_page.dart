@@ -56,6 +56,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'conversation_panes.dart';
 import 'session_tab.dart';
+import '../theme/dsh_icon.dart';
 
 export 'session_tab.dart';
 
@@ -1032,7 +1033,7 @@ class _TurnCardState extends State<_TurnCard> {
                 turns: _expanded ? 0.5 : 0,
                 duration: AppMotion.of(context, AppMotion.collapse),
                 curve: AppMotion.collapseCurve,
-                child: Icon(AppIcons.expand, size: 18, color: colors.onSurfaceVariant),
+                child: DshIcon(AppIcons.expand, size: 18, color: colors.onSurfaceVariant),
               ),
             ],
           ),
@@ -1451,7 +1452,7 @@ class _TodoRow extends StatelessWidget {
             SizedBox(
               width: ListPageRow.glyphSlot,
               height: 22,
-              child: Icon(icon, size: 20, color: color),
+              child: DshIcon(icon, size: 20, color: color),
             ),
             const SizedBox(width: ListPageRow.gap),
             Expanded(

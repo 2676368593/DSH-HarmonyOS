@@ -575,7 +575,7 @@ class _FollowUpState extends ConsumerState<_FollowUp> {
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           disabledBackgroundColor: scheme.onSurface.withValues(alpha: 0.08),
                         ),
-                        icon: const Icon(AppIcons.send, size: 18),
+                        icon: const DshIcon(AppIcons.send, size: 18),
                       ),
                     ),
                   ),

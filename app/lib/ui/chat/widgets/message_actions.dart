@@ -16,6 +16,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'message_menu.dart';
 import '../../common/brief_notice.dart';
+import '../../theme/dsh_icon.dart';
 
 export 'message_menu.dart';
 
@@ -144,7 +145,7 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
                       dimension: 16,
                       child: CircularProgressIndicator(strokeWidth: 2, color: muted),
                     )
-            : Icon(action.icon, key: ValueKey(action.name)),
+            : DshIcon(action.icon, key: ValueKey(action.name)),
       ),
     );
     final onShare = widget.onShare;
@@ -163,7 +164,7 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
           icon: swap(
             _copied && AppMotion.fluid(context)
                 ? const DrawnCheck(key: ValueKey(true))
-                : Icon(_copied ? AppIcons.done : AppIcons.copy, key: ValueKey(_copied)),
+                : DshIcon(_copied ? AppIcons.done : AppIcons.copy, key: ValueKey(_copied)),
           ),
         ),
         if (onShare != null)
@@ -175,7 +176,7 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
               onShare();
             },
             style: style,
-            icon: const Icon(AppIcons.share),
+            icon: const DshIcon(AppIcons.share),
           ),
         if (onReadAloud != null)
           IconButton(
@@ -189,7 +190,7 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
               foregroundColor: WidgetStatePropertyAll(reading == ReadAloudPhase.idle ? muted : colors.primary),
             ),
             icon: swap(switch (reading) {
-              ReadAloudPhase.idle => const Icon(AppIcons.readAloud, key: ValueKey('read-idle')),
+              ReadAloudPhase.idle => const DshIcon(AppIcons.readAloud, key: ValueKey('read-idle')),
               ReadAloudPhase.loading => fluid
                   ? QuietArc(key: const ValueKey('read-loading'), size: 16, color: colors.primary)
                   : SizedBox.square(
@@ -197,13 +198,13 @@ class _ReplyActionRowState extends State<ReplyActionRow> {
                       dimension: 16,
                       child: CircularProgressIndicator(strokeWidth: 2, color: colors.primary),
                     ),
-              ReadAloudPhase.playing => const Icon(AppIcons.stop, key: ValueKey('read-playing')),
+              ReadAloudPhase.playing => const DshIcon(AppIcons.stop, key: ValueKey('read-playing')),
             }),
           ),
         if (onBranch != null) busyKey(MessageAction.branch, onBranch, widget.branching),
         if (onRegenerate != null) busyKey(MessageAction.regenerate, onRegenerate, widget.regenerating),
         if (onMore != null)
-          IconButton(tooltip: l10n.commonMore, onPressed: onMore, style: style, icon: const Icon(AppIcons.more)),
+          IconButton(tooltip: l10n.commonMore, onPressed: onMore, style: style, icon: const DshIcon(AppIcons.more)),
       ],
     );
     final trailing = widget.trailing;

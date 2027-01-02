@@ -19,6 +19,7 @@ import '../../l10n/l10n.dart';
 import '../common/status_dot.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// When her next reminder is due (epoch ms), or null. Only read once she has a
 /// pack: the drawer never creates her memory for someone who never met her.
@@ -101,7 +102,7 @@ class CompanionDrawerRow extends ConsumerWidget {
                       if (reminder != null)
                         Padding(
                           padding: const EdgeInsets.only(right: 5),
-                          child: Icon(AppIcons.reminder, size: 14, color: colors.textTertiary),
+                          child: DshIcon(AppIcons.reminder, size: 14, color: colors.textTertiary),
                         )
                       else
                         const Padding(

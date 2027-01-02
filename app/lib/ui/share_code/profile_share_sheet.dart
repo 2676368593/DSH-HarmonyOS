@@ -22,6 +22,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'share_code_panel.dart';
 import 'share_code_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「分享配置」 (settings): the active engine's setup as a share code.
 Future<void> showShareProfileSheet(BuildContext context) => showAppSheet<void>(
@@ -217,7 +218,7 @@ class _Quiet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 32, color: colors.textTertiary),
+          DshIcon(icon, size: 32, color: colors.textTertiary),
           const SizedBox(height: 12),
           Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: colors.textTertiary)),
           const SizedBox(height: 48),

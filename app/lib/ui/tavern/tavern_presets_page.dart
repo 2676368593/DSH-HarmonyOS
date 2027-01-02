@@ -25,6 +25,7 @@ import 'tavern_chat_files.dart';
 import 'tavern_preset_page.dart';
 import 'tavern_report_page.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// The library's presets, newest first.
 final tavernPresetsProvider = StreamProvider<List<TavernPresetSummary>>(
@@ -94,7 +95,7 @@ Future<void> showTavernPresetPicker(BuildContext context, String chatId) => show
       }
 
       Widget tick(bool on) =>
-          on ? Icon(AppIcons.selected, size: 18, color: Theme.of(inner).colorScheme.primary) : const SizedBox.shrink();
+          on ? DshIcon(AppIcons.selected, size: 18, color: Theme.of(inner).colorScheme.primary) : const SizedBox.shrink();
       return SafeArea(
         top: false,
         child: Column(
@@ -166,7 +167,7 @@ Future<void> showTavernDefaultPresetPicker(BuildContext context) => showAppSheet
       }
 
       Widget tick(bool on) =>
-          on ? Icon(AppIcons.selected, size: 18, color: Theme.of(inner).colorScheme.primary) : const SizedBox.shrink();
+          on ? DshIcon(AppIcons.selected, size: 18, color: Theme.of(inner).colorScheme.primary) : const SizedBox.shrink();
       return SafeArea(
         top: false,
         child: Column(

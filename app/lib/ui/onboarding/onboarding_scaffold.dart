@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../l10n/l10n.dart';
 import '../theme/theme.dart';
 import 'setup_progress.dart';
+import '../theme/dsh_icon.dart';
 
 /// Where a first-run page sits in the flow; [OnboardingScaffold] draws it as a
 /// thin step bar in the top row. Provided by `OnboardingFlow`; absent when a
@@ -273,7 +274,7 @@ class OnboardingHeader extends StatelessWidget {
           ),
           child: SizedBox.square(
             dimension: 52,
-            child: Icon(icon, size: 26, color: iconColor ?? scheme.onPrimaryContainer),
+            child: DshIcon(icon, size: 26, color: iconColor ?? scheme.onPrimaryContainer),
           ),
         ),
         const SizedBox(height: 22),
@@ -304,7 +305,7 @@ class OnboardingFact extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: color ?? theme.colorScheme.onSurfaceVariant),
+          DshIcon(icon, size: 20, color: color ?? theme.colorScheme.onSurfaceVariant),
           const SizedBox(width: 14),
           Expanded(
             child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: color)),

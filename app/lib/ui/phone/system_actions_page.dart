@@ -19,6 +19,7 @@ import '../theme/theme.dart';
 import 'action_log_page.dart';
 import 'phone_disclosure_sheet.dart';
 import 'phone_widgets.dart';
+import '../common/jelly_switch.dart';
 
 /// 设置 → 系统操作, HarmonyOS's page where Android has 手机操控: the switch, what
 /// the phone tools can and can't do there, how each call is confirmed, and the log.
@@ -84,7 +85,7 @@ class _SystemActionsPageState extends ConsumerState<SystemActionsPage> {
             child: Text(status, key: ValueKey(status)),
           ),
           onTap: state.loaded && !_toggling ? () => unawaited(_onToggle(!state.enabled)) : null,
-          trailing: Switch(
+          trailing: JellySwitch(
             key: const ValueKey('system-actions-switch'),
             value: state.enabled,
             onChanged: feelToggle(state.loaded && !_toggling ? (v) => unawaited(_onToggle(v)) : null),

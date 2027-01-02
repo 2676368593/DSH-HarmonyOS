@@ -13,6 +13,7 @@ import '../../tavern/tavern_canvas_audio.dart';
 import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
 import '../workspace/text_prompt.dart';
+import '../theme/dsh_icon.dart';
 
 class TavernAudioSection extends ConsumerWidget {
   const TavernAudioSection({super.key, required this.chatId});
@@ -47,7 +48,7 @@ class TavernAudioSection extends ConsumerWidget {
               tooltip: now.playing ? l10n.tavernAudioPause : l10n.tavernAudioPlay,
               icon: Transform.translate(
                 offset: Offset(Directionality.of(context) == TextDirection.rtl ? -12 : 12, 0),
-                child: Icon(now.playing ? AppIcons.mediaPause : AppIcons.mediaPlay),
+                child: DshIcon(now.playing ? AppIcons.mediaPause : AppIcons.mediaPlay),
               ),
               onPressed: now.enabled && (now.hasCurrent || now.playing || now.tracks > 0)
                   ? () => unawaited(audio.toggle(type))

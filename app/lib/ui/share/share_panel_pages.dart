@@ -32,6 +32,7 @@ import '../theme/theme.dart';
 import 'share_image_page.dart';
 import 'share_panel.dart';
 import 'share_picker.dart';
+import '../theme/dsh_icon.dart';
 
 /// The first page: scope, what it includes, the card, then the ways out.
 class SharePanelHome extends StatelessWidget {
@@ -246,7 +247,7 @@ class _Summary extends StatelessWidget {
                       color: colors.textTertiary,
                     ),
                   )
-                : Icon(icon, size: 16, color: colors.textTertiary),
+                : DshIcon(icon, size: 16, color: colors.textTertiary),
           ),
           const SizedBox(width: 6),
           Expanded(
@@ -411,7 +412,7 @@ class _ShareLinkPageState extends State<ShareLinkPage> {
         padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
         child: Row(
           children: [
-            Icon(AppIcons.lock, size: 14, color: colors.textTertiary),
+            DshIcon(AppIcons.lock, size: 14, color: colors.textTertiary),
             const SizedBox(width: 6),
             Expanded(
               child: Text(

@@ -19,6 +19,7 @@ import 'message_actions.dart';
 import 'message_selection.dart';
 import 'quote_chip.dart';
 import 'theme_role_tag.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 用户消息:**右对齐的软气泡**,比页面深一档,像"按进去"的。
 ///
@@ -343,7 +344,7 @@ class _PendingMeta extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 12, color: muted),
+              DshIcon(icon, size: 12, color: muted),
               const SizedBox(width: 4),
               Flexible(child: Text(label, style: style)),
             ],
@@ -388,7 +389,7 @@ class GenerateParamsLine extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(video ? AppIcons.generateVideo : AppIcons.generateImage, size: 12, color: muted),
+        DshIcon(video ? AppIcons.generateVideo : AppIcons.generateImage, size: 12, color: muted),
         const SizedBox(width: 4),
         Flexible(
           child: Text(

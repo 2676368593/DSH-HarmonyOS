@@ -10,6 +10,7 @@ import '../diff_page.dart';
 import '../turn_summary.dart';
 import 'chat_card.dart';
 import '../../common/brief_notice.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 一轮结束时的**改动卡**:改了哪些文件、各自 +/−,是改动详情页的入口。
 ///
@@ -103,7 +104,7 @@ class _FileRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: ChatCard.inset),
             child: Row(
               children: [
-                Icon(
+                DshIcon(
                   file.created ? AppIcons.fileNew : AppIcons.document,
                   size: 20,
                   color: file.created ? dsh.success : dsh.textTertiary,

@@ -16,6 +16,7 @@ import '../../common/sheet_title_bar.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'folder_mark.dart';
+import '../../theme/dsh_icon.dart';
 
 const _groupMargin = EdgeInsets.fromLTRB(SheetTitleBar.inset, 0, SheetTitleBar.inset, 12);
 
@@ -367,7 +368,7 @@ Future<FolderPick?> showMoveToFolderSheet(
                         title: f.name,
                         meta: (counts[f.id] ?? 0) == 0 ? null : '${counts[f.id]}',
                         trailing: f.id == currentFolder
-                            ? Icon(AppIcons.selected, size: 20, color: scheme.primary)
+                            ? DshIcon(AppIcons.selected, size: 20, color: scheme.primary)
                             : const SizedBox(width: 20),
                         onTap: () => Navigator.of(sheet).pop(PickFolder(f.id)),
                       ),
@@ -470,7 +471,7 @@ class ManageFoldersSheet extends ConsumerWidget {
         index: index,
         child: Semantics(
           label: l10n.shellDragToReorder,
-          child: SizedBox.square(dimension: 32, child: Icon(AppIcons.dragHandle, size: 20, color: colors.textTertiary)),
+          child: SizedBox.square(dimension: 32, child: DshIcon(AppIcons.dragHandle, size: 20, color: colors.textTertiary)),
         ),
       ),
       onTap: () => onEdit(f),

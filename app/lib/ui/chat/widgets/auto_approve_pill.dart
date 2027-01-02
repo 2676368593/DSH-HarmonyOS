@@ -6,6 +6,7 @@ import '../../../l10n/l10n.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'permission_pill.dart' show PermissionPillMetrics;
+import '../../theme/dsh_icon.dart';
 
 /// 「自动允许中 ⓧ」:浮在输入条左上方的警示色小胶囊,和插件胶囊一样高
 /// ([PermissionPillMetrics.height])。
@@ -43,7 +44,7 @@ class AutoApprovePill extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(AppIcons.autoApprove, size: 16, color: fg),
+                  DshIcon(AppIcons.autoApprove, size: 16, color: fg),
                   const SizedBox(width: 6),
                   Text(l10n.chatAutoApproving, style: style),
                   const SizedBox(width: 8),
@@ -51,7 +52,7 @@ class AutoApprovePill extends StatelessWidget {
                     width: 16,
                     height: 16,
                     decoration: BoxDecoration(color: fg.withValues(alpha: 0.12), shape: BoxShape.circle),
-                    child: Icon(AppIcons.close, size: 12, color: fg),
+                    child: DshIcon(AppIcons.close, size: 12, color: fg),
                   ),
                 ],
               ),

@@ -11,6 +11,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'companion_backdrop.dart' show companionCardGlass;
 import 'companion_water.dart' show companionRipple;
+import '../theme/dsh_icon.dart';
 
 class CompanionComposer extends StatelessWidget {
   const CompanionComposer({
@@ -238,7 +239,7 @@ class _RoundKey extends StatelessWidget {
               child: SizedBox.square(
                 key: ValueKey(id),
                 dimension: 36,
-                child: Icon(
+                child: DshIcon(
                   icon,
                   size: 20,
                   color: filled ? scheme.onPrimary : scheme.onSurfaceVariant.withValues(alpha: enabled ? 1 : 0.42),

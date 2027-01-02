@@ -28,6 +28,7 @@ import '../theme/theme.dart';
 import 'tavern_home_page.dart' show plainPreviewLines;
 import 'tavern_lorebooks_page.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Where picked persona pictures are kept: the app's own copy, so the persona
 /// keeps its picture after the original moves. Outside the engine's folder.
@@ -478,7 +479,7 @@ class _TavernPersonaEditPageState extends ConsumerState<TavernPersonaEditPage> {
                           shape: BoxShape.circle,
                           border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
                         ),
-                        child: Icon(AppIcons.image, size: 16, color: Theme.of(context).colorScheme.onSurface),
+                        child: DshIcon(AppIcons.image, size: 16, color: Theme.of(context).colorScheme.onSurface),
                       ),
                     ),
                   ],
@@ -633,7 +634,7 @@ class TavernPersonaKey extends ConsumerWidget {
                     width: size,
                     height: size,
                     decoration: BoxDecoration(color: scheme.onSurface.withValues(alpha: 0.06), shape: BoxShape.circle),
-                    child: Icon(AppIcons.profile, size: 20, color: scheme.onSurface),
+                    child: DshIcon(AppIcons.profile, size: 20, color: scheme.onSurface),
                   )
                 : TavernPersonaAvatar(name: persona.name, path: persona.avatarPath, size: size),
           ),
@@ -660,7 +661,7 @@ Future<void> showTavernPersonaPicker(BuildContext context, String chatId) => sho
       }
 
       Widget? tick(bool on) =>
-          on ? Icon(AppIcons.selected, size: 18, color: Theme.of(inner).colorScheme.primary) : null;
+          on ? DshIcon(AppIcons.selected, size: 18, color: Theme.of(inner).colorScheme.primary) : null;
       return SafeArea(
         top: false,
         child: Column(
@@ -682,7 +683,7 @@ Future<void> showTavernPersonaPicker(BuildContext context, String chatId) => sho
                           color: Theme.of(inner).colorScheme.onSurface.withValues(alpha: 0.06),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(AppIcons.restart, size: 18, color: Theme.of(inner).colorScheme.onSurface),
+                        child: DshIcon(AppIcons.restart, size: 18, color: Theme.of(inner).colorScheme.onSurface),
                       ),
                       title: l10n.tavernPersonaFollowDefault,
                       subtitle: fallback?.name ?? l10n.tavernPersonaNone,

@@ -20,6 +20,7 @@ import '../theme/theme.dart';
 import 'hive_comb.dart';
 import 'hive_doing.dart';
 import 'hive_items.dart';
+import '../theme/dsh_icon.dart';
 
 /// "12 分钟", "1 小时 5 分": how long something has been going on.
 String roomSpan(L10n l10n, int from, int to) {
@@ -219,7 +220,7 @@ class _Line extends StatelessWidget {
                             child: Row(
                               spacing: 6,
                               children: [
-                                if (icon != null) Icon(icon, size: 13, color: colors.textTertiary),
+                                if (icon != null) DshIcon(icon, size: 13, color: colors.textTertiary),
                                 Expanded(
                                   child: TextShimmer(
                                     words,

@@ -23,6 +23,8 @@ import '../window.dart';
 import '../windows_firewall.dart';
 import 'desktop_bits.dart';
 import 'pair_card.dart';
+import '../../ui/theme/dsh_icon.dart';
+import '../../ui/common/jelly_switch.dart';
 
 ButtonStyle desktopWizardPrimaryButton(ThemeData theme) => FilledButton.styleFrom(
   minimumSize: const Size(112, 42),
@@ -167,7 +169,7 @@ class DesktopSetupPrefsStep extends ConsumerWidget {
             TextButton.icon(
               style: desktopWizardSecondaryButton(theme),
               onPressed: onBack,
-              icon: const Icon(AppIcons.back, size: 16),
+              icon: const DshIcon(AppIcons.back, size: 16),
               label: Text(l10n.desktopBack),
             ),
             const Spacer(),
@@ -423,7 +425,7 @@ class _HabitToggleRow extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.all(7),
-                child: Icon(icon, size: 17, color: theme.colorScheme.primary),
+                child: DshIcon(icon, size: 17, color: theme.colorScheme.primary),
               ),
             ),
             const SizedBox(width: 13),
@@ -443,7 +445,7 @@ class _HabitToggleRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Switch.adaptive(value: value, onChanged: onChanged),
+            JellySwitch(value: value, onChanged: onChanged),
           ],
         ),
       ),
@@ -606,7 +608,7 @@ class _DesktopSetupPhoneStepState extends ConsumerState<DesktopSetupPhoneStep> {
             TextButton.icon(
               style: desktopWizardSecondaryButton(theme),
               onPressed: widget.onBack,
-              icon: const Icon(AppIcons.back, size: 16),
+              icon: const DshIcon(AppIcons.back, size: 16),
               label: Text(l10n.desktopBack),
             ),
             const Spacer(),
@@ -710,7 +712,7 @@ class _FirewallQuickCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
+                DshIcon(
                   allowed ? AppIcons.verified : AppIcons.permissions,
                   size: 17,
                   color: allowed ? colors.success : theme.colorScheme.primary,
@@ -742,7 +744,7 @@ class _FirewallQuickCard extends StatelessWidget {
                 onPressed: allowing ? null : onAllow,
                 icon: allowing
                     ? const SizedBox.square(dimension: 13, child: CircularProgressIndicator(strokeWidth: 1.8))
-                    : const Icon(AppIcons.verified, size: 15),
+                    : const DshIcon(AppIcons.verified, size: 15),
                 label: Text(allowing ? l10n.desktopFirewallAllowing : l10n.desktopFirewallMissingAction),
               ),
             ],
@@ -855,7 +857,7 @@ class DesktopSetupReadyStep extends ConsumerWidget {
             TextButton.icon(
               style: desktopWizardSecondaryButton(theme),
               onPressed: onBack,
-              icon: const Icon(AppIcons.back, size: 16),
+              icon: const DshIcon(AppIcons.back, size: 16),
               label: Text(l10n.desktopBack),
             ),
             const Spacer(),
@@ -899,7 +901,7 @@ class _ReceiptCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, size: 15, color: theme.colorScheme.primary),
+                DshIcon(icon, size: 15, color: theme.colorScheme.primary),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(

@@ -16,6 +16,7 @@ import '../common/sheet_title_bar.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'usage_sheet.dart' show UsageFigure;
+import '../theme/dsh_icon.dart';
 
 /// `¥110.00`
 String formatMoney(DeepSeekBalance b, [double? amount]) => '${b.symbol}${(amount ?? b.total).toStringAsFixed(2)}';
@@ -110,7 +111,7 @@ class _BalanceSettingsLineState extends ConsumerState<BalanceSettingsLine> {
             Expanded(child: value),
             if (balance != null)
               Text(l10n.viewBalanceTopUp, style: theme.textTheme.labelMedium?.copyWith(color: colors.primary)),
-            Icon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
+            DshIcon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
           ],
         ),
       ),
@@ -185,7 +186,7 @@ class _BalanceCardState extends ConsumerState<BalanceCard> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
       child: Row(
         children: [
-          if (icon != null) ...[Icon(icon, size: 18, color: color ?? dsh.textTertiary), const SizedBox(width: 10)],
+          if (icon != null) ...[DshIcon(icon, size: 18, color: color ?? dsh.textTertiary), const SizedBox(width: 10)],
           Expanded(
             child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: color ?? dsh.textTertiary)),
           ),
@@ -308,7 +309,7 @@ class _BalanceCardState extends ConsumerState<BalanceCard> {
                             style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
                           ),
                           const SizedBox(width: 2),
-                          Icon(AppIcons.dropdown, size: 18, color: dsh.textTertiary),
+                          DshIcon(AppIcons.dropdown, size: 18, color: dsh.textTertiary),
                         ],
                       ),
                     ),
@@ -331,7 +332,7 @@ class _TopUpButton extends StatelessWidget {
   Widget build(BuildContext context) => TextButton.icon(
     onPressed: () => openTopUp(context),
     iconAlignment: IconAlignment.end,
-    icon: const Icon(AppIcons.openLink, size: 16),
+    icon: const DshIcon(AppIcons.openLink, size: 16),
     label: Text(context.l10n.viewBalanceGoTopUp),
   );
 }
@@ -371,7 +372,7 @@ class LowBalanceBanner extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 2, 0),
             child: Row(
               children: [
-                Icon(AppIcons.balance, size: 18, color: dsh.warning),
+                DshIcon(AppIcons.balance, size: 18, color: dsh.warning),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text.rich(
@@ -424,7 +425,7 @@ class LowBalanceBanner extends ConsumerWidget {
                     foregroundColor: dsh.textTertiary,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  icon: const Icon(AppIcons.close),
+                  icon: const DshIcon(AppIcons.close),
                 ),
               ],
             ),

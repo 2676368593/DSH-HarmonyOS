@@ -32,6 +32,7 @@ import 'workshop_mine_reason_field.dart';
 import 'workshop_mine_text.dart';
 import 'workshop_text.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens [submission]'s detail. [session] is the submissions state's session
 /// the row was read under.
@@ -244,7 +245,7 @@ class _WorkshopSubmissionSheetState extends ConsumerState<WorkshopSubmissionShee
             else
               IconButton(
                 tooltip: l10n.workshopMineRefreshOne,
-                icon: Icon(AppIcons.refresh, size: 20, color: colors.textTertiary),
+                icon: DshIcon(AppIcons.refresh, size: 20, color: colors.textTertiary),
                 onPressed: subs.busy ? null : () => unawaited(_reread()),
               ),
           ],

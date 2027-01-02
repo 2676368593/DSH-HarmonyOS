@@ -22,6 +22,7 @@ import 'bot_chat_page.dart';
 import 'bot_details_page.dart' show BotColorPicker, effortName, shortModel;
 import 'bot_format.dart';
 import 'bot_creation_scope.dart';
+import '../theme/dsh_icon.dart';
 
 class NewBotPage extends ConsumerStatefulWidget {
   const NewBotPage({super.key});
@@ -268,7 +269,7 @@ class _Placeholder extends StatelessWidget {
           color: botInk(context, color).withValues(alpha: dark ? 0.26 : 0.16),
           shape: const CircleBorder(),
         ),
-        child: Icon(AppIcons.bot, size: 28, color: botNameInk(context, color)),
+        child: DshIcon(AppIcons.bot, size: 28, color: botNameInk(context, color)),
       ),
     );
   }

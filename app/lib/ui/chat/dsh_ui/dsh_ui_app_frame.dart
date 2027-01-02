@@ -16,6 +16,7 @@ import '../../theme/theme.dart';
 import '../render/code_block.dart';
 import 'dsh_ui_app_document.dart' show DshAppLimits;
 import 'dsh_ui_style.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The card: glass under a header, an optional panel and the body. The body
 /// runs to the card's edges; its bottom corners are the card's.
@@ -67,7 +68,7 @@ class DshAppHeader extends StatelessWidget {
           children: [
             DecoratedBox(
               decoration: ShapeDecoration(color: accent.withValues(alpha: 0.12), shape: Squircle.border(8)),
-              child: SizedBox.square(dimension: 28, child: Icon(AppIcons.browser, size: 16, color: accent)),
+              child: SizedBox.square(dimension: 28, child: DshIcon(AppIcons.browser, size: 16, color: accent)),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -135,7 +136,7 @@ class DshAppAction extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     onPressed: onPressed,
     tooltip: tooltip,
-    icon: Icon(icon, size: 18),
+    icon: DshIcon(icon, size: 18),
     color: DshColors.of(context).textTertiary,
     style: IconButton.styleFrom(
       minimumSize: const Size.square(36),
@@ -266,7 +267,7 @@ class DshAppStill extends StatelessWidget {
             color: onTap == null ? context.dshUiWell : accent.withValues(alpha: 0.12),
             shape: const CircleBorder(),
           ),
-          child: SizedBox.square(dimension: 44, child: Icon(icon, size: 20, color: onTap == null ? tertiary : accent)),
+          child: SizedBox.square(dimension: 44, child: DshIcon(icon, size: 20, color: onTap == null ? tertiary : accent)),
         ),
         const SizedBox(height: 10),
         Text(label, style: theme.textTheme.bodySmall?.copyWith(color: tertiary)),
@@ -320,7 +321,7 @@ class DshAppErrorPill extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(AppIcons.warning, size: 13, color: danger),
+                  DshIcon(AppIcons.warning, size: 13, color: danger),
                   const SizedBox(width: 4),
                   Text(label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: danger)),
                 ],
@@ -389,7 +390,7 @@ class DshAppErrorPanel extends StatelessWidget {
                               dimension: 14,
                               child: CircularProgressIndicator(strokeWidth: 2, color: theme.colorScheme.primary),
                             )
-                          : const Icon(AppIcons.askAi, size: 16),
+                          : const DshIcon(AppIcons.askAi, size: 16),
                       label: Text(l10n.viewAppFix),
                     ),
                 ],
@@ -429,7 +430,7 @@ class DshAppSourceNote extends StatelessWidget {
           height: 32,
           child: Row(
             children: [
-              Icon(AppIcons.info, size: 16, color: tertiary),
+              DshIcon(AppIcons.info, size: 16, color: tertiary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(message, style: theme.textTheme.bodySmall?.copyWith(color: tertiary)),

@@ -8,6 +8,7 @@ import '../../feel/feel.dart';
 import '../common/pressable.dart';
 import '../theme/motion.dart';
 import '../theme/semantic_colors.dart';
+import '../theme/dsh_icon.dart';
 
 /// One page of the 伙伴小屋 section, as its bar shows it.
 typedef CompanionSectionItem = ({IconData icon, IconData? activeIcon, String label});
@@ -199,7 +200,7 @@ class _Tab extends StatelessWidget {
                       opacity: animation,
                       child: ScaleTransition(scale: Tween(begin: 0.72, end: 1.0).animate(animation), child: child),
                     ),
-                    child: Icon(
+                    child: DshIcon(
                       selected ? item.activeIcon ?? item.icon : item.icon,
                       key: ValueKey(selected),
                       size: 20,

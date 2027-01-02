@@ -38,6 +38,8 @@ import '../theme/theme.dart';
 import 'app_rules_page.dart';
 import 'hold_to_confirm.dart';
 import 'phone_widgets.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 extension PhoneUnlockText on PhoneUnlock {
   String label(L10n l10n) => switch (this) {
@@ -225,7 +227,7 @@ class _UnlockRow extends StatelessWidget {
                 dimension: 22,
                 child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round),
               )
-            : Switch.adaptive(value: on, onChanged: feelToggle(change)),
+            : JellySwitch(value: on, onChanged: feelToggle(change)),
       ),
     );
   }
@@ -352,7 +354,7 @@ class _Disclaimer extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(AppIcons.riskWarning, size: 20, color: ink),
+                    DshIcon(AppIcons.riskWarning, size: 20, color: ink),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Semantics(
@@ -427,14 +429,14 @@ class UnlockedTag extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(AppIcons.unlocks, key: const ValueKey('unlocked-tag-icon'), size: 16, color: ink),
+                DshIcon(AppIcons.unlocks, key: const ValueKey('unlocked-tag-icon'), size: 16, color: ink),
                 const SizedBox(width: 6),
                 Text(
                   context.l10n.phoneUnlockedBadge,
                   style: theme.textTheme.labelMedium?.copyWith(color: ink, height: 1.2),
                 ),
                 const SizedBox(width: 2),
-                Icon(AppIcons.disclosure, key: const ValueKey('unlocked-tag-chevron'), size: 14, color: ink),
+                DshIcon(AppIcons.disclosure, key: const ValueKey('unlocked-tag-chevron'), size: 14, color: ink),
               ],
             ),
           ),

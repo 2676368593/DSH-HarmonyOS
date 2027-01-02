@@ -15,6 +15,7 @@ import 'dsh_ui_scope.dart';
 import 'dsh_ui_skeleton.dart';
 import 'dsh_ui_widgets.dart';
 import '../../common/smooth_size.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 一个 ```` ```dsh-ui ```` 围栏代码块，接在 `MarkdownBody` 的 `codeBuilder`
 /// 后面：
@@ -266,7 +267,7 @@ class DshUiFallback extends StatelessWidget {
           height: 32,
           child: Row(
             children: [
-              Icon(AppIcons.info, size: 16, color: dsh.textTertiary),
+              DshIcon(AppIcons.info, size: 16, color: dsh.textTertiary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(message, style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary)),

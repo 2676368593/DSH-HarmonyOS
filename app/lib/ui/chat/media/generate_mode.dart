@@ -19,6 +19,7 @@ import '../../../state/media_generation.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'media_format.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The capsule's measured geometry; `test/media/generate_mode_test.dart`.
 abstract final class GenerateCapsuleMetrics {
@@ -84,7 +85,7 @@ class GenerateCapsule extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
+                            DshIcon(
                               params.isVideo ? AppIcons.generateVideo : AppIcons.generateImage,
                               size: GenerateCapsuleMetrics.icon,
                               color: fg,
@@ -123,7 +124,7 @@ class GenerateCapsule extends StatelessWidget {
                           width: GenerateCapsuleMetrics.icon,
                           height: GenerateCapsuleMetrics.icon,
                           decoration: BoxDecoration(color: fg.withValues(alpha: 0.10), shape: BoxShape.circle),
-                          child: Icon(AppIcons.close, size: 12, color: fg),
+                          child: DshIcon(AppIcons.close, size: 12, color: fg),
                         ),
                       ),
                     ),

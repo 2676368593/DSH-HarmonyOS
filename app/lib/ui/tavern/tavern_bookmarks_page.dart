@@ -19,6 +19,7 @@ import '../features/feature_kit.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
 
 class TavernBookmarksPage extends ConsumerWidget {
   const TavernBookmarksPage({super.key, required this.chatId});
@@ -82,7 +83,7 @@ class TavernBookmarksPage extends ConsumerWidget {
                   value: IconButton(
                     key: ValueKey('tavern-bookmark-remove-${mark.nodeId}'),
                     tooltip: l10n.tavernBookmarkRemove,
-                    icon: const Icon(AppIcons.remove, size: 18),
+                    icon: const DshIcon(AppIcons.remove, size: 18),
                     onPressed: () => unawaited(ref.read(tavernBookmarksProvider(chatId).notifier).remove(mark.nodeId)),
                   ),
                   onTap: () => unawaited(_go(context, mark)),

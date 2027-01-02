@@ -10,6 +10,7 @@ import '../features/feature_kit.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Chinese name of a phone tool (`tap`, `mcp__phone__tap`, …).
 String phoneToolLabel(String tool) {
@@ -90,7 +91,7 @@ class ActionLogRow extends StatelessWidget {
     final decision = phoneDecisionLabel(entry);
     return MergeSemantics(
       child: ListPageRow(
-        leading: Icon(icon, size: 20, color: color),
+        leading: DshIcon(icon, size: 20, color: color),
         title: title,
         subtitle: meta.isEmpty ? null : meta,
         meta: decision,

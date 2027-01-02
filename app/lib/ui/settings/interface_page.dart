@@ -31,6 +31,7 @@ import '../web/dsh_web_launcher.dart';
 import 'quick_panel_items_sheet.dart';
 import 'settings_widgets.dart';
 import 'slim_mode_section.dart';
+import '../theme/dsh_icon.dart';
 
 SchemaFieldSpec _field(String ns, String key) => SchemaFieldSpec(ns, [key], copy: copyOf(ns, [key]));
 
@@ -98,7 +99,7 @@ class InterfacePage extends ConsumerWidget {
                   subtitle: m == UiMode.web ? l10n.hubInterfaceWebHint : null,
                   trailing: SizedBox.square(
                     dimension: 32,
-                    child: Icon(m == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
+                    child: DshIcon(m == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
                   ),
                   onTap: () => choose(context, ref, m),
                 ),
@@ -253,7 +254,7 @@ class InterfacePage extends ConsumerWidget {
                     children: [
                       _TableTintPreview(tint: tint, selected: tint == tableTint),
                       const SizedBox(width: 10),
-                      Icon(
+                      DshIcon(
                         tint == tableTint ? AppIcons.radioOn : AppIcons.radioOff,
                         size: 24,
                         color: tint == tableTint ? Theme.of(context).colorScheme.primary : null,

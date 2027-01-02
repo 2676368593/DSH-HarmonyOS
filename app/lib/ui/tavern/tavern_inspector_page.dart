@@ -25,6 +25,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 class TavernInspectorPage extends ConsumerStatefulWidget {
   const TavernInspectorPage({super.key, required this.chatId, this.nodeId});
@@ -305,7 +306,7 @@ class _TavernPromptSegmentTileState extends State<TavernPromptSegmentTile> {
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Row(
                   children: [
-                    Icon(AppIcons.warning, size: 14, color: dsh.warning),
+                    DshIcon(AppIcons.warning, size: 14, color: dsh.warning),
                     const SizedBox(width: 6),
                     Text(
                       l10n.tavernInspectCacheBreak,

@@ -13,6 +13,7 @@ import '../common/list_page_row.dart';
 import '../pets/pet_settings_page.dart';
 import '../theme/app_icons.dart';
 import 'phone_widgets.dart';
+import '../common/jelly_switch.dart';
 
 /// Why picture-in-picture stopped, in words.
 String petPipErrorText(L10n l10n, String code) => switch (code) {
@@ -74,7 +75,7 @@ class IosPetPipSection extends ConsumerWidget {
           icon: AppIcons.pet,
           title: l10n.iosPetPipTitle,
           subtitle: line,
-          trailing: Switch.adaptive(
+          trailing: JellySwitch(
             value: s.enabled,
             onChanged: feelToggle((on) => unawaited(overlay.iosSetEnabled(on))),
           ),
@@ -107,7 +108,7 @@ class IosPetPipSection extends ConsumerWidget {
               icon: AppIcons.keepAlive,
               title: l10n.iosPetPipAlways,
               onTap: () => unawaited(overlay.iosSetAlwaysShow(!s.alwaysShow)),
-              trailing: Switch.adaptive(
+              trailing: JellySwitch(
                 value: s.alwaysShow,
                 onChanged: feelToggle((on) => unawaited(overlay.iosSetAlwaysShow(on))),
               ),

@@ -26,6 +26,7 @@ import '../theme/theme.dart';
 import 'tavern_chat_files.dart';
 import 'tavern_import_files.dart';
 import 'tavern_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// The global script library's tree, as it changes.
 final tavernGlobalScriptsProvider = StreamProvider.autoDispose<List<TavernScriptLibraryEntry>>(
@@ -267,7 +268,7 @@ class _OrderSheetState extends ConsumerState<_OrderSheet> {
                             label: l10n.shellDragToReorder,
                             child: SizedBox.square(
                               dimension: 32,
-                              child: Icon(AppIcons.dragHandle, size: 20, color: colors.textTertiary),
+                              child: DshIcon(AppIcons.dragHandle, size: 20, color: colors.textTertiary),
                             ),
                           ),
                         ),

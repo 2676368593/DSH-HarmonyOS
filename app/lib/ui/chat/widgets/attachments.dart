@@ -17,6 +17,7 @@ import 'context_ring.dart';
 import 'image_actions.dart';
 import 'image_gallery.dart';
 import 'plus_panel.dart';
+import '../../theme/dsh_icon.dart';
 
 export 'plus_panel.dart' show AttachSource;
 
@@ -79,7 +80,7 @@ class _AttachButtonState extends State<AttachButton> {
           decoration: keyShape == null
               ? BoxDecoration(color: fill, shape: BoxShape.circle)
               : ShapeDecoration(color: fill, shape: keyShape),
-          child: Icon(
+          child: DshIcon(
             _armed ? AppIcons.scrollToTop : AppIcons.add,
             size: 22,
             color: _armed ? scheme.onPrimaryContainer : scheme.onSurface.withValues(alpha: canAttach ? 1 : 0.38),
@@ -232,7 +233,7 @@ class _Removable extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: scheme.surface, width: 1.5),
                   ),
-                  child: Icon(AppIcons.close, size: 13, color: scheme.surface),
+                  child: DshIcon(AppIcons.close, size: 13, color: scheme.surface),
                 ),
               ),
             ),
@@ -454,7 +455,7 @@ class _ImagePlaceholder extends StatelessWidget {
       width: w,
       height: h,
       decoration: ShapeDecoration(color: scheme.onSurface.withValues(alpha: 0.06), shape: AppShape.card),
-      child: failed ? Icon(AppIcons.imageBroken, size: 22, color: DshColors.of(context).textTertiary) : null,
+      child: failed ? DshIcon(AppIcons.imageBroken, size: 22, color: DshColors.of(context).textTertiary) : null,
     );
   }
 }
@@ -496,7 +497,7 @@ class FileCard extends StatelessWidget {
             width: height - 16,
             height: height - 16,
             decoration: ShapeDecoration(color: badge, shape: Squircle.border(8)),
-            child: Icon(icon, size: 20, color: onBadge),
+            child: DshIcon(icon, size: 20, color: onBadge),
           ),
           const SizedBox(width: 12),
           Flexible(
@@ -620,7 +621,7 @@ class _ImageViewerState extends State<_ImageViewer> {
 
   Widget _placeholder(int index, {bool failed = false}) => Center(
     child: failed
-        ? Icon(AppIcons.imageBroken, key: ValueKey('attachment-gallery-error-$index'), size: 36, color: Colors.white54)
+        ? DshIcon(AppIcons.imageBroken, key: ValueKey('attachment-gallery-error-$index'), size: 36, color: Colors.white54)
         : const CircularProgressIndicator(color: Colors.white70),
   );
 

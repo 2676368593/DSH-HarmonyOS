@@ -8,6 +8,7 @@ import '../terminal/terminal_palette.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 export '../../diagnostics/ansi.dart';
 
@@ -125,7 +126,7 @@ class TerminalCard extends StatelessWidget {
         disabledForegroundColor: colors.textDisabled,
         highlightColor: Colors.white.withValues(alpha: 0.08),
       ),
-      icon: Icon(icon, size: 18),
+      icon: DshIcon(icon, size: 18),
       onPressed: onPressed,
     );
     final card = DecoratedBox(

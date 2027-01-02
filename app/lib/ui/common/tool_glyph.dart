@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../theme/app_icons.dart';
 import '../theme/semantic_colors.dart';
+import '../theme/dsh_icon.dart';
 
 /// DSH 工具名 → 视觉类别 / 图标 / 默认中文动词。
 ///
@@ -191,7 +192,7 @@ class ToolGlyph extends StatelessWidget {
           color: background,
           shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.all(Radius.circular(size * 0.32))),
         ),
-        child: Icon(ToolGlyphs.iconFor(name), size: size * 0.6, color: foreground),
+        child: DshIcon(ToolGlyphs.iconFor(name), size: size * 0.6, color: foreground),
       ),
     );
   }

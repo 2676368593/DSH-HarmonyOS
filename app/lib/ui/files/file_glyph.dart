@@ -10,6 +10,7 @@ import '../../state/artifacts.dart';
 import '../chat/widgets/artifact_card.dart' show ArtifactThumb, artifactColor, artifactIcon;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// The extension as a short monogram (`PY`, `JSON`); null without one.
 String? fileMonogram(String name) {
@@ -60,9 +61,9 @@ class FileGlyph extends ConsumerWidget {
     final border = BorderSide(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6), width: 0.5);
     Widget inner;
     if (directory) {
-      inner = Icon(AppIcons.folderMark, size: size * 0.58, color: folderColor(context));
+      inner = DshIcon(AppIcons.folderMark, size: size * 0.58, color: folderColor(context));
     } else if (_kinded(kind)) {
-      inner = Icon(artifactIcon(kind), size: size * 0.56, color: artifactColor(context, kind));
+      inner = DshIcon(artifactIcon(kind), size: size * 0.56, color: artifactColor(context, kind));
     } else if (fileMonogram(name) case final mono?) {
       inner = Text(
         mono,
@@ -76,7 +77,7 @@ class FileGlyph extends ConsumerWidget {
         ).copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.2),
       );
     } else {
-      inner = Icon(AppIcons.document, size: size * 0.56, color: dsh.textTertiary);
+      inner = DshIcon(AppIcons.document, size: size * 0.56, color: dsh.textTertiary);
     }
     return ExcludeSemantics(
       child: SizedBox.square(

@@ -13,6 +13,7 @@ import '../../../state/sessions_state.dart';
 import '../../common/app_dialog.dart';
 import '../../theme/app_icons.dart';
 import '../sessions_drawer.dart' show sessionTitle;
+import '../../theme/dsh_icon.dart';
 
 /// A disabled destructive control always explains why it cannot be used.
 ///
@@ -82,7 +83,7 @@ class SessionDeleteTile extends ConsumerWidget {
     return ListTile(
       key: const ValueKey('session-delete-action'),
       enabled: enabled,
-      leading: Icon(AppIcons.delete, color: enabled ? color : null),
+      leading: DshIcon(AppIcons.delete, color: enabled ? color : null),
       title: Text(context.l10n.shellDeletePermanently, style: TextStyle(color: enabled ? color : null)),
       subtitle: Text(!current ? context.l10n.shellDeleteOwnerChanged : reason ?? context.l10n.shellDeleteNoUndo),
       onTap: enabled ? onTap : null,

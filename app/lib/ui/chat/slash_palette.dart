@@ -13,6 +13,7 @@ import '../common/smooth_size.dart';
 import '../plugins/native/native_taps.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// The part kept when completing at [caret]. A known token is replaced as a
 /// whole, while an unknown token leaves the draft to the right untouched.
@@ -176,7 +177,7 @@ class SlashPalette extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 14, 18, 14),
         child: Row(
           children: [
-            SizedBox(width: 32, child: Icon(AppIcons.noResults, size: 20, color: dsh.textTertiary)),
+            SizedBox(width: 32, child: DshIcon(AppIcons.noResults, size: 20, color: dsh.textTertiary)),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -338,7 +339,7 @@ class _CommandTile extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(2, 8, 12, 8),
               child: Row(
                 children: [
-                  SizedBox(width: 32, child: Icon(icon, size: 20, color: colors.onSurfaceVariant)),
+                  SizedBox(width: 32, child: DshIcon(icon, size: 20, color: colors.onSurfaceVariant)),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -387,7 +388,7 @@ class _CommandTile extends StatelessWidget {
                     duration: AppMotion.of(context, AppMotion.quick),
                     child: Padding(
                       padding: const EdgeInsets.only(left: 8),
-                      child: Icon(AppIcons.enterKey, size: 16, color: dsh.textTertiary),
+                      child: DshIcon(AppIcons.enterKey, size: 16, color: dsh.textTertiary),
                     ),
                   ),
                 ],

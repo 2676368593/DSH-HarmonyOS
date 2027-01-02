@@ -167,6 +167,9 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
   @override
   void initState() {
     super.initState();
+    // 内置启动片（果冻软塑）的首帧海报就是冷启动的第一眼：OHOS 的增强启动页
+    // 已显示同一张全屏海报，Flutter 第一帧直接接着显示它，不再从图标或纯色淡入。
+    if (_c.builtin != null) _custom.value = 1;
     _c.addListener(_sync);
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -290,16 +293,16 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
       _c.mediaFinished();
       _c.motionDone();
     } else {
+      // No fade-in: the enhanced system start window already shows this exact
+      // poster full-bleed, so frame 0 of Flutter is the flower, not an icon or
+      // a pale page fading into the film.
+      _custom.value = 1;
       media.play(
         onDone: () {
           _c.mediaFinished();
           _c.motionDone();
         },
       );
-      // Fade the film's true first frame in over the system launch page. The
-      // poster is now frame 0 (not the end card), so the fade leads straight
-      // into the playing clip without a jump or a blank frame.
-      unawaited(_custom.forward());
     }
   }
 
@@ -371,10 +374,15 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                           // nothing at first (the page alone, like the system's); with 减少动画 it is
                           // simply there once the launch screen takes over. A custom picture takes
                           // its place instead.
-                          iconOpacity: _c.systemIcon
+                          // A chosen film (built-in or custom) owns the whole
+                          // first frame: never paint the app icon over or under
+                          // it. Only the default whale motion starts from the
+                          // system icon.
+                          iconOpacity: _c.showsCustom || _c.showsBuiltin || _c.builtinPending
+                              ? 0
+                              : _c.systemIcon
                               ? 1
-                              : cover || _c.showsCustom
-                              || _c.showsBuiltin
+                              : cover
                               ? 0
                               : 1,
                         ),

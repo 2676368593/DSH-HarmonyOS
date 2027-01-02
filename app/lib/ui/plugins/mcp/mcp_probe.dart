@@ -13,6 +13,7 @@ import '../../common/brief_notice.dart';
 import '../../common/sheet_title_bar.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Probes [name] and shows what it found.
 Future<void> probeMcpServer(BuildContext context, DshClient client, String name) async {
@@ -90,7 +91,7 @@ class McpProbeSheet extends StatelessWidget {
                       duration: AppMotion.of(context, AppMotion.slow),
                       curve: Curves.easeOutBack,
                       builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
-                      child: Icon(ok ? AppIcons.done : AppIcons.error, size: 22, color: ok ? dsh.success : dsh.warning),
+                      child: DshIcon(ok ? AppIcons.done : AppIcons.error, size: 22, color: ok ? dsh.success : dsh.warning),
                     ),
                     const SizedBox(width: 10),
                     Expanded(

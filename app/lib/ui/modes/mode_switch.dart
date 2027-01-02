@@ -24,6 +24,7 @@ import '../tavern/tavern_home_page.dart';
 import '../fx/waves/distortion_wave.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// The page of a mode other than 工作.
 Widget appModePage(AppMode mode) => switch (mode) {
@@ -138,7 +139,7 @@ class ModeSheet extends ConsumerWidget {
                             subtitle: subtitle(mode),
                             onTap: () => mode == current ? Navigator.of(context).pop() : onOpen(mode),
                             trailing: mode == current
-                                ? Icon(AppIcons.selected, size: 20, color: scheme.primary)
+                                ? DshIcon(AppIcons.selected, size: 20, color: scheme.primary)
                                 : const SizedBox(width: 20),
                           ),
                         ),

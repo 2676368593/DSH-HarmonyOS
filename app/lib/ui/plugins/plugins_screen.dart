@@ -26,6 +26,7 @@ import 'installed_tab.dart';
 import 'market_disclaimer.dart';
 import 'market_tab.dart';
 import 'plugin_actions.dart';
+import '../theme/dsh_icon.dart';
 
 enum PluginsTab { installed, market }
 
@@ -254,7 +255,7 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   onPressed: _importing ? null : () => unawaited(_importLocal(importHost)),
-                  icon: const Icon(AppIcons.folderOpen, size: 18),
+                  icon: const DshIcon(AppIcons.folderOpen, size: 18),
                   label: Text(_importing ? l10n.pluginsInstalling : l10n.pluginsImportLocal),
                 ),
               ),

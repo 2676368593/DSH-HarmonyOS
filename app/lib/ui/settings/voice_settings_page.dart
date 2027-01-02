@@ -25,6 +25,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'remote_speech_settings.dart';
 import 'settings_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 String voiceModeLabel(L10n l10n, VoiceMode mode) => switch (mode) {
   VoiceMode.auto => l10n.voiceModeAuto,
@@ -196,7 +197,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                       },
                       trailing: SizedBox.square(
                         dimension: 32,
-                        child: Icon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
+                        child: DshIcon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
                       ),
                       onTap: remote && mode == VoiceMode.engine && !ready
                           ? null
@@ -358,7 +359,7 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
         suffixIcon: secret
             ? IconButton(
                 tooltip: _obscure ? l10n.engineFieldShow : l10n.commonHide,
-                icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                 onPressed: () => setState(() => _obscure = !_obscure),
               )
             : null,

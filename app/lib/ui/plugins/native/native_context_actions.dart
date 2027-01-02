@@ -26,6 +26,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../view/plugin_view.dart';
 import 'native_taps.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Maximum UTF-8 bytes forwarded in `context.diff` for `diff.actions`.
 const int nativeDiffContextMaxBytes = 16 * 1024;
@@ -231,7 +232,7 @@ class _NativeOverviewCardTile extends ConsumerWidget {
       final dsh = DshColors.of(context);
       body = Row(
         children: [
-          Icon(AppIcons.plugin, size: 18, color: dsh.textTertiary),
+          DshIcon(AppIcons.plugin, size: 18, color: dsh.textTertiary),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

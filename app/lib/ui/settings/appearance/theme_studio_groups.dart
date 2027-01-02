@@ -14,6 +14,7 @@ import 'hue_slider.dart';
 import 'theme_studio_colors.dart';
 import 'theme_studio_controller.dart';
 import 'theme_studio_controls.dart';
+import '../../theme/dsh_icon.dart';
 
 String _t(String zh, String en) => studioText(zh, en);
 
@@ -245,7 +246,7 @@ class StudioColorGroup extends _Group {
           children: [
             OutlinedButton.icon(
               key: const ValueKey('theme-studio-all-colors'),
-              icon: const Icon(AppIcons.color, size: 16),
+              icon: const DshIcon(AppIcons.color, size: 16),
               label: Text(
                 changed == 0 ? _t('全部颜色', 'All colors') : _t('全部颜色 · 已改 $changed 项', 'All colors · $changed changed'),
               ),
@@ -260,7 +261,7 @@ class StudioColorGroup extends _Group {
             if (changed > 0)
               OutlinedButton.icon(
                 key: const ValueKey('theme-studio-harmonize'),
-                icon: const Icon(AppIcons.featured, size: 16),
+                icon: const DshIcon(AppIcons.featured, size: 16),
                 label: Text(_t('按主色自动协调', 'Harmonize from accent')),
                 onPressed: c.harmonizeFromSeed,
               ),
@@ -660,7 +661,7 @@ class _FontChoice extends StatelessWidget {
               ),
             ActionChip(
               key: ValueKey('theme-studio-font-${role.name}'),
-              avatar: const Icon(AppIcons.add, size: 14),
+              avatar: const DshIcon(AppIcons.add, size: 14),
               label: Text(_t('选字体文件', 'Pick a font file')),
               visualDensity: VisualDensity.compact,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,

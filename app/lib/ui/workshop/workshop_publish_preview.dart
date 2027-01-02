@@ -30,6 +30,8 @@ import '../settings/settings_widgets.dart' show SettingsSection;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'workshop_publish_text.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// The input given to the publisher and the same bytes for the thumbnail.
 typedef WorkshopCover = ({WorkshopPreviewInput input, Uint8List bytes});
@@ -71,7 +73,7 @@ class WorkshopCoverThumb extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final glyph = Center(
-      child: Icon(AppIcons.image, size: size * 0.4, color: DshColors.of(context).textTertiary),
+      child: DshIcon(AppIcons.image, size: size * 0.4, color: DshColors.of(context).textTertiary),
     );
     return Semantics(
       image: true,
@@ -203,7 +205,7 @@ class _WorkshopPublishPreviewGroupState extends ConsumerState<WorkshopPublishPre
             subtitle: l10n.workshopPublishPreviewIdle,
             subtitleMaxLines: 2,
             onTap: widget.enabled ? () => set(!on) : null,
-            trailing: Switch(
+            trailing: JellySwitch(
               key: const ValueKey('workshop-publish-preview-switch'),
               value: on,
               onChanged: feelToggle(widget.enabled ? set : null),

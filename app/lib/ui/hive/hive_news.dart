@@ -19,6 +19,7 @@ import '../theme/theme.dart';
 import 'hive_bits.dart';
 import 'hive_items.dart';
 import 'hive_tint.dart';
+import '../theme/dsh_icon.dart';
 
 /// Events of one room one after another, the latest first; [room] null: outside any.
 typedef HiveNewsRun = ({HiveRoom? room, List<HiveEvent> events});
@@ -220,12 +221,12 @@ class _Row extends StatelessWidget {
               // one line, and in a column of its own.
               if (to != null) ...[
                 const SizedBox(width: 10),
-                Icon(AppIcons.disclosure, size: 9, color: colors.textTertiary),
+                DshIcon(AppIcons.disclosure, size: 9, color: colors.textTertiary),
                 const SizedBox(width: 5),
                 HiveGlyph.of(to, size: 15),
               ] else if (event.kind == HiveEventKind.done) ...[
                 const SizedBox(width: 10),
-                SizedBox(width: 15, child: Icon(AppIcons.done, size: 13, color: HiveTint.of(context).honeyInk)),
+                SizedBox(width: 15, child: DshIcon(AppIcons.done, size: 13, color: HiveTint.of(context).honeyInk)),
               ],
               if (time != null || to != null || event.kind == HiveEventKind.done)
                 SizedBox(

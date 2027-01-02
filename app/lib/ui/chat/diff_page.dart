@@ -24,6 +24,7 @@ import 'render/diff_view.dart';
 import 'turn_summary.dart';
 import 'widgets/change_card.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// 换行开关在一次运行内记住(上次怎么看,下次还怎么看)。默认换行:
 /// 手机上横向滚动的代码会吃掉"左右滑切文件"的手势,不换行时切文件靠
@@ -301,7 +302,7 @@ class _ToggleButton extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onPressed,
-              child: Icon(icon, size: 21, color: colors.primary),
+              child: DshIcon(icon, size: 21, color: colors.primary),
             ),
           ),
         ),
@@ -500,7 +501,7 @@ class FileDiffPane extends StatelessWidget {
                         child: SizedBox(
                           width: 28,
                           height: 24,
-                          child: Icon(AppIcons.more, size: 16, color: dsh.diffHunkFg),
+                          child: DshIcon(AppIcons.more, size: 16, color: dsh.diffHunkFg),
                         ),
                       ),
                     ),
@@ -718,7 +719,7 @@ class _FileHeader extends StatelessWidget {
           ),
           TextButton.icon(
             onPressed: () => copyPath(context, file.path),
-            icon: const Icon(AppIcons.link, size: 16),
+            icon: const DshIcon(AppIcons.link, size: 16),
             label: Text(l10n.activityDiffCopyPath),
           ),
         ],

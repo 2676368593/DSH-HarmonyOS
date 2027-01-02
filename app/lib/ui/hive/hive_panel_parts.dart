@@ -26,6 +26,8 @@ import 'hive_doing.dart';
 import 'hive_map.dart' show hiveCellState;
 import 'hive_mode_badge.dart';
 import 'hive_open.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 const _inside = EdgeInsets.fromLTRB(16, 16, 16, 14);
 
@@ -69,7 +71,7 @@ class _Head extends StatelessWidget {
                     iconSize: 17,
                     color: theme.colorScheme.onSurfaceVariant,
                     onPressed: onClose,
-                    icon: const Icon(AppIcons.close),
+                    icon: const DshIcon(AppIcons.close),
                   ),
                 ],
               ),
@@ -260,7 +262,7 @@ class HivePanelCell extends ConsumerWidget {
                       children: [
                         SizedBox(
                           width: 16,
-                          child: Icon(
+                          child: DshIcon(
                             cell.doing == null ? AppIcons.more : hiveDoingIcon(cell.doing!),
                             size: 14,
                             color: colors.textTertiary,
@@ -361,7 +363,7 @@ class _HivePanelDeviceState extends ConsumerState<HivePanelDevice> {
             mark: SizedBox(
               width: 34,
               height: 40,
-              child: Icon(
+              child: DshIcon(
                 device.mobile ? AppIcons.thisPhone : AppIcons.computer,
                 size: 24,
                 color: scheme.onSurfaceVariant,
@@ -439,7 +441,7 @@ class _HivePanelDeviceState extends ConsumerState<HivePanelDevice> {
                   child: Row(
                     spacing: 10,
                     children: [
-                      Icon(AppIcons.link, size: 17, color: scheme.primary),
+                      DshIcon(AppIcons.link, size: 17, color: scheme.primary),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -452,7 +454,7 @@ class _HivePanelDeviceState extends ConsumerState<HivePanelDevice> {
                       if (_pairingSsh)
                         QuietArc(size: 16, color: scheme.primary)
                       else
-                        Icon(AppIcons.disclosure, size: 14, color: colors.textTertiary),
+                        DshIcon(AppIcons.disclosure, size: 14, color: colors.textTertiary),
                     ],
                   ),
                 ),
@@ -506,7 +508,7 @@ class _Across extends ConsumerWidget {
                     ],
                   ),
                 ),
-                Switch.adaptive(value: on, onChanged: change),
+                JellySwitch(value: on, onChanged: change),
               ],
             ),
           ),

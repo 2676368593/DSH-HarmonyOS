@@ -21,6 +21,7 @@ import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
 import 'tavern_backup.dart' show tavernBackupPickerProvider;
 import 'tavern_chat_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// Takes conversations in from the DeepSeek export at [path] (asked for when
 /// null) and opens the first of them.
@@ -198,7 +199,7 @@ class _DeepSeekSheetState extends ConsumerState<_DeepSeekSheet> {
               l10n.tavernDeepSeekMessages(session.messageCount),
               if (session.updatedAt case final at?) MaterialLocalizations.of(context).formatShortDate(at.toLocal()),
             ].join(' · '),
-      trailing: picked ? Icon(AppIcons.selected, size: 18, color: Theme.of(context).colorScheme.primary) : null,
+      trailing: picked ? DshIcon(AppIcons.selected, size: 18, color: Theme.of(context).colorScheme.primary) : null,
       onTap: _taking
           ? null
           // One that is here already just opens.

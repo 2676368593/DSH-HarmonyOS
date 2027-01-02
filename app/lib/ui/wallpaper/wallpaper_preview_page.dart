@@ -13,6 +13,7 @@ import '../chat/chat_header.dart' show ChatHeader;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'wallpaper_backdrop.dart';
+import '../theme/dsh_icon.dart';
 
 Future<void> showWallpaperPreview(BuildContext context) => Navigator.of(context).push(
   PageRouteBuilder<void>(
@@ -97,7 +98,7 @@ class WallpaperSampleChat extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Row(
                 children: [
-                  Icon(AppIcons.search, size: 16, color: scheme.onSurfaceVariant),
+                  DshIcon(AppIcons.search, size: 16, color: scheme.onSurfaceVariant),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -198,7 +199,7 @@ class WallpaperSampleChat extends ConsumerWidget {
                     height: 36,
                     margin: const EdgeInsets.only(right: 8),
                     decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
-                    child: Icon(AppIcons.send, size: 18, color: scheme.onPrimary),
+                    child: DshIcon(AppIcons.send, size: 18, color: scheme.onPrimary),
                   ),
                 ],
               ),
@@ -221,6 +222,6 @@ class _Key extends StatelessWidget {
     tier: GlassTier.chrome,
     circle: true,
     grouped: true,
-    child: SizedBox.square(dimension: 44, child: Icon(icon, size: 20, color: color)),
+    child: SizedBox.square(dimension: 44, child: DshIcon(icon, size: 20, color: color)),
   );
 }

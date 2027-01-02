@@ -18,6 +18,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'access_text.dart';
 import 'access_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// ```
 ///   ▣                               2 / 5
@@ -432,7 +433,7 @@ class _StepMark extends StatelessWidget {
           dimension: size,
           child: Center(
             child: state == _Mark.done
-                ? Icon(AppIcons.done, size: 14, color: ink)
+                ? DshIcon(AppIcons.done, size: 14, color: ink)
                 : Text('$index', style: AppType.tabular(theme.textTheme.labelMedium!.copyWith(color: ink))),
           ),
         ),

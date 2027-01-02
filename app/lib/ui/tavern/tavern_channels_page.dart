@@ -23,6 +23,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 class TavernChannelsPage extends ConsumerWidget {
   const TavernChannelsPage({super.key});
@@ -53,7 +54,7 @@ class TavernChannelsPage extends ConsumerWidget {
             IconButton(
               key: ValueKey('tavern-channel-$id-edit'),
               tooltip: l10n.tavernChannelEdit,
-              icon: const Icon(AppIcons.edit, size: 20),
+              icon: const DshIcon(AppIcons.edit, size: 20),
               onPressed: onEdit,
             ),
           SelectionTick(checked: checked),
@@ -374,7 +375,7 @@ class _TavernChannelEditPageState extends ConsumerState<TavernChannelEditPage> {
                       hintText: _keyStored ? '••••••••' : 'sk-…',
                       suffixIcon: IconButton(
                         tooltip: _obscure ? l10n.engineFieldShow : l10n.commonHide,
-                        icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                        icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                         onPressed: () => setState(() => _obscure = !_obscure),
                       ),
                     ),
@@ -519,7 +520,7 @@ class _ModelPickerState extends State<_ModelPicker> {
             autocorrect: false,
             onChanged: (text) => setState(() => _query = text.trim()),
             decoration: InputDecoration(
-              prefixIcon: const Icon(AppIcons.search, size: 20),
+              prefixIcon: const DshIcon(AppIcons.search, size: 20),
               hintText: l10n.tavernChannelSearchModels,
             ),
           ),
@@ -530,7 +531,7 @@ class _ModelPickerState extends State<_ModelPicker> {
             itemBuilder: (context, i) => ListTile(
               key: ValueKey('tavern-channel-model-${shown[i]}'),
               title: Text(shown[i], style: AppType.mono(size: 14)),
-              trailing: shown[i] == widget.current ? const Icon(AppIcons.selected, size: 18) : null,
+              trailing: shown[i] == widget.current ? const DshIcon(AppIcons.selected, size: 18) : null,
               onTap: () => Navigator.of(context).pop(shown[i]),
             ),
           ),

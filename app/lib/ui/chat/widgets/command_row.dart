@@ -7,6 +7,7 @@ import '../../theme/theme.dart';
 import '../slash_palette.dart' show slashIconFor;
 import 'command_result_text.dart';
 import 'stream_row.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 斜杠指令的执行记录:指令图标 + 等宽的 `/compact`,下面是 DSH 返回的结果文字。
 ///
@@ -44,7 +45,7 @@ class CommandRow extends StatelessWidget {
             dimension: StreamRow.lead,
             child: DecoratedBox(
               decoration: ShapeDecoration(color: tileBg, shape: Squircle.border(StreamRow.lead * 0.32)),
-              child: Icon(slashIconFor(notice.name), size: StreamRow.lead * 0.6, color: tileFg),
+              child: DshIcon(slashIconFor(notice.name), size: StreamRow.lead * 0.6, color: tileFg),
             ),
           ),
           const SizedBox(width: StreamRow.gap),
@@ -91,7 +92,7 @@ class CommandRow extends StatelessWidget {
                         child: CircularProgressIndicator(strokeWidth: 1.8, color: colors.primary),
                       )
                     : failed
-                    ? Icon(AppIcons.close, key: const ValueKey('fail'), size: 16, color: dsh.danger)
+                    ? DshIcon(AppIcons.close, key: const ValueKey('fail'), size: 16, color: dsh.danger)
                     : const SizedBox.shrink(key: ValueKey('done')),
               ),
             ),

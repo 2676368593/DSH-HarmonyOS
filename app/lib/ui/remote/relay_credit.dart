@@ -16,6 +16,7 @@ import '../../state/app_info.dart';
 import '../../state/star_prompt.dart' show starLinkOpenerProvider;
 import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「服务由 liguobao/ds-harness-remote 提供」. Only the project name and its
 /// glyph open the project page, in the browser app as 给项目点 Star does
@@ -119,7 +120,7 @@ class _RelayCreditState extends ConsumerState<RelayCredit> {
                 child: ExcludeSemantics(
                   child: Padding(
                     padding: const EdgeInsets.only(left: 2),
-                    child: Icon(AppIcons.openExternal, size: 12, color: color, applyTextScaling: true),
+                    child: DshIcon(AppIcons.openExternal, size: 12, color: color, applyTextScaling: true),
                   ),
                 ),
               ),

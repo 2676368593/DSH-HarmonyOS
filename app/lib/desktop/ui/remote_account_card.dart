@@ -20,6 +20,7 @@ import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';
 import '../this_computer.dart';
 import 'desktop_bits.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 class RemoteAccountCard extends ConsumerStatefulWidget {
   const RemoteAccountCard({super.key, required this.account});
@@ -518,7 +519,7 @@ class _RemoteAccountCardState extends ConsumerState<RemoteAccountCard> {
       children: [
         Row(
           children: [
-            Icon(AppIcons.cloud, size: 17, color: colors.textTertiary),
+            DshIcon(AppIcons.cloud, size: 17, color: colors.textTertiary),
             const SizedBox(width: 9),
             Expanded(
               child: Wrap(
@@ -676,7 +677,7 @@ class _RemoteAccountCardState extends ConsumerState<RemoteAccountCard> {
                     final uri = Uri.tryParse(oauth.loginUrl);
                     if (uri != null) unawaited(ref.read(urlOpenerProvider)(uri));
                   },
-                  icon: const Icon(AppIcons.openExternal, size: 16),
+                  icon: const DshIcon(AppIcons.openExternal, size: 16),
                   label: Text(l10n.remoteReopenBrowser),
                 ),
                 TextButton(
@@ -833,21 +834,21 @@ class _RemoteAccountCardState extends ConsumerState<RemoteAccountCard> {
                   FilledButton.icon(
                     key: ValueKey('devices-remote-oauth-${provider.id}'),
                     onPressed: _busy ? null : () => unawaited(_startOAuth(provider.id)),
-                    icon: const Icon(AppIcons.openExternal, size: 16),
+                    icon: const DshIcon(AppIcons.openExternal, size: 16),
                     label: Text(l10n.remoteSignInWithProvider(provider.displayName)),
                   )
                 else
                   FilledButton.tonalIcon(
                     key: ValueKey('devices-remote-oauth-${provider.id}'),
                     onPressed: _busy ? null : () => unawaited(_startOAuth(provider.id)),
-                    icon: const Icon(AppIcons.openExternal, size: 16),
+                    icon: const DshIcon(AppIcons.openExternal, size: 16),
                     label: Text(l10n.remoteSignInWithProvider(provider.displayName)),
                   ),
               if (_supportsPairing)
                 FilledButton.tonalIcon(
                   key: const ValueKey('devices-remote-pair-start'),
                   onPressed: _busy ? null : () => unawaited(_startPairing()),
-                  icon: const Icon(AppIcons.qrCode, size: 16),
+                  icon: const DshIcon(AppIcons.qrCode, size: 16),
                   label: Text(l10n.desktopRemotePairStart),
                 ),
             ],
@@ -921,7 +922,7 @@ class _RemoteAccountCardState extends ConsumerState<RemoteAccountCard> {
               context,
               hint: l10n.remotePassword,
               suffix: IconButton(
-                icon: Icon(_obscurePassword ? AppIcons.showSecret : AppIcons.hideSecret, size: 17),
+                icon: DshIcon(_obscurePassword ? AppIcons.showSecret : AppIcons.hideSecret, size: 17),
                 onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
               ),
             ),
@@ -966,7 +967,7 @@ class _RemoteAccountCardState extends ConsumerState<RemoteAccountCard> {
       children: [
         Row(
           children: [
-            Icon(AppIcons.cloud, size: 17, color: theme.colorScheme.primary),
+            DshIcon(AppIcons.cloud, size: 17, color: theme.colorScheme.primary),
             const SizedBox(width: 9),
             Expanded(
               child: Wrap(
@@ -1167,7 +1168,7 @@ class _SiblingHostRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
-          Icon(
+          DshIcon(
             AppIcons.computer,
             size: 18,
             color: host.online ? theme.colorScheme.onSurface : colors.textTertiary,
@@ -1252,7 +1253,7 @@ class _ErrorLine extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 1.5),
-          child: Icon(AppIcons.warning, size: 14, color: colors.danger),
+          child: DshIcon(AppIcons.warning, size: 14, color: colors.danger),
         ),
         Expanded(
           child: Text(

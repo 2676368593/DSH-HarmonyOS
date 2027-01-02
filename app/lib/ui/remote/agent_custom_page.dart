@@ -24,6 +24,7 @@ import '../providers/provider_widgets.dart' show FormFieldBlock, FormFieldLabel;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Name and command line the add sheet fills in.
 // Agents the Host does not already list (Gemini CLI, OpenCode, Qwen Code, Pi
@@ -259,7 +260,7 @@ class _AgentRow extends StatelessWidget {
                       child: SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 1.8)),
                     )
                   : PopupMenuButton<VoidCallback>(
-                      icon: Icon(AppIcons.more, size: 18, color: DshColors.of(context).textTertiary),
+                      icon: DshIcon(AppIcons.more, size: 18, color: DshColors.of(context).textTertiary),
                       tooltip: l10n.commonMore,
                       onSelected: (run) => run(),
                       itemBuilder: (_) => [

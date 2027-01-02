@@ -21,6 +21,7 @@ import '../engine/engine_status.dart' show humanizeRuntimeError;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'runtime_setup_page.dart' show showRuntimeLogSheet;
+import '../theme/dsh_icon.dart';
 
 // ── State ────────────────────────────────────────────────────────────────────
 
@@ -467,13 +468,13 @@ class _SetupProgressCapsuleState extends ConsumerState<SetupProgressCapsule> {
 
     final (Widget mark, String label, String semantics, Color color) = switch (runtime) {
       SetupRuntime.ready => (
-        Icon(AppIcons.completed, key: const ValueKey('ready'), size: markSize, color: scheme.primary),
+        DshIcon(AppIcons.completed, key: const ValueKey('ready'), size: markSize, color: scheme.primary),
         l10n.setupCapsuleReady,
         l10n.setupCapsuleReady,
         scheme.primary,
       ),
       SetupRuntime.failed => (
-        Icon(AppIcons.error, key: const ValueKey('failed'), size: markSize, color: colors.danger),
+        DshIcon(AppIcons.error, key: const ValueKey('failed'), size: markSize, color: colors.danger),
         l10n.setupCapsuleFailed,
         l10n.setupCapsuleFailed,
         colors.danger,
@@ -605,7 +606,7 @@ class _SetupStatusSheet extends ConsumerWidget {
                 builder: (context, shown, _) => AnimatedSwitcher(
                   duration: AppMotion.of(context, AppMotion.emphasized),
                   child: switch (runtime) {
-                    SetupRuntime.failed => Icon(
+                    SetupRuntime.failed => DshIcon(
                       AppIcons.attention,
                       key: const ValueKey('failed'),
                       size: 34,
@@ -616,7 +617,7 @@ class _SetupStatusSheet extends ConsumerWidget {
                       value: shown,
                       done: ready,
                       size: 30,
-                      check: Icon(AppIcons.done, size: 36, color: scheme.primary),
+                      check: DshIcon(AppIcons.done, size: 36, color: scheme.primary),
                     ),
                     _ => const SizedBox.shrink(key: ValueKey('waiting')),
                   },

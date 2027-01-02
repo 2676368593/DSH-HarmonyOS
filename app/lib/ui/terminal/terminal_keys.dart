@@ -14,6 +14,7 @@ import '../../l10n/l10n.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'terminal_palette.dart';
+import '../theme/dsh_icon.dart';
 
 /// Applies Ctrl / Alt to one typed character the way xterm encodes them:
 /// Ctrl folds letters and `@[\]^_` (plus the usual aliases) into C0 controls,
@@ -441,7 +442,7 @@ class _KeyState extends State<_Key> with WidgetsBindingObserver {
       fill = Colors.white.withValues(alpha: _down ? 0.1 : 0);
     }
     final Widget label = key.icon != null
-        ? Icon(key.icon, size: _Key.iconSize, color: fg)
+        ? DshIcon(key.icon, size: _Key.iconSize, color: fg)
         : Text(key.label, maxLines: 1, softWrap: false, style: _Key.labelStyle(context, key, fg));
     return Semantics(
       button: true,

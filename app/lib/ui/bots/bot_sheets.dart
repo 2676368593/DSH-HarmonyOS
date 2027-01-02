@@ -11,6 +11,7 @@ import '../common/sheet_title_bar.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'bot_avatar.dart';
+import '../theme/dsh_icon.dart';
 
 /// Edits one text in a sheet; the new text, or null when closed.
 Future<String?> showTextEditSheet(
@@ -206,7 +207,7 @@ class _BotPickerSheetState extends State<_BotPickerSheet> {
                                     ),
                                   ),
                                   if (!widget.single)
-                                    Icon(
+                                    DshIcon(
                                       _picked.contains(bot.id) ? AppIcons.radioOn : AppIcons.radioOff,
                                       size: 22,
                                       color: _picked.contains(bot.id)
@@ -214,7 +215,7 @@ class _BotPickerSheetState extends State<_BotPickerSheet> {
                                           : DshColors.of(context).textTertiary,
                                     )
                                   else if (_picked.contains(bot.id))
-                                    Icon(AppIcons.selected, size: 20, color: theme.colorScheme.primary),
+                                    DshIcon(AppIcons.selected, size: 20, color: theme.colorScheme.primary),
                                 ],
                               ),
                             ),

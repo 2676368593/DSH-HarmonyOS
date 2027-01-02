@@ -20,6 +20,7 @@ import '../../theme/shapes.dart';
 import '../../theme/typography.dart';
 import 'porch_style.dart';
 import 'social_glyphs.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The other home in a postcard: where she went, or who came here.
 SocialCard postcardOther(VisitPostcard p) => p.kind == PostcardKind.sent ? p.host : p.guest;
@@ -180,7 +181,7 @@ class _PostcardSheetState extends ConsumerState<_PostcardSheet> {
     final keep = p.kept
         ? OutlinedButton.icon(
             onPressed: null,
-            icon: const Icon(AppIcons.done, size: 18),
+            icon: const DshIcon(AppIcons.done, size: 18),
             label: Text(l10n.porchPostcardKept),
           )
         : (p.kind == PostcardKind.sent ? FilledButton.new : OutlinedButton.new)(
@@ -367,7 +368,7 @@ class _PostcardFaceState extends State<PostcardFace> {
                     AnimatedRotation(
                       turns: _open ? 0.25 : 0,
                       duration: AppMotion.of(context, AppMotion.quick),
-                      child: Icon(AppIcons.disclosure, size: 14, color: colors.textTertiary),
+                      child: DshIcon(AppIcons.disclosure, size: 14, color: colors.textTertiary),
                     ),
                   ],
                 ),
@@ -413,7 +414,7 @@ class _GiftSwap extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Icon(AppIcons.swap, size: 14, color: theme.colorScheme.primary.withValues(alpha: 0.8)),
+              child: DshIcon(AppIcons.swap, size: 14, color: theme.colorScheme.primary.withValues(alpha: 0.8)),
             ),
             Flexible(
               child: Text(received, style: style, maxLines: 1, overflow: TextOverflow.ellipsis),

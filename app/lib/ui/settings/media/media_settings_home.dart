@@ -28,6 +28,7 @@ import '../../features/feature_widgets.dart';
 import '../settings_widgets.dart';
 import 'media_service_detail_page.dart';
 import 'media_shared.dart';
+import '../../common/jelly_switch.dart';
 
 class MediaSettingsHomePage extends ConsumerWidget {
   const MediaSettingsHomePage({super.key, required this.ns});
@@ -199,7 +200,7 @@ class MediaSettingsHome extends ConsumerWidget {
       return EngineFieldRow(
         title: mediaServiceTitle(service, presets, english: AppLocale.usesEnglishFallback),
         subtitle: keySet ? summary : '$summary · ${l10n.mediaSettingsKeyMissing}',
-        trailing: Switch.adaptive(
+        trailing: JellySwitch(
           value: service.enabled,
           onChanged: feelToggle(
             editable

@@ -39,6 +39,7 @@ import 'companion_ask.dart';
 import 'companion_draft_inputs.dart';
 import 'companion_receipt_inputs.dart';
 import '../../companion/companion_memory_id.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「11月21日 08:00」 in this phone's local time; the year only when it is not this one.
 String _moment(L10n l10n, int epochMs) {
@@ -1061,7 +1062,7 @@ class _CompanionTasksPageState extends ConsumerState<CompanionTasksPage> {
           Text(companionMapLine(l10n, task, executorId: _executorId)),
           if (_executorId != null && task['executor_id'] != _executorId) Text(l10n.companionMapNotHere),
           OutlinedButton.icon(
-            icon: const Icon(AppIcons.copy),
+            icon: const DshIcon(AppIcons.copy),
             label: Text(l10n.companionMapCopy),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: task['address']! as String));
@@ -3032,7 +3033,7 @@ class _CompanionTasksPageState extends ConsumerState<CompanionTasksPage> {
       actions: [
         IconButton(
           tooltip: l10n.companionReminderCheck,
-          icon: const Icon(AppIcons.refresh),
+          icon: const DshIcon(AppIcons.refresh),
           onPressed: memory == null || _busy ? null : _refresh,
         ),
       ],

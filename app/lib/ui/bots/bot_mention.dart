@@ -19,6 +19,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'bot_avatar.dart';
 import 'bots_page.dart' show BotTag;
+import '../theme/dsh_icon.dart';
 
 /// The `@` word the caret is in: where its `@` is and what follows it.
 /// An `@` right after a letter, digit, `_` or `.` is an address, not a
@@ -293,7 +294,7 @@ class _MentionRow extends StatelessWidget {
                               color: theme.colorScheme.onSurface.withValues(alpha: 0.07),
                               shape: const CircleBorder(),
                             ),
-                            child: Icon(AppIcons.team, size: 16, color: dsh.textTertiary),
+                            child: DshIcon(AppIcons.team, size: 16, color: dsh.textTertiary),
                           )
                         : BotAvatar(bot: bot, size: BotMentionPicker.face),
                   ),
@@ -345,7 +346,7 @@ class MentionKey extends StatelessWidget {
             width: size,
             height: size,
             decoration: BoxDecoration(color: scheme.onSurface.withValues(alpha: 0.06), shape: BoxShape.circle),
-            child: Icon(
+            child: DshIcon(
               AppIcons.mention,
               size: 20,
               color: enabled ? scheme.onSurface : scheme.onSurface.withValues(alpha: 0.38),

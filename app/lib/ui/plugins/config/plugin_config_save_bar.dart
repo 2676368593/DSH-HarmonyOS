@@ -17,6 +17,7 @@ import '../../../state/plugin_config/plugin_config_state.dart';
 import '../../providers/provider_widgets.dart' show FormBottomBar;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 class PluginConfigSaveBar extends StatelessWidget {
   const PluginConfigSaveBar({
@@ -109,7 +110,7 @@ class PluginConfigSaveBar extends StatelessWidget {
           else if (icon != null)
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: Icon(icon, size: 16, color: color),
+              child: DshIcon(icon, size: 16, color: color),
             ),
           Flexible(
             child: Text(

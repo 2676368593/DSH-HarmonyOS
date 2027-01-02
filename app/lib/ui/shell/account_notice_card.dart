@@ -13,6 +13,7 @@ import '../account/account_page.dart';
 import '../common/expand_reveal.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 class AccountNoticeCard extends ConsumerWidget {
   const AccountNoticeCard({super.key, required this.onLeave, this.padding = EdgeInsets.zero});
@@ -105,7 +106,7 @@ class _NoticeState extends ConsumerState<_Notice> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 3),
-                  child: Icon(AppIcons.info, size: 16, color: colors.primary),
+                  child: DshIcon(AppIcons.info, size: 16, color: colors.primary),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -124,7 +125,7 @@ class _NoticeState extends ConsumerState<_Notice> {
                       Feel.tick();
                       ref.read(accountNoticesProvider.notifier).dismissed(notice.id);
                     },
-                    icon: Icon(AppIcons.close, color: dsh.textTertiary),
+                    icon: DshIcon(AppIcons.close, color: dsh.textTertiary),
                   ),
                 ),
               ],

@@ -27,6 +27,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'companion_hive_card.dart';
 import 'companion_hive_helpers.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens the Companion Hive Command Center glass sheet.
 Future<void> showCompanionHiveSheet(
@@ -248,7 +249,7 @@ class _CompanionHiveSheetState extends ConsumerState<CompanionHiveSheet> {
                               textStyle: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
                             ),
                             onPressed: canCreateRoom ? () => unawaited(_newRoom()) : null,
-                            icon: const Icon(AppIcons.newGroupChat, size: 15),
+                            icon: const DshIcon(AppIcons.newGroupChat, size: 15),
                             label: Text(l10n.companionHiveHubNewRoom),
                           ),
                         ],
@@ -294,7 +295,7 @@ class _CompanionHiveSheetState extends ConsumerState<CompanionHiveSheet> {
                               mainAxisSize: MainAxisSize.min,
                               spacing: 6,
                               children: [
-                                Icon(AppIcons.hive, size: 26, color: dsh.textTertiary),
+                                DshIcon(AppIcons.hive, size: 26, color: dsh.textTertiary),
                                 Text(
                                   l10n.companionHiveHubEmpty,
                                   textAlign: TextAlign.center,
@@ -309,7 +310,7 @@ class _CompanionHiveSheetState extends ConsumerState<CompanionHiveSheet> {
                                   const SizedBox(height: 4),
                                   FilledButton.tonalIcon(
                                     onPressed: () => unawaited(_newRoom()),
-                                    icon: const Icon(AppIcons.newGroupChat, size: 15),
+                                    icon: const DshIcon(AppIcons.newGroupChat, size: 15),
                                     label: Text(l10n.companionHiveHubNewRoom),
                                   ),
                                 ],
@@ -343,17 +344,17 @@ class _CompanionHiveSheetState extends ConsumerState<CompanionHiveSheet> {
                         children: [
                           ListPageRow(
                             key: const ValueKey('companion-hive-open-map'),
-                            leading: Icon(AppIcons.hive, size: 18, color: scheme.primary),
+                            leading: DshIcon(AppIcons.hive, size: 18, color: scheme.primary),
                             title: l10n.companionHiveHubOpenMap,
-                            trailing: Icon(AppIcons.disclosure, size: 15, color: dsh.textTertiary),
+                            trailing: DshIcon(AppIcons.disclosure, size: 15, color: dsh.textTertiary),
                             onTap: _openFullMap,
                           ),
                           ListPageRow(
                             key: const ValueKey('companion-hive-open-helpers'),
-                            leading: Icon(AppIcons.team, size: 18, color: scheme.onSurfaceVariant),
+                            leading: DshIcon(AppIcons.team, size: 18, color: scheme.onSurfaceVariant),
                             title: l10n.companionHiveHelpers,
                             value: helpersValue,
-                            trailing: Icon(AppIcons.disclosure, size: 15, color: dsh.textTertiary),
+                            trailing: DshIcon(AppIcons.disclosure, size: 15, color: dsh.textTertiary),
                             onTap: () => unawaited(showCompanionHelpersSheet(context)),
                           ),
                         ],
@@ -410,7 +411,7 @@ class _AutoApproveTogglePill extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               spacing: 5,
               children: [
-                Icon(enabled ? AppIcons.autoApprove : AppIcons.permissions, size: 13.5, color: fg),
+                DshIcon(enabled ? AppIcons.autoApprove : AppIcons.permissions, size: 13.5, color: fg),
                 Text(
                   label,
                   maxLines: 1,
@@ -483,7 +484,7 @@ class _DeviceLoadTile extends StatelessWidget {
               Row(
                 spacing: 6,
                 children: [
-                  Icon(
+                  DshIcon(
                     device.mobile ? AppIcons.thisPhone : AppIcons.computer,
                     size: 14,
                     color: connected ? scheme.onSurfaceVariant : dsh.textTertiary,

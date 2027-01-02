@@ -496,7 +496,7 @@ class _Crumbs extends StatelessWidget {
         for (final group in path) ...[
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Icon(AppIcons.disclosure, size: 10, color: dsh.textTertiary),
+            child: DshIcon(AppIcons.disclosure, size: 10, color: dsh.textTertiary),
           ),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -558,7 +558,7 @@ class _SubtaskRow extends StatelessWidget {
                 style: AppType.tabular(theme.textTheme.labelMedium!.copyWith(color: dsh.textTertiary)),
               ),
             const SizedBox(width: 4),
-            Icon(AppIcons.disclosure, size: 12, color: dsh.textTertiary),
+            DshIcon(AppIcons.disclosure, size: 12, color: dsh.textTertiary),
           ],
         ),
       ),

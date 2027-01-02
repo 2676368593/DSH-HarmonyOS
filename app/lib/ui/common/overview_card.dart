@@ -8,6 +8,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'pressable.dart';
 import 'status_chip.dart';
+import '../theme/dsh_icon.dart';
 
 /// 枢纽页的概览卡外壳。
 ///
@@ -290,7 +291,7 @@ class OverviewGlyph extends StatelessWidget {
       decoration: ShapeDecoration(color: colors.identity[i], shape: const CircleBorder()),
       child: SizedBox.square(
         dimension: size,
-        child: Icon(icon, size: size * 0.46, color: colors.onIdentity[i]),
+        child: DshIcon(icon, size: size * 0.46, color: colors.onIdentity[i]),
       ),
     );
   }
@@ -312,7 +313,7 @@ class OverviewChevron extends StatelessWidget {
   Widget build(BuildContext context) {
     return Transform.translate(
       offset: const Offset(nudge, 0),
-      child: ExcludeSemantics(child: Icon(AppIcons.disclosure, size: 20, color: DshColors.of(context).textTertiary)),
+      child: ExcludeSemantics(child: DshIcon(AppIcons.disclosure, size: 20, color: DshColors.of(context).textTertiary)),
     );
   }
 }

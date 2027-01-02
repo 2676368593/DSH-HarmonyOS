@@ -25,6 +25,7 @@ import 'workshop_installed.dart';
 import 'workshop_mine.dart';
 import 'workshop_publish_page.dart';
 import 'workshop_report_sheet.dart';
+import '../theme/dsh_icon.dart';
 
 enum WorkshopTab { browse, installed, mine }
 
@@ -127,7 +128,7 @@ class _WorkshopScreenState extends ConsumerState<WorkshopScreen> {
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: TextButton.icon(
-                    icon: const Icon(AppIcons.add),
+                    icon: const DshIcon(AppIcons.add),
                     label: Text(l10n.workshopMinePublish),
                     onPressed: () => unawaited(_publish()),
                   ),

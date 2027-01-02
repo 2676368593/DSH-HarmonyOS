@@ -7,6 +7,7 @@ import '../common/expand_reveal.dart';
 import '../common/row_marks.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 enum NoteTone { info, warn, danger }
 
@@ -105,7 +106,7 @@ class PhoneNote extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 1),
-                  child: Icon(icon ?? glyph, size: 20, color: fg),
+                  child: DshIcon(icon ?? glyph, size: 20, color: fg),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -226,7 +227,7 @@ class _StepMark extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     if (done) {
-      return Icon(AppIcons.success, size: 22, color: colors.success);
+      return DshIcon(AppIcons.success, size: 22, color: colors.success);
     }
     return DecoratedBox(
       decoration: ShapeDecoration(
@@ -353,7 +354,7 @@ class CheckRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 9, 16, 9),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: color),
+          DshIcon(icon, size: 18, color: color),
           const SizedBox(width: 10),
           Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
           Text(word, style: theme.textTheme.labelMedium?.copyWith(color: color)),

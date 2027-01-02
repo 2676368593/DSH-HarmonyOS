@@ -35,6 +35,8 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'feature_format.dart';
 import 'feature_widgets.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// Writes [value] as the preset new conversations start with (the risk
 /// notice, if any, was shown already). On the phone outside safe mode full
@@ -207,7 +209,7 @@ class _PermissionPageState extends ConsumerState<PermissionPage> {
                 Feel.toggle(!phoneFiles);
                 unawaited(_onPhoneFiles(!phoneFiles));
               },
-              trailing: Switch.adaptive(value: phoneFiles, onChanged: feelToggle((v) => unawaited(_onPhoneFiles(v)))),
+              trailing: JellySwitch(value: phoneFiles, onChanged: feelToggle((v) => unawaited(_onPhoneFiles(v)))),
             ),
           ),
         // The control itself stays on 手机操控: this opens it at that row.
@@ -296,7 +298,7 @@ class _PresetTile extends StatelessWidget {
         trailing: AnimatedSwitcher(
           duration: AppMotion.of(context, AppMotion.quick),
           child: selected
-              ? Icon(AppIcons.selected, key: const ValueKey(true), size: 22, color: scheme.primary)
+              ? DshIcon(AppIcons.selected, key: const ValueKey(true), size: 22, color: scheme.primary)
               : const SizedBox.square(dimension: 22, key: ValueKey(false)),
         ),
       ),

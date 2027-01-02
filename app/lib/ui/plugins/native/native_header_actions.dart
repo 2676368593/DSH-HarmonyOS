@@ -25,6 +25,7 @@ import '../../shell/adaptive/adaptive_layout.dart' show WindowClass;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'native_taps.dart';
+import '../../theme/dsh_icon.dart';
 
 /// One resolved button shown in the chat header or its overflow sheet.
 @immutable
@@ -180,7 +181,7 @@ class _HeaderActionButton extends ConsumerWidget {
                       dimension: 16,
                       child: CircularProgressIndicator(strokeWidth: 1.8, color: colors.onSurfaceVariant),
                     )
-                  : Icon(entry.icon, size: 20, color: colors.onSurface),
+                  : DshIcon(entry.icon, size: 20, color: colors.onSurface),
             ),
           ),
         ),
@@ -213,7 +214,7 @@ class _HeaderOverflowButton extends StatelessWidget {
           onTap: () => unawaited(_openSheet(context)),
           child: Tooltip(
             message: l10n.plugslotsHeaderMore,
-            child: Center(child: Icon(AppIcons.more, size: 20, color: colors.onSurface)),
+            child: Center(child: DshIcon(AppIcons.more, size: 20, color: colors.onSurface)),
           ),
         ),
       ),

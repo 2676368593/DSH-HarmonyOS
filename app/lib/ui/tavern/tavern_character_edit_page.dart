@@ -20,6 +20,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// The strings the page edits, as the card names them.
 const _texts = [
@@ -340,7 +341,7 @@ class _TavernCharacterEditPageState extends ConsumerState<TavernCharacterEditPag
               turns: _more ? 0.5 : 0,
               duration: AppMotion.of(context, AppMotion.standard),
               curve: AppMotion.std,
-              child: Icon(AppIcons.expand, size: 18, color: DshColors.of(context).textTertiary),
+              child: DshIcon(AppIcons.expand, size: 18, color: DshColors.of(context).textTertiary),
             ),
             onTap: () => setState(() => _more = !_more),
           ),

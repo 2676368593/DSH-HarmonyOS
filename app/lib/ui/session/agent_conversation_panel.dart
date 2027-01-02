@@ -92,6 +92,7 @@ import 'agent_account_card.dart';
 import 'conversation_overview.dart';
 import 'conversation_panel.dart';
 import 'session_detail_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// The pane showing; it comes back as it was left (信息 once that one has gone).
 class AgentPaneController extends Notifier<String> {
@@ -1073,7 +1074,7 @@ class _PlanCardState extends State<_PlanCard> {
           title: goalHeadline(plan.text.replaceFirst(RegExp(r'^\s*#+\s*'), '')),
           subtitle: [if (plan.open) l10n.agentPlanOpen, if (plan.time case final at?) formatWhen(at)].join(' · '),
           chevron: false,
-          trailing: Icon(_shown ? AppIcons.collapse : AppIcons.expand, size: 18),
+          trailing: DshIcon(_shown ? AppIcons.collapse : AppIcons.expand, size: 18),
           onTap: () {
             Feel.tick();
             setState(() => _shown = !_shown);

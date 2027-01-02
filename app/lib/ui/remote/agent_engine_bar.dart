@@ -29,6 +29,7 @@ import 'agent_sign_in_page.dart';
 import 'agents_page.dart';
 import 'channels/agent_route_chip.dart';
 import 'channels/channel_bits.dart' show agentHasChannels;
+import '../theme/dsh_icon.dart';
 
 /// The engines of the active Host over the session list, from what the phone
 /// last saw there (asking the Host would start its agents to look at them).
@@ -106,7 +107,7 @@ class AgentEngineBar extends ConsumerWidget {
                 tooltip: l10n.agentsManage,
                 visualDensity: VisualDensity.compact,
                 color: DshColors.of(context).textTertiary,
-                icon: const Icon(AppIcons.configure, size: 18),
+                icon: const DshIcon(AppIcons.configure, size: 18),
                 onPressed: () => push(AgentsPage.route()),
               ),
             ],

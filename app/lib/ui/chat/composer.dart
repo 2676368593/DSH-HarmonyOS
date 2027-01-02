@@ -30,6 +30,7 @@ import 'fullscreen_draft.dart';
 import 'voice/voice_controller.dart';
 import 'voice/voice_widgets.dart';
 import 'widgets/quote_chip.dart' show ClosingTrayChild;
+import '../theme/dsh_icon.dart';
 
 /// The editor's line height, as a multiple of its font size.
 const _lineHeight = 1.45;
@@ -1233,7 +1234,7 @@ class _SendButtonState extends State<_SendButton> {
                               padding: const EdgeInsets.all(11),
                               child: CircularProgressIndicator(strokeWidth: 2, color: fg),
                             )
-                    : Icon(icon, key: ValueKey(mode), size: size, color: fg),
+                    : DshIcon(icon, key: ValueKey(mode), size: size, color: fg),
               ),
             ),
           ),

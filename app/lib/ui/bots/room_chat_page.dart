@@ -32,6 +32,7 @@ import 'bot_mention.dart';
 import 'room_approval_action.dart';
 import 'room_details_page.dart';
 import 'room_full_text_sheet.dart';
+import '../theme/dsh_icon.dart';
 
 class RoomChatPage extends ConsumerStatefulWidget {
   const RoomChatPage({super.key, required this.roomId});
@@ -284,7 +285,7 @@ class _RoomChatPageState extends ConsumerState<RoomChatPage> {
                         api == null || readOnly || _continuing || _continuedPause == room.pausedCallIds.join('\u0000')
                         ? null
                         : () => _continue(room, continueTarget),
-                    icon: const Icon(AppIcons.play, size: 18),
+                    icon: const DshIcon(AppIcons.play, size: 18),
                     label: Text(l10n.commonContinue),
                   ),
                 ),

@@ -37,6 +37,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../settings_widgets.dart';
 import 'app_icon_picker.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The row under the launcher icons.
 class IconShortcutTile extends StatelessWidget {
@@ -351,7 +352,7 @@ class _IconShortcutSheetState extends ConsumerState<IconShortcutSheet> {
                         : TextButton.icon(
                             key: const ValueKey('shortcut-pick'),
                             onPressed: () => unawaited(_pick()),
-                            icon: Icon(AppIcons.addImage, size: 20),
+                            icon: DshIcon(AppIcons.addImage, size: 20),
                             label: Text(context.l10n.iconShortcutPick),
                           ),
                   ),

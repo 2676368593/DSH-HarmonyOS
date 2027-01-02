@@ -12,6 +12,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'field_sheets.dart';
 import 'schema_fields.dart' show commonKeyLabels, humanizeKey;
+import '../theme/dsh_icon.dart';
 
 String get schemaDocumentationLabel => appL10n.schemaDocumentationTitle;
 
@@ -174,7 +175,7 @@ class SchemaDocumentationButton extends StatelessWidget {
     if (entries.isEmpty) return const SizedBox.shrink();
     return IconButton(
       tooltip: schemaDocumentationLabel,
-      icon: const Icon(AppIcons.info),
+      icon: const DshIcon(AppIcons.info),
       onPressed: () =>
           unawaited(showFieldSheet<void>(context, (_) => SchemaDocumentationSheet(title: title, entries: entries))),
     );

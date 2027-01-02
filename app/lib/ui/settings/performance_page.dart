@@ -13,6 +13,7 @@ import '../theme/app_icons.dart';
 import '../theme/typography.dart';
 import 'index/spot_anchor.dart';
 import 'settings_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 String performanceModeLabel(L10n l10n, PerformanceMode mode) => switch (mode) {
   PerformanceMode.auto => l10n.performanceAuto,
@@ -90,7 +91,7 @@ class _PerformancePageState extends ConsumerState<PerformancePage> {
                   },
                   trailing: SizedBox.square(
                     dimension: 32,
-                    child: Icon(prefs.mode == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
+                    child: DshIcon(prefs.mode == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
                   ),
                   onTap: () => unawaited(notifier.setMode(mode)),
                 ),

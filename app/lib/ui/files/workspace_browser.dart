@@ -36,6 +36,7 @@ import '../settings/settings_widgets.dart' show SettingsTile;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'file_glyph.dart';
+import '../theme/dsh_icon.dart';
 
 /// `14:20` today, `昨天 14:20`, `10月3日` this year, else `2025/1/3`.
 String fileTimeLabel(DateTime at, DateTime now) {
@@ -350,7 +351,7 @@ class WorkspaceSearchField extends StatelessWidget {
           hintText: hint ?? l10n.botsSearchFiles,
           hintStyle: theme.textTheme.bodyMedium?.copyWith(color: dsh.textTertiary),
           contentPadding: EdgeInsets.zero,
-          prefixIcon: Icon(AppIcons.search, size: 20, color: dsh.textTertiary),
+          prefixIcon: DshIcon(AppIcons.search, size: 20, color: dsh.textTertiary),
           prefixIconConstraints: const BoxConstraints.tightFor(width: slot, height: height),
           suffixIcon: ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
@@ -365,7 +366,7 @@ class WorkspaceSearchField extends StatelessWidget {
                       child: SizedBox(
                         width: slot,
                         height: height,
-                        child: Icon(AppIcons.clear, size: 18, color: dsh.textTertiary),
+                        child: DshIcon(AppIcons.clear, size: 18, color: dsh.textTertiary),
                       ),
                     ),
                   ),
@@ -803,7 +804,7 @@ class _RowMoreButton extends StatelessWidget {
         radius: 18,
         child: SizedBox.square(
           dimension: 32,
-          child: Icon(AppIcons.more, size: 18, color: DshColors.of(context).textTertiary),
+          child: DshIcon(AppIcons.more, size: 18, color: DshColors.of(context).textTertiary),
         ),
       ),
     );

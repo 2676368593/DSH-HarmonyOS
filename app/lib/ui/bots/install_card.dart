@@ -15,6 +15,7 @@ import '../theme/theme.dart';
 import '../common/brief_notice.dart';
 import '../web/dsh_web_launcher.dart';
 import '../web/web_target.dart';
+import '../theme/dsh_icon.dart';
 
 /// The command that adds DS Bot to a `dsh web` profile on a computer.
 const dsBotInstallCommand = 'dsh plugin --profile web add ds-bot';
@@ -61,7 +62,7 @@ class DsBotInstallCard extends ConsumerWidget {
           FilledButton.icon(
             key: const ValueKey('dsbot-open-web'),
             onPressed: () => ref.read(dsBotWebOpenerProvider)(context, ref),
-            icon: const Icon(AppIcons.webApp, size: 18),
+            icon: const DshIcon(AppIcons.webApp, size: 18),
             label: Text(l10n.commonOpenInWeb),
           ),
           const SizedBox(height: 8),
@@ -110,7 +111,7 @@ class _CommandWell extends StatelessWidget {
             const SizedBox(width: 4),
             IconButton(
               tooltip: l10n.commonCopy,
-              icon: const Icon(AppIcons.copy, size: 18),
+              icon: const DshIcon(AppIcons.copy, size: 18),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: command));
                 showBriefNotice(context, l10n.commonCopied);

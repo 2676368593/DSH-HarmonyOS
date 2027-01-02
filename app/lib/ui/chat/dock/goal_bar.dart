@@ -11,6 +11,7 @@ import '../../common/fluid_bits.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'dock_pill.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 「⚑ 目标 把登录迁到新接口… ⋯」;暂停时图形换成暂停、目标字淡下去、右边
 /// 写「已暂停」,受阻时是警示色的「受阻」。点一下打开目标操作。
@@ -77,7 +78,7 @@ class GoalBar extends StatelessWidget {
                             dimension: 14,
                             child: CircularProgressIndicator(strokeWidth: 1.6, color: dsh.textTertiary),
                           )
-                  : Icon(AppIcons.more, key: const ValueKey('more'), size: DockGlyph.iconSize, color: dsh.textTertiary),
+                  : DshIcon(AppIcons.more, key: const ValueKey('more'), size: DockGlyph.iconSize, color: dsh.textTertiary),
             ),
           ),
         ),

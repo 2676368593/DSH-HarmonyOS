@@ -27,6 +27,7 @@ import '../settings/settings_widgets.dart';
 import '../tavern/tavern_channels_page.dart' show pickTavernModel;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 String companionMindLabel(L10n l10n, CompanionMind mind) => switch (mind) {
   CompanionMind(provider: 'deepseek', model: 'deepseek-flash') => l10n.companionModelFlash,
@@ -81,7 +82,7 @@ class _MindSheet extends ConsumerWidget {
           title: companionMindLabel(l10n, mind),
           subtitle: subtitle,
           chevron: false,
-          trailing: isNow(mind) ? const Icon(AppIcons.selected, size: 20) : null,
+          trailing: isNow(mind) ? const DshIcon(AppIcons.selected, size: 20) : null,
           onTap: () {
             Navigator.of(context).pop();
             unawaited(pick(ref.read(settingsProvider.notifier)));
@@ -399,7 +400,7 @@ class _CompanionOtherMindSheetState extends ConsumerState<CompanionOtherMindShee
                                 _keyError,
                                 suffix: IconButton(
                                   tooltip: _key.masked ? l10n.engineFieldShow : l10n.commonHide,
-                                  icon: Icon(_key.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                                  icon: DshIcon(_key.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                                   onPressed: () => setState(() => _key.masked = !_key.masked),
                                 ),
                               ),

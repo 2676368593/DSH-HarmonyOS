@@ -24,6 +24,7 @@ import '../theme/theme.dart';
 import 'agent_backend_section.dart';
 import 'host_key_dialog.dart';
 import 'host_status.dart';
+import '../theme/dsh_icon.dart';
 
 /// Drawer-header chip: `● 本机 · 运行中 ⌄` / `● 电脑 · 已连接 ⌄`. Opens the
 /// host sheet.
@@ -64,7 +65,7 @@ class HostChip extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 2),
-              Icon(AppIcons.dropdown, size: 16, color: DshColors.of(context).textTertiary),
+              DshIcon(AppIcons.dropdown, size: 16, color: DshColors.of(context).textTertiary),
             ],
           ),
         ),
@@ -274,7 +275,7 @@ class _HostRow extends ConsumerWidget {
                   Text(view.label),
                 ],
               ),
-        trailing: active ? Icon(AppIcons.selected, size: 20, color: scheme.primary) : const SizedBox(width: 20),
+        trailing: active ? DshIcon(AppIcons.selected, size: 20, color: scheme.primary) : const SizedBox(width: 20),
       ),
     );
   }

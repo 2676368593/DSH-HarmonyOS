@@ -24,6 +24,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'workshop_text.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// What the person chose in the sheet. The list acts on it after the sheet
 /// has closed.
@@ -153,7 +154,7 @@ class WorkshopInstalledAvatar extends StatelessWidget {
       dimension: size,
       child: DecoratedBox(
         decoration: ShapeDecoration(color: scheme.surfaceContainerHighest, shape: Squircle.border(size * 0.25)),
-        child: Center(child: Icon(AppIcons.question, size: size * 0.5, color: scheme.onSurfaceVariant)),
+        child: Center(child: DshIcon(AppIcons.question, size: size * 0.5, color: scheme.onSurfaceVariant)),
       ),
     );
   }

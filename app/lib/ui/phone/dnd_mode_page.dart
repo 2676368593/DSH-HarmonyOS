@@ -20,6 +20,8 @@ import '../theme/theme.dart';
 import 'phone_widgets.dart';
 import 'background_preview.dart';
 import 'restricted_settings_guide.dart' show RomFamily;
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// Shizuku's own download page (official site).
 const shizukuDownloadUrl = 'https://shizuku.rikka.app/download/';
@@ -290,7 +292,7 @@ class _PhoneDndPageState extends ConsumerState<PhoneDndPage> {
                 title: l10n.phonePreviewTitle,
                 subtitle: l10n.phonePreviewDescription,
                 subtitleMaxLines: 4,
-                trailing: Switch(
+                trailing: JellySwitch(
                   value: bg.previewEnabled,
                   onChanged: feelToggle(
                     !_ready || _busy
@@ -372,7 +374,7 @@ class _PhoneDndPageState extends ConsumerState<PhoneDndPage> {
                 inMutuallyExclusiveGroup: true,
                 child: ListPageRow(
                   key: ValueKey('phone-background-limit-$limit'),
-                  leading: Icon(capacity.configuredLimit == limit ? AppIcons.radioOn : AppIcons.radioOff),
+                  leading: DshIcon(capacity.configuredLimit == limit ? AppIcons.radioOn : AppIcons.radioOff),
                   title: l10n.phoneBackgroundParallelChoice(limit),
                   onTap: !_ready || _busy || capacity.configuredLimit == limit
                       ? null
@@ -392,7 +394,7 @@ class _PhoneDndPageState extends ConsumerState<PhoneDndPage> {
                 inMutuallyExclusiveGroup: true,
                 child: ListPageRow(
                   key: ValueKey('phone-viewport-${preset.name}'),
-                  leading: Icon(viewport == preset ? AppIcons.radioOn : AppIcons.radioOff),
+                  leading: DshIcon(viewport == preset ? AppIcons.radioOn : AppIcons.radioOff),
                   title: preset == PhoneBackgroundViewport.portrait
                       ? l10n.phoneViewportPortrait
                       : l10n.phoneViewportLandscape,
@@ -459,7 +461,7 @@ class _PhoneDndPageState extends ConsumerState<PhoneDndPage> {
         // What keeping means is the consent: never cut short.
         subtitleMaxLines: 8,
         onTap: !_ready || _busy ? null : () => toggle(!keep.enabled),
-        trailing: Switch(value: keep.enabled, onChanged: feelToggle(!_ready || _busy ? null : toggle)),
+        trailing: JellySwitch(value: keep.enabled, onChanged: feelToggle(!_ready || _busy ? null : toggle)),
       ),
     );
   }
@@ -601,7 +603,7 @@ class _PhoneDndPageState extends ConsumerState<PhoneDndPage> {
           text: l10n.phoneDndInstallShizuku,
           button: OutlinedButton.icon(
             onPressed: _openShizukuSite,
-            icon: const Icon(AppIcons.openExternal, size: 18),
+            icon: const DshIcon(AppIcons.openExternal, size: 18),
             label: Text(l10n.phoneDndOpenShizukuSite),
           ),
         )

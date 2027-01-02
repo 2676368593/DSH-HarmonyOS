@@ -27,6 +27,7 @@ import '../common/expand_reveal.dart';
 import '../common/list_page_row.dart';
 import '../phone/phone_widgets.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
 
 /// The two first-run ways, as the policies' modes.
 const phoneModeChoices = [PhoneConfirmMode.ask, PhoneConfirmMode.always];
@@ -134,7 +135,7 @@ class _ModeRow extends StatelessWidget {
           subtitleMaxLines: 2,
           chevron: false,
           onTap: onTap,
-          trailing: Icon(
+          trailing: DshIcon(
             selected ? AppIcons.radioOn : AppIcons.radioOff,
             key: ValueKey('phone-mode-${mode.name}-mark'),
             size: 22,

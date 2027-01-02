@@ -10,6 +10,7 @@ import '../common/list_page_row.dart';
 import '../common/sheet_title_bar.dart';
 import '../theme/app_icons.dart';
 import 'settings_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// 设置 → 通用: 语言 (跟随系统 / 简体中文 / English / 日本語 / Русский / Español / 한국어).
 /// Language names are written in their own language, the way system pickers show them.
@@ -70,7 +71,7 @@ class LanguageSettingsTile extends ConsumerWidget {
                           child: ListPageRow(
                             key: ValueKey('language-option-${option.name}'),
                             title: labelFor(l10n, option),
-                            trailing: option == selected ? Icon(AppIcons.selected, size: 20, color: primary) : null,
+                            trailing: option == selected ? DshIcon(AppIcons.selected, size: 20, color: primary) : null,
                             chevron: false,
                             onTap: () => Navigator.pop(sheet, option),
                           ),

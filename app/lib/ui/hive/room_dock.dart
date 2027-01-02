@@ -29,6 +29,7 @@ import 'hive_comb.dart';
 import 'hive_doing.dart';
 import 'room_board.dart';
 import 'room_live.dart';
+import '../theme/dsh_icon.dart';
 
 class RoomDock extends StatelessWidget {
   const RoomDock({
@@ -189,7 +190,7 @@ class _Chevron extends StatelessWidget {
       turns: open ? 0.5 : 0,
       duration: AppMotion.of(context, AppMotion.standard),
       curve: AppMotion.std,
-      child: Icon(AppIcons.collapse, size: DockGlyph.iconSize, color: DshColors.of(context).textTertiary),
+      child: DshIcon(AppIcons.collapse, size: DockGlyph.iconSize, color: DshColors.of(context).textTertiary),
     ),
   );
 }
@@ -406,7 +407,7 @@ class _Stop extends StatelessWidget {
           Feel.press();
           onTap();
         },
-        icon: const Icon(AppIcons.stop),
+        icon: const DshIcon(AppIcons.stop),
       ),
     ),
   );

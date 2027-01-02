@@ -53,6 +53,7 @@ import '../theme/theme.dart';
 import 'agent_api_keys_page.dart';
 import 'agent_sign_in_page.dart' show AgentCodePill, AgentRowSpinner;
 import 'model_channels_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// An agent whose sign-in is a list of services rather than one account.
 bool agentSignsInPerService(String backend) => backend == 'acp:pi';
@@ -291,7 +292,7 @@ class _AgentProvidersPageState extends ConsumerState<AgentProvidersPage> {
               trailing: AnimatedRotation(
                 turns: _all ? 0.5 : 0,
                 duration: AppMotion.of(context, AppMotion.quick),
-                child: Icon(AppIcons.expand, size: 16, color: DshColors.of(context).textTertiary),
+                child: DshIcon(AppIcons.expand, size: 16, color: DshColors.of(context).textTertiary),
               ),
               onTap: () {
                 Feel.tick();
@@ -603,7 +604,7 @@ class _ProviderLoginPageState extends ConsumerState<_ProviderLoginPage> {
       case _Step.done:
         return Row(
           children: [
-            Icon(AppIcons.success, size: 20, color: scheme.primary),
+            DshIcon(AppIcons.success, size: 20, color: scheme.primary),
             const SizedBox(width: 10),
             Expanded(child: Text(l10n.agentProviderDone(widget.provider.name), style: theme.textTheme.bodyLarge)),
           ],
@@ -614,7 +615,7 @@ class _ProviderLoginPageState extends ConsumerState<_ProviderLoginPage> {
           children: [
             Row(
               children: [
-                Icon(AppIcons.error, size: 20, color: colors.danger),
+                DshIcon(AppIcons.error, size: 20, color: colors.danger),
                 const SizedBox(width: 10),
                 Expanded(child: Text(l10n.agentProviderFailed, style: theme.textTheme.bodyLarge)),
               ],
@@ -730,7 +731,7 @@ class _ProviderLoginPageState extends ConsumerState<_ProviderLoginPage> {
           suffixIcon: secret
               ? IconButton(
                   tooltip: _answer.masked ? l10n.engineFieldShow : l10n.commonHide,
-                  icon: Icon(_answer.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                  icon: DshIcon(_answer.masked ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                   onPressed: () => setState(() => _answer.masked = !_answer.masked),
                 )
               : null,

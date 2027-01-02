@@ -35,6 +35,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'agent_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 enum _TeamTab { members, tasks, messages }
 
@@ -183,7 +184,7 @@ class _TeamModeOff extends StatelessWidget {
                   dimension: 16,
                   child: CircularProgressIndicator(strokeWidth: 2, color: colors.onPrimary),
                 )
-              : const Icon(AppIcons.team, key: ValueKey('icon'), size: 18),
+              : const DshIcon(AppIcons.team, key: ValueKey('icon'), size: 18),
         ),
         label: Text(l10n.botsTeamModeOn),
       ),
@@ -277,7 +278,7 @@ class _TeamView extends ConsumerWidget {
       actions: [
         if (onModeOff case final off?)
           PopupMenuButton<VoidCallback>(
-            icon: const Icon(AppIcons.more),
+            icon: const DshIcon(AppIcons.more),
             tooltip: l10n.botsTeamModeTurnOff,
             onSelected: (run) => run(),
             itemBuilder: (_) => [PopupMenuItem(value: off, child: Text(l10n.botsTeamModeTurnOff))],
@@ -538,10 +539,10 @@ Widget _taskGlyph(BuildContext context, TeamTask task) {
   final colors = DshColors.of(context);
   final scheme = Theme.of(context).colorScheme;
   return switch (task.status) {
-    'completed' => Icon(AppIcons.success, size: 20, color: colors.success),
+    'completed' => DshIcon(AppIcons.success, size: 20, color: colors.success),
     'in_progress' => const StatusDot(tone: StatusTone.busy, size: 10),
-    _ when !task.ready => Icon(AppIcons.taskBlocked, size: 20, color: colors.warning),
-    _ => Icon(AppIcons.pending, size: 20, color: scheme.outline),
+    _ when !task.ready => DshIcon(AppIcons.taskBlocked, size: 20, color: colors.warning),
+    _ => DshIcon(AppIcons.pending, size: 20, color: scheme.outline),
   };
 }
 

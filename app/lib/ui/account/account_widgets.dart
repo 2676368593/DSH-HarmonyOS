@@ -17,6 +17,7 @@ import 'account_page.dart';
 import '../common/smooth_size.dart';
 import '../onboarding/onboarding_scaffold.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens a Platform page (top-up, usage) the same way sign-in does.
 Future<void> openAccountLink(BuildContext context, WidgetRef ref, String url) async {
@@ -53,7 +54,7 @@ class AccountAvatar extends StatelessWidget {
                 String.fromCharCodes(name.runes.take(1)),
                 style: TextStyle(fontSize: size * 0.42, fontWeight: FontWeight.w600, color: fg, height: 1),
               )
-            : Icon(AppIcons.avatar, size: size * 0.52, color: fg),
+            : DshIcon(AppIcons.avatar, size: size * 0.52, color: fg),
       ),
     );
     final url = profile?.avatarUrl;
@@ -137,7 +138,7 @@ class SignInStatus extends StatelessWidget {
               opacity: animation,
               child: ScaleTransition(scale: Tween(begin: 0.85, end: 1.0).animate(animation), child: child),
             ),
-            child: Icon(icon, key: ValueKey(icon), size: haloSize * 0.27, color: scheme.primary),
+            child: DshIcon(icon, key: ValueKey(icon), size: haloSize * 0.27, color: scheme.primary),
           ),
         ),
         const SizedBox(height: 28),
@@ -165,7 +166,7 @@ class SignInStatus extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(top: 1),
-                          child: Icon(AppIcons.info, size: 18, color: colors.info),
+                          child: DshIcon(AppIcons.info, size: 18, color: colors.info),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -217,19 +218,19 @@ class SignInActions extends ConsumerWidget {
         if (waiting && state.browserHint == BrowserHint.notOpened)
           FilledButton.icon(
             onPressed: () => _copyLink(context, state.authorizeUrl!),
-            icon: const Icon(AppIcons.copy, size: 18),
+            icon: const DshIcon(AppIcons.copy, size: 18),
             label: Text(l10n.engineAccountCopySignInLink),
           )
         else if (waiting && state.browserHint == BrowserHint.returned)
           FilledButton.icon(
             onPressed: () => unawaited(account.reopenBrowser()),
-            icon: const Icon(AppIcons.openExternal, size: 18),
+            icon: const DshIcon(AppIcons.openExternal, size: 18),
             label: Text(l10n.engineAccountReopenSignIn),
           )
         else if (waiting)
           OutlinedButton.icon(
             onPressed: () => unawaited(account.reopenBrowser()),
-            icon: const Icon(AppIcons.openExternal, size: 18),
+            icon: const DshIcon(AppIcons.openExternal, size: 18),
             label: Text(l10n.engineAccountReopenSignIn),
           ),
         const SizedBox(height: 6),
@@ -271,7 +272,7 @@ class SignInFailureCard extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 1),
-            child: Icon(AppIcons.error, size: 20, color: colors.danger),
+            child: DshIcon(AppIcons.error, size: 20, color: colors.danger),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -287,7 +288,7 @@ class SignInFailureCard extends ConsumerWidget {
           IconButton(
             tooltip: l10n.commonClose,
             visualDensity: VisualDensity.compact,
-            icon: Icon(AppIcons.close, size: 18, color: colors.textTertiary),
+            icon: DshIcon(AppIcons.close, size: 18, color: colors.textTertiary),
             onPressed: ref.read(accountProvider.notifier).dismissFailure,
           ),
         ],

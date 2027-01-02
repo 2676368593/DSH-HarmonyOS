@@ -24,6 +24,8 @@ import '../theme/theme.dart';
 import 'phone_skill_chat.dart';
 import 'phone_skill_detail_page.dart';
 import 'phone_widgets.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// 手机技能 (docs/design/phone-control.md): 「从做过的事里学」, the skills
 /// DSH learned (each can be turned off, opened, edited) and the drafts waiting
@@ -88,7 +90,7 @@ class _PhoneSkillsPageState extends ConsumerState<PhoneSkillsPage> {
                 subtitle: data.learn ? l10n.phoneSkillsLearnHint : l10n.phoneSkillsLearnOffHint,
                 subtitleMaxLines: 2,
                 onTap: () => _setLearn(!data.learn),
-                trailing: Switch(value: data.learn, onChanged: _setLearn),
+                trailing: JellySwitch(value: data.learn, onChanged: _setLearn),
               ),
               ListPageRow(
                 key: const ValueKey('phone-skills-import'),
@@ -142,7 +144,7 @@ class _PhoneSkillsPageState extends ConsumerState<PhoneSkillsPage> {
                 title: old.name,
                 trailing: IconButton(
                   tooltip: l10n.phoneSkillDelete,
-                  icon: const Icon(AppIcons.delete, size: 20),
+                  icon: const DshIcon(AppIcons.delete, size: 20),
                   onPressed: () => unawaited(confirmDeleteSkill(context, ref, old.name, old.name)),
                 ),
               ),
@@ -323,7 +325,7 @@ class _SkillRow extends ConsumerWidget {
       onTap: () =>
           Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PhoneSkillDetailPage(name: skill.name))),
       trailingSemanticLabel: l10n.phoneSkillUse,
-      trailing: Switch(
+      trailing: JellySwitch(
         value: on,
         onChanged: feelToggle((value) async {
           try {
@@ -412,7 +414,7 @@ class PhoneSkillAppIcon extends ConsumerWidget {
         child: bytes == null
             ? ColoredBox(
                 color: scheme.primary.withValues(alpha: 0.12),
-                child: Icon(AppIcons.skill, size: size * 0.6, color: scheme.primary),
+                child: DshIcon(AppIcons.skill, size: size * 0.6, color: scheme.primary),
               )
             : Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true),
       ),
@@ -483,7 +485,7 @@ class _PhoneSkillDraftCardState extends ConsumerState<PhoneSkillDraftCard> {
           children: [
             Row(
               children: [
-                Icon(AppIcons.skill, size: 15, color: scheme.primary),
+                DshIcon(AppIcons.skill, size: 15, color: scheme.primary),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(

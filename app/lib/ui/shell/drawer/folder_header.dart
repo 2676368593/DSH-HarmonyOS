@@ -11,6 +11,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'folder_mark.dart';
 import 'session_tile.dart';
+import '../../theme/dsh_icon.dart';
 
 /// A folder's row: the mark on the 20 line, the name, the member count and a
 /// chevron that turns as the folder opens. Same 44 height and 10 edges as a
@@ -97,7 +98,7 @@ class DrawerFolderHeader extends StatelessWidget {
                         turns: open ? 0 : -0.25,
                         duration: AppMotion.of(context, AppMotion.collapse),
                         curve: AppMotion.collapseCurve,
-                        child: Icon(AppIcons.expand, size: 18, color: colors.textTertiary),
+                        child: DshIcon(AppIcons.expand, size: 18, color: colors.textTertiary),
                       ),
                     ),
                   ],

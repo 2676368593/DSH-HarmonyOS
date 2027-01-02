@@ -15,6 +15,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'settings_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Re-reads what the system allows whenever the app comes back (the person may
 /// have just changed it in system settings).
@@ -212,7 +213,7 @@ class _NotificationSettingsPageState extends ConsumerState<NotificationSettingsP
           padding: const EdgeInsets.symmetric(horizontal: 0),
         ),
         iconAlignment: IconAlignment.end,
-        icon: const Icon(AppIcons.forward, size: 16),
+        icon: const DshIcon(AppIcons.forward, size: 16),
         onPressed: onOpen ?? () => unawaited(_openSystem(channel: channel)),
         label: Text(appL10n.pluginsTurnOn),
       ),
@@ -264,7 +265,7 @@ class _NotificationSettingsPageState extends ConsumerState<NotificationSettingsP
           padding: const EdgeInsets.symmetric(horizontal: 0),
         ),
         iconAlignment: IconAlignment.end,
-        icon: const Icon(AppIcons.forward, size: 16),
+        icon: const DshIcon(AppIcons.forward, size: 16),
         onPressed: onOpen,
         label: Text(appL10n.pluginsTurnOn),
       ),

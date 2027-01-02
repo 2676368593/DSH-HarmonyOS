@@ -30,6 +30,7 @@ import '../../theme/theme.dart';
 import '../agent_sign_in_page.dart' show AgentRowSpinner;
 import 'channel_bits.dart';
 import 'channel_draft.dart';
+import '../../theme/dsh_icon.dart';
 
 class ChannelModelsSection extends ConsumerStatefulWidget {
   const ChannelModelsSection({
@@ -239,7 +240,7 @@ class _ChannelModelsSectionState extends ConsumerState<ChannelModelsSection> {
                   hintText: l10n.channelModelTypeHint,
                   suffixIcon: IconButton(
                     tooltip: l10n.channelModelAdd,
-                    icon: const Icon(AppIcons.add, size: 20),
+                    icon: const DshIcon(AppIcons.add, size: 20),
                     onPressed: enabled ? _addTyped : null,
                   ),
                 ),
@@ -313,7 +314,7 @@ class _ChannelModelsSectionState extends ConsumerState<ChannelModelsSection> {
             else if (icon != null)
               Padding(
                 padding: const EdgeInsets.only(top: 1),
-                child: Icon(icon, size: 18, color: color),
+                child: DshIcon(icon, size: 18, color: color),
               ),
             Expanded(
               key: const ValueKey('channel-probe-line'),

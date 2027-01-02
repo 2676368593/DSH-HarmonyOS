@@ -35,6 +35,7 @@ import 'workshop_installed_sheet.dart';
 import 'workshop_item_sheet.dart';
 import 'workshop_text.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 final _installedWorkshopShareItemsProvider = FutureProvider.autoDispose<List<SharedWorkshopItem>>(
   loadInstalledWorkshopShareItems,
@@ -389,8 +390,8 @@ class WorkshopInstalledTile extends StatelessWidget {
             decoration: ShapeDecoration(color: scheme.primary, shape: const CircleBorder()),
           ),
         ),
-        _Mark.attention => Icon(AppIcons.warning, size: 18, color: colors.warning),
-        _Mark.failed => Icon(AppIcons.warning, size: 18, color: colors.danger),
+        _Mark.attention => DshIcon(AppIcons.warning, size: 18, color: colors.warning),
+        _Mark.failed => DshIcon(AppIcons.warning, size: 18, color: colors.danger),
         _Mark.removing => const SizedBox.square(
           dimension: 16,
           child: CircularProgressIndicator(strokeWidth: 1.8, strokeCap: StrokeCap.round),

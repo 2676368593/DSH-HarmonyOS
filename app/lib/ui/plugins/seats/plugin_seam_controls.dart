@@ -14,6 +14,7 @@ import '../../../ui_config/ui_config.dart';
 import '../../common/list_page_row.dart';
 import '../../theme/app_icons.dart';
 import 'plugin_seat_page.dart';
+import '../../common/jelly_switch.dart';
 
 class PluginSeamControls extends ConsumerStatefulWidget {
   const PluginSeamControls({super.key, required this.package});
@@ -103,7 +104,7 @@ class _PluginSeamControlsState extends ConsumerState<PluginSeamControls> {
                 subtitleMaxLines: 2,
                 badge: FromUiJsonBadge(setting),
                 onTap: canToggle ? () => unawaited(_setOverlay(host, !enabled)) : null,
-                trailing: Switch(
+                trailing: JellySwitch(
                   key: const ValueKey('plugin-overlay-switch'),
                   value: enabled,
                   onChanged: feelToggle(canToggle ? (value) => unawaited(_setOverlay(host, value)) : null),

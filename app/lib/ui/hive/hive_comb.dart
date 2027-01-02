@@ -6,6 +6,7 @@ import '../theme/theme.dart';
 import 'hive_bits.dart';
 import 'hive_layout.dart' show hiveHexagon;
 import 'hive_tint.dart';
+import '../theme/dsh_icon.dart';
 
 /// A cell of the map in small, for a line of text: who it is, and by the honey in it how far
 /// it is; one that waits for the person has their colour at its foot, as on the map.
@@ -27,7 +28,7 @@ class HiveComb extends StatelessWidget {
       level = total == 0 ? 0 : done / total,
       mark = total > 0 && done == total
           ? Builder(
-              builder: (context) => Icon(AppIcons.done, size: size * 0.5, color: HiveTint.of(context).honeyInk),
+              builder: (context) => DshIcon(AppIcons.done, size: size * 0.5, color: HiveTint.of(context).honeyInk),
             )
           : const SizedBox.shrink();
 

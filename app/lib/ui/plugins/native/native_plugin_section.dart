@@ -19,6 +19,7 @@ import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
 import '../canvas/canvas_view.dart' show NativeCanvasEntryCard;
 import 'native_panel.dart';
+import '../../common/jelly_switch.dart';
 
 /// `3.2 KB`, `860 B`.
 String nativeBytes(int bytes) =>
@@ -168,7 +169,7 @@ class NativePluginSection extends ConsumerWidget {
                       icon: _surfaceIcon(surface),
                       title: surface.label,
                       onTap: () => set(!on),
-                      trailing: Switch.adaptive(value: on, onChanged: feelToggle(set)),
+                      trailing: JellySwitch(value: on, onChanged: feelToggle(set)),
                     ),
                   );
                 },
@@ -194,7 +195,7 @@ class NativePluginSection extends ConsumerWidget {
                         icon: pinned ? AppIcons.pinActive : AppIcons.pin,
                         title: _pinLabel(l10n, surface),
                         onTap: () => togglePin(!pinned),
-                        trailing: Switch.adaptive(value: pinned, onChanged: feelToggle(togglePin)),
+                        trailing: JellySwitch(value: pinned, onChanged: feelToggle(togglePin)),
                       ),
                     );
                   },
@@ -215,7 +216,7 @@ class NativePluginSection extends ConsumerWidget {
                     subtitle: l10n.plugslotsBeforeSendSubtitle,
                     subtitleMaxLines: 2,
                     onTap: () => set(!allowed),
-                    trailing: Switch.adaptive(value: allowed, onChanged: feelToggle(set)),
+                    trailing: JellySwitch(value: allowed, onChanged: feelToggle(set)),
                   ),
                 );
               },
@@ -237,7 +238,7 @@ class NativePluginSection extends ConsumerWidget {
                     title: l10n.plugslotsVoiceSwitch,
                     subtitle: cannot ? l10n.harmonyPluginVoiceUnavailable : null,
                     onTap: cannot ? null : () => set(!on),
-                    trailing: Switch.adaptive(value: on && !cannot, onChanged: feelToggle(cannot ? null : set)),
+                    trailing: JellySwitch(value: on && !cannot, onChanged: feelToggle(cannot ? null : set)),
                   ),
                 );
               },

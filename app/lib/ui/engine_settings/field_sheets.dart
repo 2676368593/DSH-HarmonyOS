@@ -24,6 +24,8 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'field_row.dart';
 import 'schema_fields.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// Content of a field sheet: title bar, body, the action row; lifted above
 /// the keyboard.
@@ -520,7 +522,7 @@ class StepKey extends StatelessWidget {
             ),
             child: SizedBox.square(
               dimension: NumberFieldSheet.keySize,
-              child: Icon(icon, size: 22, color: enabled ? scheme.onSurface : scheme.onSurface.withValues(alpha: 0.3)),
+              child: DshIcon(icon, size: 22, color: enabled ? scheme.onSurface : scheme.onSurface.withValues(alpha: 0.3)),
             ),
           ),
         ),
@@ -784,7 +786,7 @@ class _TextFieldSheetState extends State<TextFieldSheet> with _AcknowledgedSheet
                 ? IconButton(
                     onPressed: _busy ? null : () => unawaited(_pickDate()),
                     tooltip: widget.title,
-                    icon: const Icon(AppIcons.calendar),
+                    icon: const DshIcon(AppIcons.calendar),
                   )
                 : colorRole
                 ? Center(
@@ -871,7 +873,7 @@ class ChoiceOptionRow extends StatelessWidget {
         onTap: onTap,
         chevron: false,
         trailing: selected
-            ? Icon(AppIcons.selected, size: 22, color: scheme.primary)
+            ? DshIcon(AppIcons.selected, size: 22, color: scheme.primary)
             : const SizedBox.square(dimension: 22),
       ),
     );
@@ -1001,12 +1003,12 @@ class _SecretFieldSheetState extends State<SecretFieldSheet> with FieldPaste<Sec
               children: [
                 IconButton(
                   tooltip: l10n.commonPaste,
-                  icon: const Icon(AppIcons.paste, size: 20),
+                  icon: const DshIcon(AppIcons.paste, size: 20),
                   onPressed: widget.writable && !_busy ? () => unawaited(_paste()) : null,
                 ),
                 IconButton(
                   tooltip: _obscure ? l10n.engineFieldShow : l10n.commonHide,
-                  icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                  icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                   onPressed: () => setState(() => _obscure = !_obscure),
                 ),
               ],
@@ -1177,7 +1179,7 @@ class _ListFieldSheetState extends ConsumerState<ListFieldSheet> {
               hintText: widget.placeholder ?? l10n.engineFieldAddItem(widget.itemLabel ?? l10n.engineFieldItem),
               suffixIcon: IconButton(
                 tooltip: l10n.commonAdd,
-                icon: Icon(AppIcons.addEntry, color: colors.textTertiary),
+                icon: DshIcon(AppIcons.addEntry, color: colors.textTertiary),
                 onPressed: () => unawaited(_add(items)),
               ),
             ),
@@ -1205,7 +1207,7 @@ class RemoveKey extends StatelessWidget {
       padding: EdgeInsets.zero,
       visualDensity: VisualDensity.compact,
       color: DshColors.of(context).textTertiary,
-      icon: const Icon(AppIcons.close, size: 20),
+      icon: const DshIcon(AppIcons.close, size: 20),
       onPressed: onPressed,
     ),
   );
@@ -1329,7 +1331,7 @@ class _DictFieldSheetState extends ConsumerState<DictFieldSheet> {
             const SizedBox(width: 4),
             IconButton(
               tooltip: l10n.commonAdd,
-              icon: Icon(AppIcons.addEntry, color: DshColors.of(context).textTertiary),
+              icon: DshIcon(AppIcons.addEntry, color: DshColors.of(context).textTertiary),
               onPressed: () => unawaited(_add(entries)),
             ),
           ],
@@ -1547,7 +1549,7 @@ class _ObjectItemPageState extends State<_ObjectItemPage> {
           padding: EdgeInsets.zero,
           child: EngineFieldRow(
             title: label,
-            trailing: Switch.adaptive(
+            trailing: JellySwitch(
               value: _draft[key] == true || (_draft[key] == null && node.effective.meta.defaultValue == true),
               onChanged: feelToggle((v) => setState(() => _draft = {..._draft, key: v})),
             ),

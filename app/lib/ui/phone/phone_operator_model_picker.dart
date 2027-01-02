@@ -13,6 +13,7 @@ import '../onboarding/api_key_page.dart';
 import '../providers/providers_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 final _localModels = FutureProvider.autoDispose<List<ModelInfo>>(listPhoneOperatorModels);
 
@@ -45,7 +46,7 @@ class PhoneOperatorModelPicker extends ConsumerWidget {
               title: title,
               subtitle: subtitle ?? model?.provider,
               chevron: false,
-              trailing: selected ? const Icon(AppIcons.selected) : null,
+              trailing: selected ? const DshIcon(AppIcons.selected) : null,
               onTap: () => Navigator.pop(sheet, (model: model)),
             );
           }

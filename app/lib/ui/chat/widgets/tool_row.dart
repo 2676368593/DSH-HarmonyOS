@@ -31,6 +31,7 @@ import 'question_reply_card.dart';
 import 'stream_motion.dart';
 import 'stream_row.dart';
 import 'tool_images.dart';
+import '../../theme/dsh_icon.dart';
 
 const _kDetailMaxHeight = 280.0;
 
@@ -305,7 +306,7 @@ class _ToolHeader extends StatelessWidget {
                       child: _StatusTrail(key: ValueKey(trail.kind), trail: trail),
                     ),
             ),
-            if (opens) ...[const SizedBox(width: 4), Icon(AppIcons.disclosure, size: 16, color: dsh.textTertiary)],
+            if (opens) ...[const SizedBox(width: 4), DshIcon(AppIcons.disclosure, size: 16, color: dsh.textTertiary)],
           ],
         ),
       ),
@@ -325,7 +326,7 @@ class _LockGlyph extends StatelessWidget {
       dimension: size,
       child: DecoratedBox(
         decoration: ShapeDecoration(color: bg, shape: Squircle.border(size * 0.32)),
-        child: Icon(AppIcons.lock, size: size * 0.6, color: fg),
+        child: DshIcon(AppIcons.lock, size: size * 0.6, color: fg),
       ),
     );
   }
@@ -437,7 +438,7 @@ class _StatusTrail extends StatelessWidget {
         return Text(l10n.commonWaitingApproval, style: label?.copyWith(color: dsh.warning));
       case ToolStatus.failed:
         if (trail.kind == 'empty') return const SizedBox.shrink();
-        return Icon(AppIcons.failed, size: 16, color: dsh.danger);
+        return DshIcon(AppIcons.failed, size: 16, color: dsh.danger);
       case ToolStatus.denied:
         return Text(l10n.commonDeclined, style: label?.copyWith(color: dsh.warning));
       case ToolStatus.cancelled:
@@ -648,7 +649,7 @@ class ToolDetail extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 1),
-                    child: Icon(AppIcons.warning, size: 14, color: dsh.warning),
+                    child: DshIcon(AppIcons.warning, size: 14, color: dsh.warning),
                   ),
                   const SizedBox(width: 7),
                   Expanded(
@@ -822,7 +823,7 @@ class _ToolGroupState extends State<ToolGroup> {
                   ),
                   if (failed > 0) ...[
                     const SizedBox(width: 8),
-                    Icon(AppIcons.failed, size: 14, color: dsh.danger),
+                    DshIcon(AppIcons.failed, size: 14, color: dsh.danger),
                     Text('$failed', style: AppType.tabular(AppType.monoLabel(color: dsh.danger))),
                   ],
                 ],

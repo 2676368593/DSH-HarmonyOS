@@ -22,6 +22,8 @@ import '../theme/theme.dart';
 import 'field_row.dart';
 import 'namespace_copy.dart';
 import 'schema_form.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// One allowed route (`{provider, model}`).
 typedef ModelRoute = ({String provider, String model});
@@ -187,7 +189,7 @@ class _SubagentSettingsPageState extends ConsumerState<SubagentSettingsPage> {
         badge: layer == FieldLayer.user && canWrite ? modifiedBadge : null,
         enabled: canWrite && !saving,
         onTap: change == null ? null : () => change(!on),
-        trailing: Switch.adaptive(value: on, onChanged: change),
+        trailing: JellySwitch(value: on, onChanged: change),
       ),
     );
     final sections = <SchemaFormSection>[
@@ -248,8 +250,8 @@ class _SubagentSettingsPageState extends ConsumerState<SubagentSettingsPage> {
                   chevron: false,
                   onTap: canWrite && !saving ? () => _pick(settings, m.route) : null,
                   trailing: allowed.contains(m.route)
-                      ? Icon(AppIcons.radioOn, size: 22, color: scheme.primary)
-                      : Icon(AppIcons.radioOff, size: 22, color: colors.textTertiary),
+                      ? DshIcon(AppIcons.radioOn, size: 22, color: scheme.primary)
+                      : DshIcon(AppIcons.radioOff, size: 22, color: colors.textTertiary),
                 ),
               ),
           ],

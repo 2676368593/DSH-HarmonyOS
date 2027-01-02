@@ -19,6 +19,7 @@ import '../plugins/plugin_widgets.dart' show PluginAvatar;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'workshop_text.dart';
+import '../theme/dsh_icon.dart';
 
 /// The item's square, app-store style, for when there is no picture: the
 /// title's first letter on a tint the item keeps.
@@ -259,7 +260,7 @@ class WorkshopNote extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 2),
-            child: Icon(tone == WorkshopNoteTone.quiet ? AppIcons.info : AppIcons.warning, size: 16, color: color),
+            child: DshIcon(tone == WorkshopNoteTone.quiet ? AppIcons.info : AppIcons.warning, size: 16, color: color),
           ),
           const SizedBox(width: 8),
           Expanded(

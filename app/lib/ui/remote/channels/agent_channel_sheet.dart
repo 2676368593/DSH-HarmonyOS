@@ -27,6 +27,7 @@ import '../../theme/app_icons.dart';
 import '../agent_sign_in_page.dart' show AgentRowSpinner;
 import '../model_channels_page.dart';
 import 'channel_agent_view.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Opens the quick switch for [backendId], read fresh from the Host.
 Future<void> showAgentChannelSheet(BuildContext context, WidgetRef ref, String backendId) {
@@ -93,7 +94,7 @@ class _AgentChannelSheet extends ConsumerWidget {
                   children: [
                     Text(l10n.channelManage),
                     const SizedBox(width: 2),
-                    const Icon(AppIcons.disclosure, size: 14),
+                    const DshIcon(AppIcons.disclosure, size: 14),
                   ],
                 ),
               ),

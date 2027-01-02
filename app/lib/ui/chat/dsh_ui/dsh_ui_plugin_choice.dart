@@ -13,6 +13,7 @@ import '../../theme/theme.dart';
 import 'dsh_ui_plugin_controls.dart' show DshUiControlChoices;
 import 'dsh_ui_plugin_row.dart';
 import 'dsh_ui_plugin_tones.dart';
+import '../../theme/dsh_icon.dart';
 
 /// One option shown by a selection control.
 class DshUiChoice {
@@ -261,7 +262,7 @@ class DshUiChips extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (choice.selected) ...[
-                              Icon(AppIcons.selected, size: 16, color: tones.onTint),
+                              DshIcon(AppIcons.selected, size: 16, color: tones.onTint),
                               const SizedBox(width: 6),
                             ],
                             Flexible(
@@ -455,7 +456,7 @@ class DshUiRatingStars extends StatelessWidget {
                             Positioned.fill(
                               child: Center(
                                 child: ExcludeSemantics(
-                                  child: Icon(
+                                  child: DshIcon(
                                     i <= value ? AppIcons.favoriteActive : AppIcons.favorite,
                                     size: glyph,
                                     color: onChanged == null

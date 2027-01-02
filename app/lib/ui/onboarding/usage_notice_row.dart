@@ -14,6 +14,7 @@ import '../../state/android_features.dart';
 import '../../usage/usage_stats.dart';
 import '../settings/settings_widgets.dart';
 import '../theme/theme.dart';
+import '../common/jelly_switch.dart';
 
 /// ```
 ///     发送匿名使用统计              ◉
@@ -75,7 +76,7 @@ class _UsageNoticeRowState extends ConsumerState<UsageNoticeRow> {
               const SizedBox(width: 12),
               SwitchTheme(
                 data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                child: Switch.adaptive(
+                child: JellySwitch(
                   key: const ValueKey('usage-notice-switch'),
                   value: enabled,
                   onChanged: feelToggle(_set),

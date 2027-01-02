@@ -19,6 +19,7 @@ import '../../chat/widgets/stream_row.dart';
 import '../../common/expand_reveal.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 export '../../chat/dsh_ui/dsh_ui_bind.dart' show pluginBindingText, resolvePluginBinding, resolvePluginBindings;
 export '../../chat/dsh_ui/dsh_ui_blocks.dart' show PluginImages;
@@ -185,7 +186,7 @@ class PluginViewError extends StatelessWidget {
       height: height,
       child: Row(
         children: [
-          Icon(AppIcons.info, size: 16, color: dsh.textTertiary),
+          DshIcon(AppIcons.info, size: 16, color: dsh.textTertiary),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -289,7 +290,7 @@ class PluginMark extends StatelessWidget {
     if (glyph != null) {
       return SizedBox.square(
         dimension: size,
-        child: Icon(glyph, size: 16, color: dsh.textTertiary),
+        child: DshIcon(glyph, size: 16, color: dsh.textTertiary),
       );
     }
     final initial = name.trim().isEmpty ? '·' : name.trim().characters.first.toUpperCase();

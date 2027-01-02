@@ -12,6 +12,8 @@ import '../../common/capsule_chip.dart';
 import '../../common/expand_reveal.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 String studioText(String zh, String en) => AppLocale.usesEnglishFallback ? en : zh;
 
@@ -69,7 +71,7 @@ class StudioGroup extends StatelessWidget {
                 turns: open ? 0.5 : 0,
                 duration: AppMotion.of(context, AppMotion.collapse),
                 curve: AppMotion.collapseCurve,
-                child: const Icon(AppIcons.expand, size: 14),
+                child: const DshIcon(AppIcons.expand, size: 14),
               ),
               label: Text(open ? studioText('收起', 'Show less') : studioText('更多选项', 'More options')),
             ),
@@ -254,7 +256,7 @@ class StudioSwitch extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium)),
-          Switch.adaptive(
+          JellySwitch(
             value: value,
             onChanged: feelToggle(onChanged),
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -580,7 +582,7 @@ class StudioAssetRow extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             OutlinedButton.icon(
-              icon: Icon(icon, size: 16),
+              icon: DshIcon(icon, size: 16),
               label: Text(fileName == null ? pickLabel : '$title · $fileName'),
               onPressed: onPick,
             ),

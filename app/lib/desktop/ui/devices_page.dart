@@ -39,6 +39,7 @@ import 'pair_card.dart';
 import 'relay_card.dart';
 import 'remote_account_card.dart';
 import 'ssh_hosts_card.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 class DevicesPage extends ConsumerWidget {
   const DevicesPage({super.key});
@@ -256,7 +257,7 @@ class _ComputerNameState extends ConsumerState<_ComputerName> {
               spacing: 6,
               children: [
                 Text(widget.name, style: style),
-                Icon(AppIcons.rename, size: 13, color: DshColors.of(context).textTertiary),
+                DshIcon(AppIcons.rename, size: 13, color: DshColors.of(context).textTertiary),
               ],
             ),
           ),
@@ -402,7 +403,7 @@ class _FirewallNoticeState extends ConsumerState<_FirewallNotice> {
                 ),
                 child: SizedBox.square(
                   dimension: 34,
-                  child: Icon(blocked ? AppIcons.securityWarning : AppIcons.permissions, size: 18, color: iconColor),
+                  child: DshIcon(blocked ? AppIcons.securityWarning : AppIcons.permissions, size: 18, color: iconColor),
                 ),
               );
               if (constraints.maxWidth >= 560) {
@@ -492,7 +493,7 @@ class _PairPane extends ConsumerWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 1.5),
-                    child: Icon(scopeIcon, size: 13.5, color: scopeColor),
+                    child: DshIcon(scopeIcon, size: 13.5, color: scopeColor),
                   ),
                   const SizedBox(width: 7),
                   Expanded(
@@ -741,9 +742,9 @@ class _NoDevices extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 10,
                 children: [
-                  Icon(AppIcons.thisPhone, size: 26, color: colors.textTertiary),
-                  Icon(AppIcons.pathLan, size: 16, color: colors.textTertiary.withValues(alpha: 0.6)),
-                  Icon(AppIcons.computer, size: 28, color: colors.textTertiary),
+                  DshIcon(AppIcons.thisPhone, size: 26, color: colors.textTertiary),
+                  DshIcon(AppIcons.pathLan, size: 16, color: colors.textTertiary.withValues(alpha: 0.6)),
+                  DshIcon(AppIcons.computer, size: 28, color: colors.textTertiary),
                 ],
               ),
               const SizedBox(height: 16),
@@ -791,7 +792,7 @@ class _DeviceActionButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 7,
             children: [
-              Icon(icon, size: 16, color: scheme.primary),
+              DshIcon(icon, size: 16, color: scheme.primary),
               Text(
                 label,
                 style: theme.textTheme.labelLarge?.copyWith(color: scheme.primary, fontWeight: FontWeight.w500),
@@ -916,7 +917,7 @@ class _DeviceRowState extends ConsumerState<_DeviceRow> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          DshIcon(
                             switch (path) {
                               GatewayPath.lan => AppIcons.pathLan,
                               GatewayPath.p2p => AppIcons.pathDirect,
@@ -1045,7 +1046,7 @@ class _RemoveDeviceKeyState extends State<_RemoveDeviceKey> {
                           )
                         : null,
                   ),
-                  child: Icon(AppIcons.remove, size: 17, color: iconColor),
+                  child: DshIcon(AppIcons.remove, size: 17, color: iconColor),
                 ),
               ),
             ),
@@ -1071,7 +1072,7 @@ class _DeviceGlyph extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           Center(
-            child: Icon(
+            child: DshIcon(
               device.computer ? AppIcons.computer : AppIcons.thisPhone,
               size: 20,
               color: device.online ? scheme.onSurface : scheme.onSurfaceVariant,

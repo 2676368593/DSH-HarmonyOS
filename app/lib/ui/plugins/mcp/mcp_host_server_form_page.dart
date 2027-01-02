@@ -31,6 +31,7 @@ import '../connector_accounts.dart';
 import '../connectors_page.dart' show mcpServersProvider;
 import 'mcp_advanced_fields.dart';
 import 'mcp_probe.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Opens [existing]'s page, or an empty one to add a server; true when it
 /// saved or deleted.
@@ -457,7 +458,7 @@ class _McpHostServerFormPageState extends ConsumerState<McpHostServerFormPage> {
                         mode: LaunchMode.externalApplication,
                       ).catchError((_) => false),
                     ),
-                    icon: const Icon(AppIcons.openExternal, size: 18),
+                    icon: const DshIcon(AppIcons.openExternal, size: 18),
                     label: Text(l10n.mcpOpenAuthorization),
                   ),
                 ),
@@ -474,7 +475,7 @@ class _McpHostServerFormPageState extends ConsumerState<McpHostServerFormPage> {
                           Expanded(
                             child: OutlinedButton.icon(
                               onPressed: idle ? () => probeMcpServer(context, client, existing.name) : null,
-                              icon: const Icon(AppIcons.testConnection, size: 18),
+                              icon: const DshIcon(AppIcons.testConnection, size: 18),
                               label: Text(l10n.connectorsProbe),
                             ),
                           ),
@@ -518,7 +519,7 @@ class _McpHostServerFormPageState extends ConsumerState<McpHostServerFormPage> {
                 child: TextButton.icon(
                   style: TextButton.styleFrom(foregroundColor: colors.danger),
                   onPressed: busy || !writable ? null : _delete,
-                  icon: const Icon(AppIcons.delete, size: 19),
+                  icon: const DshIcon(AppIcons.delete, size: 19),
                   label: Text(l10n.mcpDelete),
                 ),
               ),

@@ -25,6 +25,7 @@ import 'dsh_ui_model.dart';
 import 'dsh_ui_scope.dart';
 import 'dsh_ui_style.dart';
 import 'dsh_ui_widgets.dart' show DshUiCard, dshUiCardMemoryKey;
+import '../../theme/dsh_icon.dart';
 
 /// How long before its end the card on screen takes 时间到 back from the
 /// system alarm: well over the time the withdrawal takes to arrive.
@@ -825,7 +826,7 @@ class _MainAction extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: colors.onPrimary),
+            DshIcon(icon, size: 16, color: colors.onPrimary),
             const SizedBox(width: 8),
             Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: colors.onPrimary)),
           ],
@@ -855,7 +856,7 @@ class _RoundAction extends StatelessWidget {
         width: 44,
         height: 44,
         decoration: ShapeDecoration(color: context.dshUiWell, shape: const CircleBorder()),
-        child: Icon(icon, size: 18, color: on ? colors.onSurface : colors.onSurface.withValues(alpha: 0.28)),
+        child: DshIcon(icon, size: 18, color: on ? colors.onSurface : colors.onSurface.withValues(alpha: 0.28)),
       ),
     );
   }

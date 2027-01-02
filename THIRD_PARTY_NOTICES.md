@@ -1152,9 +1152,9 @@ this SDK binary. This notice does not replace Google's SDK terms.
 ## 夏夏的AI灵感 · 液态玻璃开关（26-switch-glass）
 
 - 项目：夏夏的AI灵感 · 动效源码库，第 26 期《一颗开关的 10 种性格》04 液态玻璃开关
-- 源码：`C:\Users\Administrator\.dsh\xiaxia-motion-library\source\26-switch-glass.js`
-  （基于 HTML5 Canvas 2D 原实现；DSHOS 将 `drawSw_glass()` 的数学移植为 Flutter 的
-  `shaders/fx/liquid_glass_switch.frag`，见 `app/lib/ui/common/liquid_glass_switch.dart`）
+- 参考来源：夏夏的AI灵感 · 动效源码库，id `26-switch-glass`（基于 HTML5 Canvas 2D 原实现；
+  DSHOS 早期版本曾将 `drawSw_glass()` 的数学移植为 `shaders/fx/liquid_glass_switch.frag`；
+  1.1.0 起开关改为自绘半透明果冻玻璃 `app/lib/ui/common/jelly_switch.dart`，不再引用该 shader）
 - 许可：MIT，Copyright (c) 2026 夏夏的AI灵感
 - 保留：`app/shaders/fx/liquid_glass_switch.frag` 与 `liquid_glass_switch.dart` 文件头、本通知
 

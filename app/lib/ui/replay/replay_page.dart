@@ -39,6 +39,7 @@ import 'continue_chat.dart';
 import 'replay_frame.dart';
 import 'replay_list.dart';
 import 'replay_scope.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens the replay of [conversation] over the current page. [preview]: the
 /// sharer looking before sending (no 「接着聊」).
@@ -534,7 +535,7 @@ class ReplayHeader extends StatelessWidget {
                                     ? l10n.viewReplayRestart
                                     : l10n.viewReplayPlay,
                                 onTap: onToggle,
-                                child: Icon(
+                                child: DshIcon(
                                   playing
                                       ? AppIcons.mediaPause
                                       : ended

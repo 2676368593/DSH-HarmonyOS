@@ -25,6 +25,7 @@ import '../../ui/theme/app_icons.dart';
 import '../../ui/theme/theme.dart';
 import '../this_computer.dart';
 import 'desktop_bits.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 /// The present; tests set it.
 DateTime Function() pairClock = DateTime.now;
@@ -160,7 +161,7 @@ class _PairCardState extends ConsumerState<PairCard> {
     final Widget plate = arrived != null
         ? _Arrived(key: ValueKey(arrived.id), device: arrived, size: widget.size)
         : expiredCleared
-        ? _Plate(key: const ValueKey('expired'), size: widget.size, child: const Icon(AppIcons.expired))
+        ? _Plate(key: const ValueKey('expired'), size: widget.size, child: const DshIcon(AppIcons.expired))
         : !ready || pairing == null
         ? _Waiting(key: const ValueKey('waiting'), size: widget.size)
         : _Code(key: ValueKey(pairing.link), link: pairing.link, size: widget.size, faded: !live);
@@ -293,7 +294,7 @@ class _Arrived extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(shape: BoxShape.circle, color: desktopWell(context)),
-            child: Icon(device.computer ? AppIcons.computer : AppIcons.thisPhone, size: 26),
+            child: DshIcon(device.computer ? AppIcons.computer : AppIcons.thisPhone, size: 26),
           ),
           const SizedBox(height: 14),
           Padding(
@@ -415,7 +416,7 @@ class _LinkFieldState extends State<_LinkField> {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 4,
                       children: [
-                        Icon(AppIcons.done, size: 14, color: colors.success),
+                        DshIcon(AppIcons.done, size: 14, color: colors.success),
                         Text(
                           l10n.commonCopied,
                           style: theme.textTheme.labelSmall?.copyWith(

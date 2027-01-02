@@ -22,6 +22,7 @@ import '../workspace/text_prompt.dart';
 import 'tavern_group_new_page.dart';
 import 'tavern_stepper.dart';
 import 'tavern_widgets.dart' show kTavernSheetMargin;
+import '../theme/dsh_icon.dart';
 
 /// A group as the engine has it now; null once it is not one.
 final tavernGroupProvider = StreamProvider.autoDispose.family<TavernGroupChat?, String>(
@@ -301,7 +302,7 @@ class TavernGroupPage extends ConsumerWidget {
                 key: const ValueKey('tavern-group-add'),
                 title: l10n.tavernGroupAdd,
                 // Ends where the members' chevrons do.
-                trailing: Icon(AppIcons.add, size: 20, color: DshColors.of(context).textTertiary),
+                trailing: DshIcon(AppIcons.add, size: 20, color: DshColors.of(context).textTertiary),
                 onTap: () => unawaited(_add(context, ref, group)),
               ),
             ],

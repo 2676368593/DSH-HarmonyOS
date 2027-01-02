@@ -20,6 +20,7 @@ import '../../terminal/terminal_palette.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'native_taps.dart' show NativeComposerHost, nativeControlKey, nativeWorkOfProvider, runNativeAction;
+import '../../theme/dsh_icon.dart';
 
 /// Characters never permitted inside a plugin terminal command (forbids NUL,
 /// TAB, ESC, Ctrl-C/D, embedded CR/LF, C0/C1 control characters including
@@ -223,7 +224,7 @@ class _TerminalToolbarChip extends ConsumerWidget {
                     child: CircularProgressIndicator(strokeWidth: 1.6, color: palette.accent),
                   )
                 else
-                  Icon(action.icon ?? AppIcons.plugin, size: 14, color: palette.accent),
+                  DshIcon(action.icon ?? AppIcons.plugin, size: 14, color: palette.accent),
                 const SizedBox(width: 5),
                 Text(action.label, maxLines: 1, softWrap: false, style: style),
               ],

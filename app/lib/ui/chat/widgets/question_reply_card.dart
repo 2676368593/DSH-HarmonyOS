@@ -5,6 +5,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../secret_mask.dart';
 import '../tool_view.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Readable answers from the saved tool result; no optimistic user message.
 class QuestionReplyCard extends StatelessWidget {
@@ -28,7 +29,7 @@ class QuestionReplyCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(AppIcons.selected, size: 16, color: colors.primary),
+                  DshIcon(AppIcons.selected, size: 16, color: colors.primary),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(

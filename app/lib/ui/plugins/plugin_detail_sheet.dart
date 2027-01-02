@@ -36,6 +36,8 @@ import 'plugin_load_status.dart';
 import 'plugin_widgets.dart';
 import 'seats/plugin_seam_controls.dart';
 import 'seats/plugin_web_places.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// Market entry detail and the install confirmation: what it is, where it
 /// comes from, the trust warning, live progress and the one primary action.
@@ -370,7 +372,7 @@ class MarketPluginSheet extends ConsumerWidget {
     if (!host.canInstall) {
       return FilledButton.icon(
         style: FilledButton.styleFrom(minimumSize: size),
-        icon: const Icon(AppIcons.command, size: 18),
+        icon: const DshIcon(AppIcons.command, size: 18),
         label: Text(l10n.hubPluginInstallCommand),
         onPressed: () => unawaited(
           showPluginCommandSheet(
@@ -545,7 +547,7 @@ class BundleSheet extends ConsumerWidget {
                         icon: AppIcons.power,
                         title: l10n.commonEnable,
                         onTap: () => unawaited(togglePluginBundle(context, bundle, !bundle.enabled)),
-                        trailing: Switch.adaptive(
+                        trailing: JellySwitch(
                           value: bundle.enabled,
                           onChanged: feelToggle((v) => unawaited(togglePluginBundle(context, bundle, v))),
                         ),
@@ -707,7 +709,7 @@ class BundleSheet extends ConsumerWidget {
       if (!host.canInstall) {
         return FilledButton.icon(
           style: FilledButton.styleFrom(minimumSize: size),
-          icon: const Icon(AppIcons.command, size: 18),
+          icon: const DshIcon(AppIcons.command, size: 18),
           label: Text(l10n.hubPluginInstallCommand),
           onPressed: () => unawaited(
             showPluginCommandSheet(
@@ -747,7 +749,7 @@ class BundleSheet extends ConsumerWidget {
     if (!host.canInstall) {
       return OutlinedButton.icon(
         style: OutlinedButton.styleFrom(minimumSize: size),
-        icon: const Icon(AppIcons.command, size: 18),
+        icon: const DshIcon(AppIcons.command, size: 18),
         label: Text(l10n.hubPluginRemoveCommand),
         onPressed: () => unawaited(
           showPluginCommandSheet(
@@ -765,7 +767,7 @@ class BundleSheet extends ConsumerWidget {
         foregroundColor: colors.danger,
         side: BorderSide(color: colors.danger.withValues(alpha: 0.5)),
       ),
-      icon: const Icon(AppIcons.delete, size: 18),
+      icon: const DshIcon(AppIcons.delete, size: 18),
       label: Text(l10n.hubPluginUninstall),
       onPressed: () => unawaited(removePluginBundle(context, bundle, ownerRoute: ownerRoute)),
     );

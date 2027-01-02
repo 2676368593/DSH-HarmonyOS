@@ -15,6 +15,7 @@ import '../../ui/theme/theme.dart';
 import '../platform.dart' show desktopUsesMeta;
 import 'desktop_bits.dart';
 import 'window_controls.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 class DesktopTitleBar extends ConsumerWidget {
   const DesktopTitleBar({
@@ -125,7 +126,7 @@ class _SearchField extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Row(
               children: [
-                Icon(AppIcons.search, size: 15, color: colors.textTertiary),
+                DshIcon(AppIcons.search, size: 15, color: colors.textTertiary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

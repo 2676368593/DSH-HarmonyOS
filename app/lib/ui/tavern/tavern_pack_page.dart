@@ -22,6 +22,7 @@ import 'tavern_chat_files.dart' show tavernChatFileName;
 import 'tavern_pack_bindings_page.dart';
 import 'tavern_pack_widgets.dart';
 import 'tavern_widgets.dart' show kTavernSheetMargin, tavernCardSinkProvider;
+import '../theme/dsh_icon.dart';
 
 class TavernPackPage extends ConsumerStatefulWidget {
   const TavernPackPage({super.key, required this.packRef});
@@ -102,7 +103,7 @@ class _TavernPackPageState extends ConsumerState<TavernPackPage> {
                 tinted: false,
                 title: v.ref.packVersion,
                 value: v.removed ? Text(context.l10n.tavernPackWithdrawnLabel) : null,
-                trailing: v.ref.packVersion == _version ? const Icon(AppIcons.selected, size: 20) : null,
+                trailing: v.ref.packVersion == _version ? const DshIcon(AppIcons.selected, size: 20) : null,
                 chevron: false,
                 onTap: () {
                   Navigator.of(sheet).pop();

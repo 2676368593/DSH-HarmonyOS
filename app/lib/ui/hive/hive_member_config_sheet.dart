@@ -24,6 +24,7 @@ import '../chat/agent/agent_mode_sheet.dart' show agentModeSubtitle;
 import '../chat/agent/agent_model_sheet.dart' show agentShortModel;
 import '../chat/model_sheet.dart' show ModelCardEntry, ModelCardGrid, effortLabel, shortModelName;
 import '../common/app_sheet.dart';
+import '../common/jelly_switch.dart';
 import '../common/expand_reveal.dart';
 import '../common/fluid_bits.dart';
 import '../common/list_page_row.dart';
@@ -36,6 +37,7 @@ import '../workspace/directory_picker.dart';
 import 'hive_bits.dart';
 import 'hive_mode_badge.dart';
 import 'room_actions.dart' show confirmRemoveHiveSeat;
+import '../theme/dsh_icon.dart';
 
 /// Snapshot of a member's per-seat settings used in [NewRoomSheet] drafts and
 /// [showDraftHiveMemberSheet].
@@ -707,7 +709,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                         children: [
                           Padding(
                             padding: const EdgeInsets.only(top: 1),
-                            child: Icon(AppIcons.error, size: 15, color: dsh.danger),
+                            child: DshIcon(AppIcons.error, size: 15, color: dsh.danger),
                           ),
                           Expanded(
                             child: Text(
@@ -743,7 +745,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                     Row(
                                       spacing: 6,
                                       children: [
-                                        Icon(
+                                        DshIcon(
                                           device.mobile ? AppIcons.thisPhone : AppIcons.computer,
                                           size: 14,
                                           color: quiet?.color,
@@ -849,14 +851,14 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                                 _error = null;
                                               })
                                             : null,
-                                        icon: const Icon(AppIcons.clear),
+                                        icon: const DshIcon(AppIcons.clear),
                                       ),
                               ),
                             ),
                           ),
                         ),
                         if (_session != null || available != null)
-                          SwitchListTile.adaptive(
+                          JellySwitchListTile(
                             key: const ValueKey('hive-use-current-dsh'),
                             contentPadding: EdgeInsets.zero,
                             title: Text(l10n.hiveUseCurrentDsh),
@@ -918,7 +920,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                       onPressed: _busy != null
                                           ? null
                                           : () => setState(() => _customModelOpen = !_customModelOpen),
-                                      icon: Icon(
+                                      icon: DshIcon(
                                         showCustomModelField ? AppIcons.collapse : AppIcons.enterPath,
                                         size: 14,
                                       ),
@@ -959,7 +961,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                                         _error = null;
                                                       })
                                                     : null,
-                                                icon: const Icon(AppIcons.clear),
+                                                icon: const DshIcon(AppIcons.clear),
                                               ),
                                       ),
                                     ),
@@ -1001,7 +1003,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                     onChanged: (_) => setState(() => _error = null),
                                     style: AppType.monoSmall(color: scheme.onSurface),
                                     decoration: InputDecoration(
-                                      prefixIcon: Icon(AppIcons.folder, size: 17, color: scheme.onSurfaceVariant),
+                                      prefixIcon: DshIcon(AppIcons.folder, size: 17, color: scheme.onSurfaceVariant),
                                       prefixIconConstraints: const BoxConstraints(minWidth: 38, minHeight: 38),
                                       hintText: roomCwdHint,
                                       hintStyle: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
@@ -1022,7 +1024,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                                       _error = null;
                                                     })
                                                   : null,
-                                              icon: const Icon(AppIcons.clear),
+                                              icon: const DshIcon(AppIcons.clear),
                                             ),
                                     ),
                                   ),
@@ -1036,7 +1038,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                         HiveKey(
                                           key: const ValueKey('member-config-cwd-default'),
                                           label: l10n.roomMemberCwdFollowRoom,
-                                          leading: const Icon(AppIcons.home, size: 15),
+                                          leading: const DshIcon(AppIcons.home, size: 15),
                                           height: 32,
                                           onTap: () => setState(() {
                                             _cwdController.clear();
@@ -1047,7 +1049,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                         HiveKey(
                                           key: const ValueKey('member-config-cwd-browse'),
                                           label: l10n.roomMemberCwdBrowse,
-                                          leading: const Icon(AppIcons.folderOpen, size: 15),
+                                          leading: const DshIcon(AppIcons.folderOpen, size: 15),
                                           height: 32,
                                           onTap: () => unawaited(_browseDirectory()),
                                         ),
@@ -1055,7 +1057,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                         HiveKey(
                                           key: ValueKey('member-config-workspace-${workspace.workspaceId}'),
                                           label: workspaceTitle(workspace),
-                                          leading: const Icon(AppIcons.workspace, size: 15),
+                                          leading: const DshIcon(AppIcons.workspace, size: 15),
                                           on: _cwdController.text.trim() == workspace.path,
                                           height: 32,
                                           onTap: () => setState(() {
@@ -1073,7 +1075,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.only(top: 1.5),
-                                        child: Icon(
+                                        child: DshIcon(
                                           AppIcons.info,
                                           size: 14,
                                           color: _cwdChanged ? dsh.info : dsh.textTertiary,
@@ -1108,7 +1110,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                                         key: ValueKey('member-config-mode-${option.id}'),
                                         label: option.label,
                                         leading: agentModeIsBypass(option.id)
-                                            ? Icon(AppIcons.permissionRisky, size: 14, color: dsh.warning)
+                                            ? DshIcon(AppIcons.permissionRisky, size: 14, color: dsh.warning)
                                             : null,
                                         on: option.id == effectiveMode,
                                         height: 34,
@@ -1127,7 +1129,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                             children: [
                               ListPageRow(
                                 key: const ValueKey('member-config-reset'),
-                                leading: Icon(AppIcons.refresh, size: 18, color: scheme.onSurfaceVariant),
+                                leading: DshIcon(AppIcons.refresh, size: 18, color: scheme.onSurfaceVariant),
                                 title: l10n.roomSeatRebind,
                                 subtitle: l10n.roomSeatRebindAbout,
                                 subtitleMaxLines: 2,
@@ -1136,7 +1138,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                               ),
                               ListPageRow(
                                 key: const ValueKey('member-config-remove'),
-                                leading: Icon(AppIcons.removeMember, size: 18, color: scheme.error),
+                                leading: DshIcon(AppIcons.removeMember, size: 18, color: scheme.error),
                                 title: l10n.roomSeatRemove,
                                 danger: true,
                                 onTap: _busy == null ? () => unawaited(_removeSeat()) : null,
@@ -1150,7 +1152,7 @@ class _HiveMemberConfigSheetState extends ConsumerState<_HiveMemberConfigSheet> 
                             children: [
                               ListPageRow(
                                 key: const ValueKey('member-config-draft-remove'),
-                                leading: Icon(AppIcons.removeMember, size: 18, color: scheme.error),
+                                leading: DshIcon(AppIcons.removeMember, size: 18, color: scheme.error),
                                 title: l10n.roomMemberRemoveFromDraft,
                                 danger: true,
                                 chevron: false,

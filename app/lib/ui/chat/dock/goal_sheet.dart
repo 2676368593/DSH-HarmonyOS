@@ -15,6 +15,7 @@ import '../../settings/settings_widgets.dart' show SettingsTile;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'goal_bar.dart';
+import '../../theme/dsh_icon.dart';
 
 enum GoalAction { edit, pause, resume, clear }
 
@@ -68,7 +69,7 @@ class GoalSheet extends ConsumerWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Icon(look.icon, size: 16, color: look.iconColor),
+                      DshIcon(look.icon, size: 16, color: look.iconColor),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(

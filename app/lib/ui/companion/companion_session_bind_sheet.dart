@@ -17,6 +17,7 @@ import '../common/app_sheet.dart';
 import '../common/sheet_title_bar.dart';
 import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
 
 @immutable
 class CompanionBindCandidate {
@@ -298,7 +299,7 @@ class _CompanionSessionBindSheetState extends ConsumerState<CompanionSessionBind
                         if (candidate.current) l10n.companionBindSessionCurrent,
                       ].join(' · '),
                       chevron: !candidate.current,
-                      trailing: candidate.current ? const Icon(AppIcons.selected, size: 20) : null,
+                      trailing: candidate.current ? const DshIcon(AppIcons.selected, size: 20) : null,
                       onTap: candidate.current ? null : () => Navigator.of(context).pop(candidate),
                     ),
                 ],

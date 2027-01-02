@@ -10,6 +10,7 @@ import '../engine/engine_status.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'safe_mode_actions.dart';
+import '../theme/dsh_icon.dart';
 
 /// Persistent strip for the chat and session list while the local engine is in safe
 /// mode (not dismissible), or on its two-minute trial back in normal mode.
@@ -80,7 +81,7 @@ class SafeModeBanner extends ConsumerWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 1),
-                        child: Icon(safe ? AppIcons.safeMode : AppIcons.waiting, size: 20, color: foreground),
+                        child: DshIcon(safe ? AppIcons.safeMode : AppIcons.waiting, size: 20, color: foreground),
                       ),
                       const SizedBox(width: 10),
                       Expanded(

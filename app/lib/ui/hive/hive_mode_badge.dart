@@ -17,6 +17,7 @@ import '../common/risk_notice.dart';
 import '../common/sheet_title_bar.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Default permission mode id for [agentId] when no saved default exists.
 String hiveDefaultModeFor(String agentId) => agentId == 'codex' ? 'auto' : 'default';
@@ -102,7 +103,7 @@ class HiveModeBadge extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 4,
           children: [
-            if (!(usual && quiet)) Icon(icon, size: iconSize, color: fg),
+            if (!(usual && quiet)) DshIcon(icon, size: iconSize, color: fg),
             Text(
               label,
               maxLines: 1,
@@ -114,7 +115,7 @@ class HiveModeBadge extends StatelessWidget {
                 height: 1.1,
               ),
             ),
-            if (onTap != null) Icon(AppIcons.dropdown, size: compact ? 10 : 11, color: fg.withValues(alpha: 0.78)),
+            if (onTap != null) DshIcon(AppIcons.dropdown, size: compact ? 10 : 11, color: fg.withValues(alpha: 0.78)),
           ],
         ),
       ),
@@ -255,7 +256,7 @@ class _HiveSeatModeSheetState extends State<_HiveSeatModeSheet> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(top: 1),
-                          child: Icon(AppIcons.error, size: 15, color: dsh.danger),
+                          child: DshIcon(AppIcons.error, size: 15, color: dsh.danger),
                         ),
                         Expanded(
                           child: Text(
@@ -282,9 +283,9 @@ class _HiveSeatModeSheetState extends State<_HiveSeatModeSheet> {
                       trailing: _picking == option.id
                           ? busyGlyph()
                           : option.id == current
-                          ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
+                          ? DshIcon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
                           : agentModeIsBypass(option.id)
-                          ? Icon(AppIcons.permissionRisky, size: 18, color: dsh.warning)
+                          ? DshIcon(AppIcons.permissionRisky, size: 18, color: dsh.warning)
                           : const SizedBox.square(dimension: 22),
                     ),
                   ),

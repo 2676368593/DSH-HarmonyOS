@@ -29,6 +29,7 @@ import '../common/app_dialog.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
+import '../theme/dsh_icon.dart';
 
 class SessionBackupPage extends ConsumerStatefulWidget {
   const SessionBackupPage({super.key});
@@ -385,7 +386,7 @@ class _SessionBackupPageState extends ConsumerState<SessionBackupPage> {
                         ),
                         IconButton(
                           tooltip: l10n.backupAcknowledge,
-                          icon: const Icon(AppIcons.done),
+                          icon: const DshIcon(AppIcons.done),
                           onPressed: _busy
                               ? null
                               : () => unawaited(

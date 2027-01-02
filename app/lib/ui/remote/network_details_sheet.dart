@@ -9,6 +9,7 @@ import '../../state/hosts_state.dart';
 import '../common/app_sheet.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 Future<void> showRemoteNetworkDetails(BuildContext context, HostRef host) => showAppSheet<void>(
   context,
@@ -143,7 +144,7 @@ class _RemoteNetworkDetailsSheetState extends ConsumerState<RemoteNetworkDetails
                       onPressed: connected && !_measuring ? _measure : null,
                       icon: _measuring
                           ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Icon(AppIcons.refresh, size: 18),
+                          : const DshIcon(AppIcons.refresh, size: 18),
                       label: Text(_measuring ? l10n.remoteNetworkMeasuring : l10n.remoteNetworkMeasure),
                     ),
                   ],

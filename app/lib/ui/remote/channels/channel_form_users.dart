@@ -14,6 +14,7 @@ import '../../features/feature_widgets.dart';
 import '../../theme/app_icons.dart';
 import '../agent_sign_in_page.dart' show AgentRowSpinner;
 import 'channel_draft.dart';
+import '../../common/jelly_switch.dart';
 
 /// DSH's own engine, as a row among the agents.
 const channelDshId = 'dsh';
@@ -73,7 +74,7 @@ class ChannelUsersSection extends StatelessWidget {
       chevron: false,
       trailing: busy == backend
           ? const AgentRowSpinner()
-          : Switch.adaptive(
+          : JellySwitch(
               value: _on(backend),
               onChanged: !installed || !enabled || busy != null ? null : (value) => onToggle(backend, value),
             ),

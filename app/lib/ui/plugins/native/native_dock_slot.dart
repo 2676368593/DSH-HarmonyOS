@@ -23,6 +23,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../view/plugin_view.dart';
 import 'native_taps.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Fixed [NativeLimits.docksPinnedMax] (2) slot widgets to prepend to
 /// `DockStack.cards`. Fixed slots keep `DockStack` child indices stable while
@@ -140,7 +141,7 @@ class _NativeDockCardState extends ConsumerState<_NativeDockCard> {
         child: DockRow(
           leading: DockGlyph(
             child: glyph != null
-                ? Icon(glyph, size: DockGlyph.iconSize, color: colors.onSurfaceVariant)
+                ? DshIcon(glyph, size: DockGlyph.iconSize, color: colors.onSurfaceVariant)
                 : PluginMark(name: title, icon: dock.icon ?? pluginIcon),
           ),
           content: Row(
@@ -172,7 +173,7 @@ class _NativeDockCardState extends ConsumerState<_NativeDockCard> {
                     turns: _expanded ? 0.5 : 0,
                     duration: AppMotion.of(context, AppMotion.standard),
                     curve: AppMotion.std,
-                    child: Icon(AppIcons.collapse, size: DockGlyph.iconSize, color: dsh.textTertiary),
+                    child: DshIcon(AppIcons.collapse, size: DockGlyph.iconSize, color: dsh.textTertiary),
                   ),
                 )
               : null,

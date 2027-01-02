@@ -30,6 +30,7 @@ import '../theme/theme.dart';
 import 'bot_avatar.dart';
 import 'bot_format.dart';
 import 'bots_page.dart' show BotTag;
+import '../theme/dsh_icon.dart';
 
 // ── Header ───────────────────────────────────────────────────────────────────
 
@@ -220,7 +221,7 @@ class _RoundKey extends StatelessWidget {
         onTap: onTap,
         child: Tooltip(
           message: tooltip,
-          child: Center(child: Icon(icon, size: 22, color: Theme.of(context).colorScheme.onSurface)),
+          child: Center(child: DshIcon(icon, size: 22, color: Theme.of(context).colorScheme.onSurface)),
         ),
       ),
     ),
@@ -527,7 +528,7 @@ class BotEventLine extends StatelessWidget {
             if (icon != null) ...[
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
-                child: Icon(icon, size: 14, color: color),
+                child: DshIcon(icon, size: 14, color: color),
               ),
               const TextSpan(text: ' '),
             ],
@@ -1275,7 +1276,7 @@ class CardCloseKey extends StatelessWidget {
       radius: 18,
       child: SizedBox.square(
         dimension: 20,
-        child: Icon(AppIcons.close, size: 18, color: DshColors.of(context).textTertiary),
+        child: DshIcon(AppIcons.close, size: 18, color: DshColors.of(context).textTertiary),
       ),
     ),
   );

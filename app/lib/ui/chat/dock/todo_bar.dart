@@ -13,6 +13,7 @@ import '../../common/scroll_edge_fade.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'dock_pill.dart';
+import '../../theme/dsh_icon.dart';
 
 /// What the todo bar says about a list; null from [of] when the bar hides.
 @immutable
@@ -124,7 +125,7 @@ class _TodoBarState extends State<TodoBar> {
               turns: _open ? 0.5 : 0,
               duration: AppMotion.of(context, AppMotion.standard),
               curve: AppMotion.std,
-              child: Icon(AppIcons.collapse, size: DockGlyph.iconSize, color: dsh.textTertiary),
+              child: DshIcon(AppIcons.collapse, size: DockGlyph.iconSize, color: dsh.textTertiary),
             ),
           ),
         ),
@@ -235,7 +236,7 @@ class TodoDockRow extends StatelessWidget {
               width: DockMetrics.glyph,
               // One text line tall: the glyph sits on the first line.
               height: line,
-              child: Center(child: Icon(icon, size: 16, color: color)),
+              child: Center(child: DshIcon(icon, size: 16, color: color)),
             ),
             const SizedBox(width: DockMetrics.glyphGap),
             Expanded(

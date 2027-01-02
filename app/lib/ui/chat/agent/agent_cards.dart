@@ -11,6 +11,7 @@ import '../../theme/theme.dart';
 import '../render/markdown_body.dart';
 import '../widgets/chat_card.dart';
 import '../widgets/question_card.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Which card a backend's question needs: a plan to approve, a sign-in step,
 /// or DSH's own question card.
@@ -96,7 +97,7 @@ class _PlanReviewCardState extends State<PlanReviewCard> {
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       minimumSize: const Size(0, 36),
                     ),
-                    icon: Icon(_expanded ? AppIcons.collapse : AppIcons.expand, size: 16),
+                    icon: DshIcon(_expanded ? AppIcons.collapse : AppIcons.expand, size: 16),
                     label: Text(_expanded ? l10n.agentPlanReviewCollapse : l10n.agentPlanReviewExpand),
                   ),
                 ),
@@ -304,7 +305,7 @@ class _AgentAuthCardState extends State<AgentAuthCard> {
                 OutlinedButton.icon(
                   onPressed: () => unawaited(launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication)),
                   style: OutlinedButton.styleFrom(minimumSize: button),
-                  icon: const Icon(AppIcons.openExternal, size: 18),
+                  icon: const DshIcon(AppIcons.openExternal, size: 18),
                   label: Text(l10n.agentAuthOpenLink),
                 ),
               ],

@@ -26,6 +26,8 @@ import 'tavern_message_edit_page.dart';
 import 'tavern_number_tile.dart';
 import 'tavern_presets_page.dart';
 import 'tavern_stepper.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 /// One preset, as it is now; again when the library changes.
 final tavernPresetProvider = FutureProvider.autoDispose.family<TavernPreset?, String>((ref, id) {
@@ -257,7 +259,7 @@ class TavernPresetPage extends ConsumerWidget {
                       _line(content, l10n.tavernPresetPromptEmpty),
                     ].join(' · '),
                     onTap: () => unawaited(showTavernPromptSheet(context, preset.name, presetId, prompt)),
-                    trailing: Switch(
+                    trailing: JellySwitch(
                       value: prompt.enabled,
                       onChanged: feelToggle((on) => unawaited(tavern.setPresetPromptEnabled(presetId, prompt.id, on))),
                     ),
@@ -577,7 +579,7 @@ class _PresetOrderSheetState extends ConsumerState<_PresetOrderSheet> {
         index: index,
         child: Semantics(
           label: l10n.shellDragToReorder,
-          child: SizedBox.square(dimension: 32, child: Icon(AppIcons.dragHandle, size: 20, color: colors.textTertiary)),
+          child: SizedBox.square(dimension: 32, child: DshIcon(AppIcons.dragHandle, size: 20, color: colors.textTertiary)),
         ),
       ),
     );

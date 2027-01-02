@@ -13,6 +13,7 @@ import 'hive_items.dart';
 import 'hive_layout.dart' show hiveHexagon;
 import 'hive_menu.dart';
 import 'hive_mode_badge.dart';
+import '../theme/dsh_icon.dart';
 
 /// An agent and the device it is on.
 typedef RoomPick = ({HiveSource device, ({String id, String label}) agent});
@@ -244,7 +245,7 @@ class _Device extends StatelessWidget {
           child: Row(
             spacing: 6,
             children: [
-              Icon(device.mobile ? AppIcons.thisPhone : AppIcons.computer, size: 13, color: faint),
+              DshIcon(device.mobile ? AppIcons.thisPhone : AppIcons.computer, size: 13, color: faint),
               Flexible(
                 child: Text(device.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
               ),
@@ -253,7 +254,7 @@ class _Device extends StatelessWidget {
                 turns: open ? 0.5 : 0,
                 duration: AppMotion.of(context, AppMotion.collapse),
                 curve: AppMotion.collapseCurve,
-                child: Icon(AppIcons.expand, size: 10, color: faint),
+                child: DshIcon(AppIcons.expand, size: 10, color: faint),
               ),
             ],
           ),

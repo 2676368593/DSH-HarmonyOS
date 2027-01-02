@@ -44,6 +44,7 @@ import 'dsh_ui_plot.dart';
 import 'dsh_ui_plugin_styles.dart';
 import 'dsh_ui_style.dart';
 import 'dsh_ui_widgets.dart' show DshUiNodeView;
+import '../../theme/dsh_icon.dart';
 
 /// Whether [node] is worth a full-screen page: every plot (zoom is new
 /// there), charts but donuts and gauges (already whole in the card), tables
@@ -144,7 +145,7 @@ class _ExpandKeyState extends State<_ExpandKey> {
                   width: _ExpandKey.chip,
                   height: _ExpandKey.chip,
                   decoration: ShapeDecoration(color: context.dshUiWell, shape: const CircleBorder()),
-                  child: Icon(AppIcons.fullscreen, size: 14, color: DshColors.of(context).textTertiary),
+                  child: DshIcon(AppIcons.fullscreen, size: 14, color: DshColors.of(context).textTertiary),
                 ),
               ),
             ),

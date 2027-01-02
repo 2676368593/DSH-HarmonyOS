@@ -20,6 +20,7 @@ import '../theme/theme.dart';
 import 'qr_code.dart';
 import 'share_content.dart';
 import 'share_gallery.dart';
+import '../theme/dsh_icon.dart';
 
 /// The card's look. Every template draws the same content.
 enum ShareTemplate {
@@ -589,7 +590,7 @@ class _Header extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(ToolGlyphs.iconFor(item.tool), size: 14, color: colors.textTertiary),
+                  DshIcon(ToolGlyphs.iconFor(item.tool), size: 14, color: colors.textTertiary),
                   const SizedBox(width: 4),
                   Text.rich(
                     TextSpan(
@@ -809,7 +810,7 @@ class _File extends StatelessWidget {
           decoration: ShapeDecoration(color: colors.identity[0], shape: Squircle.border(10)),
           child: SizedBox.square(
             dimension: 40,
-            child: Icon(image != null ? AppIcons.image : AppIcons.document, size: 20, color: colors.onIdentity[0]),
+            child: DshIcon(image != null ? AppIcons.image : AppIcons.document, size: 20, color: colors.onIdentity[0]),
           ),
         ),
         const SizedBox(width: 12),

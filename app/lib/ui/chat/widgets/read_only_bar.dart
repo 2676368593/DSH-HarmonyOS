@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/l10n.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The composer's glass capsule, same height and radius, with one quiet
 /// centred line instead of the input.
@@ -37,7 +38,7 @@ class ReadOnlyBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(AppIcons.lock, size: 16, color: tertiary),
+                  DshIcon(AppIcons.lock, size: 16, color: tertiary),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(

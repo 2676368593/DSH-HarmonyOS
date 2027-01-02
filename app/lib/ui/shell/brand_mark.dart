@@ -3,11 +3,12 @@ import 'package:flutter/rendering.dart';
 
 import '../../state/app_info.dart';
 import '../theme/theme.dart';
-/// The DSHOS mark: the v2 液态玻璃鲸形 ∞ 图标 (assets/brand/dshos_icon_v2.png).
+/// The DAHOS mark: the 2027-01 软塑果冻鲸形 ∞ 图标
+/// (assets/brand/dahos_icon_skeuomorphic.png).
 ///
 /// Keeping the public [BrandMark]/[BrandLockup] API, the widget now paints the
 /// same artwork as the launcher icon, so the home hero, drawer, about page,
-/// QR logo and onboarding all show the updated whale-infinity mark.
+/// QR logo and onboarding all show the soft-vinyl whale-infinity mark.
 ///
 /// - By default the coloured tile. It reads on both light and dark pages.
 /// - [color]: the flat D + sparkle only (for a quiet footer or a white mark).
@@ -31,9 +32,9 @@ class BrandMark extends StatelessWidget {
   /// The glyph's visual centre, as fractions of its width and height from the top left.
   static const visualCentre = Offset(0.5, 0.5);
 
-  /// DSHOS v2 液态玻璃鲸形 ∞ 图标（1024，透明圆角），全应用统一使用这张图：
+  /// DAHOS 软塑果冻鲸形 ∞ 图标（1024，透明圆角），全应用统一使用这张图：
   /// 首页 hero、抽屉品牌行、关于页、设置底栏等都由本组件绘制。
-  static const asset = 'assets/brand/dshos_icon_v2.png';
+  static const asset = 'assets/brand/dahos_icon_skeuomorphic.png';
 
   /// How far to move a glyph of height [size] so its visual centre, not its box, sits on
   /// the centre of the space it is centred in.

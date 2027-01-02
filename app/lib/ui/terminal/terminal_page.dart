@@ -29,6 +29,7 @@ import '../theme/theme.dart';
 import '../workspace/text_prompt.dart';
 import 'terminal_keys.dart';
 import 'terminal_screen.dart';
+import '../theme/dsh_icon.dart';
 
 /// The conversation's terminal (a full-screen detail page): the bar with
 /// 「终端」 over the current directory, a row of capsule tabs, then one dark
@@ -532,7 +533,7 @@ class _TabsRow extends StatelessWidget {
                 width: capsuleHeight,
                 height: capsuleHeight,
                 decoration: ShapeDecoration(color: idle, shape: const CircleBorder()),
-                child: Icon(AppIcons.add, size: 20, color: scheme.onSurfaceVariant),
+                child: DshIcon(AppIcons.add, size: 20, color: scheme.onSurfaceVariant),
               ),
             ),
           ),

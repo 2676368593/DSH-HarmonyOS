@@ -51,6 +51,7 @@ import '../theme/theme.dart';
 import 'agent_api_keys_page.dart';
 import 'agent_providers_page.dart';
 import 'model_channels_page.dart';
+import '../theme/dsh_icon.dart';
 
 /// How new chats with [backend] sign in, in a few words, with its dot: the
 /// API key they run on, the account, or neither. [auth] overrides detection.
@@ -824,7 +825,7 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
             cancel,
             FilledButton.icon(
               onPressed: _openPage,
-              icon: const Icon(AppIcons.openExternal, size: 18),
+              icon: const DshIcon(AppIcons.openExternal, size: 18),
               label: Text(l10n.agentLoginOpenPage),
             ),
           ]),
@@ -848,7 +849,7 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
       ),
       _Flow.signedIn => Row(
         children: [
-          Icon(AppIcons.success, size: 20, color: scheme.primary),
+          DshIcon(AppIcons.success, size: 20, color: scheme.primary),
           const SizedBox(width: 10),
           Expanded(
             child: Text(l10n.agentLoginSignedIn(label), style: message?.copyWith(color: scheme.onSurface)),
@@ -860,7 +861,7 @@ class _AgentSignInPageState extends ConsumerState<AgentSignInPage> {
         children: [
           Row(
             children: [
-              Icon(AppIcons.error, size: 20, color: colors.danger),
+              DshIcon(AppIcons.error, size: 20, color: colors.danger),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(_problem!, style: message?.copyWith(color: scheme.onSurface)),
@@ -927,7 +928,7 @@ class _TailBlockState extends State<_TailBlock> {
               turns: _open ? 0.5 : 0,
               duration: AppMotion.of(context, AppMotion.collapse),
               curve: AppMotion.collapseCurve,
-              child: const Icon(AppIcons.expand, size: 16),
+              child: const DshIcon(AppIcons.expand, size: 16),
             ),
             label: Text(context.l10n.agentSignInDetails),
           ),
@@ -993,7 +994,7 @@ class AgentCodePill extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              Icon(
+              DshIcon(
                 copied ? AppIcons.done : AppIcons.copy,
                 size: 18,
                 color: copied ? scheme.primary : DshColors.of(context).textTertiary,
@@ -1035,7 +1036,7 @@ class AgentCommandBox extends ConsumerWidget {
                 children: [
                   Expanded(child: SelectableText(command, style: AppType.monoSmall())),
                   const SizedBox(width: 8),
-                  Icon(AppIcons.copy, size: 18, color: DshColors.of(context).textTertiary),
+                  DshIcon(AppIcons.copy, size: 18, color: DshColors.of(context).textTertiary),
                 ],
               ),
             ),

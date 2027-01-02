@@ -29,6 +29,7 @@ import 'plugin_share_sheet.dart' show pluginSourceText;
 import 'profile_share_sheet.dart' show profileSummary;
 import 'share_code_widgets.dart';
 import 'share_content_sheet.dart';
+import '../theme/dsh_icon.dart';
 
 /// How the code arrived (the profile's 来源 row).
 enum ShareOrigin {
@@ -356,9 +357,9 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
           child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round, color: colors.textTertiary),
         ),
       ),
-      ImportStepState.done => Icon(AppIcons.success, size: ShareCheck.size, color: colors.success),
-      ImportStepState.failed => Icon(AppIcons.stepFailed, size: ShareCheck.size, color: colors.danger),
-      ImportStepState.skipped => Icon(AppIcons.stepSkipped, size: ShareCheck.size, color: colors.textTertiary),
+      ImportStepState.done => DshIcon(AppIcons.success, size: ShareCheck.size, color: colors.success),
+      ImportStepState.failed => DshIcon(AppIcons.stepFailed, size: ShareCheck.size, color: colors.danger),
+      ImportStepState.skipped => DshIcon(AppIcons.stepSkipped, size: ShareCheck.size, color: colors.textTertiary),
       ImportStepState.pending => ShareCheck(value: true, enabled: false),
       null => c.actionable ? ShareCheck(value: on, enabled: c.toggleable && _phase == _Phase.ready) : null,
     };

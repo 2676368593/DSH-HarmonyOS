@@ -18,6 +18,7 @@ import '../hive/hive_tint.dart' show HiveTint;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'companion_tool_card.dart';
+import '../theme/dsh_icon.dart';
 
 /// Borderless editorial process row unifying a Companion turn's thinking and
 /// tool calls on a strict 3-axis grid (left 16px icon/rail axis, aligned 22px
@@ -188,7 +189,7 @@ class _CompanionProcessCardState extends State<CompanionProcessCard> {
                         turns: _expanded ? 0.5 : 0.0,
                         duration: AppMotion.of(context, AppMotion.quick),
                         curve: AppMotion.collapseCurve,
-                        child: Icon(AppIcons.expand, size: CompanionProcessGrid.chevronSize, color: dsh.textTertiary),
+                        child: DshIcon(AppIcons.expand, size: CompanionProcessGrid.chevronSize, color: dsh.textTertiary),
                       ),
                     ],
                   ),
@@ -482,12 +483,12 @@ class _ProcessLeadIcon extends StatelessWidget {
       icon = ThinkGlyph(size: 14.5, color: accent.withValues(alpha: 0.90));
     } else if (tools.length == 1) {
       final (_, color) = dsh.tool(ToolGlyphs.toneFor(tools.single.name));
-      icon = Icon(ToolGlyphs.iconFor(tools.single.name), size: 15, color: color);
+      icon = DshIcon(ToolGlyphs.iconFor(tools.single.name), size: 15, color: color);
     } else if (hiveCount > 0) {
-      icon = Icon(AppIcons.hive, size: 15, color: HiveTint.of(context).honey);
+      icon = DshIcon(AppIcons.hive, size: 15, color: HiveTint.of(context).honey);
     } else {
       final (_, color) = dsh.tool(ToolGlyphs.toneFor(tools.first.name));
-      icon = Icon(ToolGlyphs.iconFor(tools.first.name), size: 15, color: color);
+      icon = DshIcon(ToolGlyphs.iconFor(tools.first.name), size: 15, color: color);
     }
 
     final slot = SizedBox(

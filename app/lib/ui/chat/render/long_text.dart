@@ -10,6 +10,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../output_page.dart';
 import 'ansi_text.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 行内最多排版这么多字;超过(或行数超过头尾之和)就只留头尾。
 const kClipMaxChars = 16000;
@@ -298,7 +299,7 @@ class _ViewAllBar extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(l10n.chatOutputViewAll, style: label?.copyWith(color: theme.colorScheme.primary)),
-                Icon(AppIcons.disclosure, size: 16, color: theme.colorScheme.primary),
+                DshIcon(AppIcons.disclosure, size: 16, color: theme.colorScheme.primary),
               ],
             ),
           ),

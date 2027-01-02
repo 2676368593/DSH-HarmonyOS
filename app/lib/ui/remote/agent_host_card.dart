@@ -26,6 +26,7 @@ import '../../state/hosts_state.dart';
 import '../common/app_dialog.dart';
 import '../common/list_page_row.dart';
 import '../theme/theme.dart';
+import '../common/jelly_switch.dart';
 
 String _failureText(L10n l10n, Object error) => switch (error) {
   AgentHostException(kind: AgentHostFailure.noNode) => l10n.agentHostNoNode,
@@ -150,7 +151,7 @@ class _AgentHostCardState extends ConsumerState<AgentHostCard> {
             subtitle: detail == null ? status : '$status\n$detail',
             subtitleMaxLines: detail == null ? 3 : 8,
             subtitleColor: failed ? DshColors.of(context).danger : null,
-            trailing: Switch(value: view.on, onChanged: busy ? null : _setOn),
+            trailing: JellySwitch(value: view.on, onChanged: busy ? null : _setOn),
             onTap: busy ? null : () => _setOn(!view.on),
           ),
           if (view.on && view.error != null && !busy)
@@ -164,7 +165,7 @@ class _AgentHostCardState extends ConsumerState<AgentHostCard> {
                   ? l10n.agentHostAutostartLogin
                   : l10n.agentHostAutostartHint,
               subtitleMaxLines: 2,
-              trailing: Switch(
+              trailing: JellySwitch(
                 value: service.autostart,
                 onChanged: busy || !service.autostartSupported ? null : _setAutostart,
               ),
@@ -174,7 +175,7 @@ class _AgentHostCardState extends ConsumerState<AgentHostCard> {
               title: l10n.agentHostAutoUpdate,
               subtitle: l10n.agentHostAutoUpdateHint,
               subtitleMaxLines: 2,
-              trailing: Switch(value: view.autoUpdate, onChanged: busy ? null : _controller.setAutoUpdate),
+              trailing: JellySwitch(value: view.autoUpdate, onChanged: busy ? null : _controller.setAutoUpdate),
               onTap: busy ? null : () => _controller.setAutoUpdate(!view.autoUpdate),
             ),
             if (view.updateReady)

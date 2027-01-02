@@ -28,6 +28,7 @@ import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Devices signed in to the active host, and a way to sign one out.
 class DevicesPage extends ConsumerStatefulWidget {
@@ -288,7 +289,7 @@ class _DeviceGlyph extends StatelessWidget {
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          Icon(icon, size: 20, color: present ? Theme.of(context).colorScheme.onSurfaceVariant : dsh.textTertiary),
+          DshIcon(icon, size: 20, color: present ? Theme.of(context).colorScheme.onSurfaceVariant : dsh.textTertiary),
           Positioned(
             right: -1,
             bottom: 0,

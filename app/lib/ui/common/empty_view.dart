@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// The one designed shape for empty, loading-failed and "not yet" states: a
 /// soft round graphic, one line of title, an optional short message and at most
@@ -60,7 +61,7 @@ class EmptyView extends StatelessWidget {
           tier: GlassTier.card,
           circle: true,
           child: Center(
-            child: Icon(icon, size: compact ? 22 : 28, color: theme.colorScheme.onSurfaceVariant),
+            child: DshIcon(icon, size: compact ? 22 : 28, color: theme.colorScheme.onSurfaceVariant),
           ),
         ),
       );

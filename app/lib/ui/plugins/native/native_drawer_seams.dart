@@ -21,6 +21,7 @@ import '../../shell/drawer/session_tile.dart' show DrawerEyebrow;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'native_taps.dart' show nativeControlKey, nativeWorkOfProvider, runNativeAction;
+import '../../theme/dsh_icon.dart';
 
 // ── Quick panel entries (`quickPanel.entries`) ───────────────────────────────
 
@@ -79,7 +80,7 @@ class NativeQuickPanelEntryTile extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               child: Row(
                 children: [
-                  Icon(action.icon ?? AppIcons.plugin, size: 20, color: theme.colorScheme.onSurfaceVariant),
+                  DshIcon(action.icon ?? AppIcons.plugin, size: 20, color: theme.colorScheme.onSurfaceVariant),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -209,7 +210,7 @@ class _DrawerShortcutRow extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Row(
                     children: [
-                      Icon(action.icon ?? AppIcons.plugin, size: 20, color: scheme.onSurfaceVariant),
+                      DshIcon(action.icon ?? AppIcons.plugin, size: 20, color: scheme.onSurfaceVariant),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -226,7 +227,7 @@ class _DrawerShortcutRow extends ConsumerWidget {
                       ),
                       if (pinned) ...[
                         const SizedBox(width: 8),
-                        Icon(
+                        DshIcon(
                           AppIcons.pinActive,
                           key: ValueKey('drawer-shortcut-pin|${action.package}|${action.id}'),
                           size: 13,
@@ -295,7 +296,7 @@ class NativeSessionBadgeSlot extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 11, color: fg),
+                  DshIcon(icon, size: 11, color: fg),
                   const SizedBox(width: 3),
                 ],
                 Flexible(

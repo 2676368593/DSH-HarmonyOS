@@ -27,6 +27,7 @@ import '../../theme/theme.dart';
 import 'chat_plugins_sheet.dart';
 import 'native_taps.dart';
 import 'rise_reveal.dart';
+import '../../theme/dsh_icon.dart';
 
 /// One capsule.
 @immutable
@@ -119,7 +120,7 @@ class ComposerCapsule extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (item.icon case final icon?) ...[
-                        Icon(icon, size: CapsuleMetrics.icon, color: colors.onSurfaceVariant),
+                        DshIcon(icon, size: CapsuleMetrics.icon, color: colors.onSurfaceVariant),
                         const SizedBox(width: CapsuleMetrics.iconGap),
                       ],
                       Text(item.label, maxLines: 1, softWrap: false, style: style),

@@ -12,6 +12,7 @@ import '../../common/sheet_title_bar.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'time_zones.dart';
+import '../../theme/dsh_icon.dart';
 
 /// One row of [showChoiceSheet].
 class Choice<T> {
@@ -72,7 +73,7 @@ class SelectedMark extends StatelessWidget {
   const SelectedMark({super.key});
 
   @override
-  Widget build(BuildContext context) => Icon(AppIcons.selected, size: 20, color: Theme.of(context).colorScheme.primary);
+  Widget build(BuildContext context) => DshIcon(AppIcons.selected, size: 20, color: Theme.of(context).colorScheme.primary);
 }
 
 /// Wheels follow the app theme, not the platform brightness.

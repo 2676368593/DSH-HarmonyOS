@@ -29,6 +29,7 @@ import '../features/permission_page.dart' show confirmPermission;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart' show DshThemeStyle, ThemeEmptyLayout;
 import 'empty_actions.dart';
+import '../theme/dsh_icon.dart';
 
 /// The longest a single option may grow before its label is cut.
 const _itemMaxWidth = 200.0;
@@ -293,7 +294,7 @@ class _ChoiceSheet extends StatelessWidget {
                       subtitleMaxLines: 2,
                       meta: row.meta,
                       trailing: row.value == selected
-                          ? Icon(AppIcons.selected, size: 20, color: scheme.primary)
+                          ? DshIcon(AppIcons.selected, size: 20, color: scheme.primary)
                           : const SizedBox(width: 20),
                       onTap: row.enabled ? () => Navigator.of(context).pop(row.value) : null,
                     ),

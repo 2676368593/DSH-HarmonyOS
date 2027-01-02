@@ -28,6 +28,7 @@ import '../launch/launch_overlay.dart' show LaunchUnder;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'wallpaper_backdrop.dart';
+import '../theme/dsh_icon.dart';
 
 Future<void> showWallpaperEditor(BuildContext context, CustomWallpaper wallpaper) => Navigator.of(context).push(
   PageRouteBuilder<void>(
@@ -245,7 +246,7 @@ class _WallpaperEditorPageState extends ConsumerState<WallpaperEditorPage> {
                     key: const ValueKey('wallpaper-editor-cancel'),
                     tooltip: MaterialLocalizations.of(context).cancelButtonLabel,
                     onTap: () => Navigator.of(context).pop(),
-                    child: Icon(AppIcons.close, size: 20, color: Theme.of(context).colorScheme.onSurface),
+                    child: DshIcon(AppIcons.close, size: 20, color: Theme.of(context).colorScheme.onSurface),
                   ),
                   const Spacer(),
                   GlassSurface(

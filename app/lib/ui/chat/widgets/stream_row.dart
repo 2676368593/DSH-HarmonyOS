@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../common/bleed.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 过程行的几何:**左 24 图形列 + 8 间距 + 文字列**,和正文左缘对齐。
 ///
@@ -93,7 +94,7 @@ class StreamChevron extends StatelessWidget {
     turns: open ? 0.5 : 0,
     duration: AppMotion.of(context, AppMotion.collapse),
     curve: AppMotion.collapseCurve,
-    child: Icon(AppIcons.expand, size: 16, color: DshColors.of(context).textTertiary),
+    child: DshIcon(AppIcons.expand, size: 16, color: DshColors.of(context).textTertiary),
   );
 }
 

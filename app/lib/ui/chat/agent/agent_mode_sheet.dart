@@ -35,6 +35,7 @@ import '../../common/smooth_size.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../widgets/permission_pill.dart' show StripRiskChip;
+import '../../theme/dsh_icon.dart';
 
 /// The modes that skip approvals: DSH's 「完全权限」 tone, asked before.
 bool agentModeRisky(String mode) => agentModeIsBypass(mode);
@@ -170,7 +171,7 @@ class _AgentModeCapsuleState extends ConsumerState<AgentModeCapsule> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(icon, size: 16, color: glyph),
+                            DshIcon(icon, size: 16, color: glyph),
                             const SizedBox(width: 6),
                             Flexible(
                               child: Text(
@@ -213,7 +214,7 @@ class _AgentModeCapsuleState extends ConsumerState<AgentModeCapsule> {
                                       dimension: 10,
                                       child: CircularProgressIndicator(strokeWidth: 1.6, color: fg),
                                     )
-                                  : Icon(AppIcons.close, size: 11, color: fg),
+                                  : DshIcon(AppIcons.close, size: 11, color: fg),
                             ),
                           ),
                         ),
@@ -234,7 +235,7 @@ class _AgentModeCapsuleState extends ConsumerState<AgentModeCapsule> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: calm ? 15 : 16, color: glyph),
+              DshIcon(icon, size: calm ? 15 : 16, color: glyph),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -246,7 +247,7 @@ class _AgentModeCapsuleState extends ConsumerState<AgentModeCapsule> {
                 ),
               ),
               const SizedBox(width: 4),
-              SizedBox.square(dimension: 16, child: Icon(AppIcons.disclosure, size: 13, color: chevron)),
+              SizedBox.square(dimension: 16, child: DshIcon(AppIcons.disclosure, size: 13, color: chevron)),
             ],
           ),
         ),
@@ -308,7 +309,7 @@ class AgentModeStripChip extends StatelessWidget {
         onTap: open,
         child: SizedBox.square(
           dimension: StripRiskChip.height,
-          child: Icon(
+          child: DshIcon(
             plan ? AppIcons.planMode : AppIcons.permissions,
             size: StripRiskChip.glyph,
             color: plan ? scheme.primary : scheme.onSurfaceVariant,
@@ -440,7 +441,7 @@ class _ModeSheetState extends ConsumerState<_ModeSheet> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(top: 1),
-                          child: Icon(AppIcons.error, size: 15, color: dsh.danger),
+                          child: DshIcon(AppIcons.error, size: 15, color: dsh.danger),
                         ),
                         Expanded(
                           child: Text(
@@ -467,9 +468,9 @@ class _ModeSheetState extends ConsumerState<_ModeSheet> {
                       trailing: _picked == option.id
                           ? busyGlyph()
                           : option.id == current
-                          ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
+                          ? DshIcon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
                           : agentModeIsBypass(option.id)
-                          ? Icon(AppIcons.permissionRisky, size: 18, color: dsh.warning)
+                          ? DshIcon(AppIcons.permissionRisky, size: 18, color: dsh.warning)
                           : const SizedBox.square(dimension: 22),
                     ),
                   ),
@@ -501,7 +502,7 @@ class _ModeSheetState extends ConsumerState<_ModeSheet> {
                     children: [
                       Text(l10n.nearbySetAsDefault),
                       const SizedBox(width: 2),
-                      const Icon(AppIcons.disclosure, size: 14),
+                      const DshIcon(AppIcons.disclosure, size: 14),
                     ],
                   ),
                 ),

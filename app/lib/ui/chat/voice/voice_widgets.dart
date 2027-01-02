@@ -10,6 +10,7 @@ import '../../../l10n/l10n.dart';
 import '../../common/pressable.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// A childless translucent target lets taps and drags reach the TextField below.
 class VoicePressTarget extends StatelessWidget {
@@ -150,7 +151,7 @@ class VoiceCancelKey extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(color: scheme.onSurface.withValues(alpha: 0.06), shape: BoxShape.circle),
-            child: Icon(AppIcons.close, size: 22, color: scheme.onSurface),
+            child: DshIcon(AppIcons.close, size: 22, color: scheme.onSurface),
           ),
         ),
       ),

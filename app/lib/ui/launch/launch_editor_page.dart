@@ -23,6 +23,7 @@ import '../../state/launch_screen_state.dart';
 import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 Future<void> showLaunchEditor(BuildContext context, CustomLaunch custom) => Navigator.of(context).push(
   PageRouteBuilder<void>(
@@ -204,7 +205,7 @@ class _LaunchEditorPageState extends ConsumerState<LaunchEditorPage> {
                     key: const ValueKey('launch-editor-cancel'),
                     tooltip: MaterialLocalizations.of(context).cancelButtonLabel,
                     onTap: () => Navigator.of(context).pop(),
-                    child: Icon(AppIcons.close, size: 20, color: Theme.of(context).colorScheme.onSurface),
+                    child: DshIcon(AppIcons.close, size: 20, color: Theme.of(context).colorScheme.onSurface),
                   ),
                   const Spacer(),
                   GlassSurface(

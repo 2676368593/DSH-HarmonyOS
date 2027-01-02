@@ -28,6 +28,7 @@ import 'turn_summary.dart';
 import 'usage_sheet.dart' show formatTokens;
 import 'widgets/live_clock.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// 显示的输出上限;复制拿到的永远是全文。
 const _maxShownChars = 60000;
@@ -507,7 +508,7 @@ class _CallRow extends StatelessWidget {
                 ),
               ),
             ],
-            Icon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
+            DshIcon(AppIcons.disclosure, size: 18, color: dsh.textTertiary),
           ],
         ),
       ),
@@ -704,7 +705,7 @@ class CodeSection extends StatelessWidget {
                 await Clipboard.setData(ClipboardData(text: text));
                 messenger?.showBriefNotice(l10n.activityStepCopiedSection(title));
               },
-              icon: const Icon(AppIcons.copy),
+              icon: const DshIcon(AppIcons.copy),
             ),
         ],
       ),

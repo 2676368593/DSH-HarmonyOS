@@ -26,6 +26,7 @@ import '../theme/shapes.dart';
 import 'companion_empty.dart';
 import 'companion_under_bar.dart';
 import 'companion_water.dart' show CompanionSceneKind;
+import '../theme/dsh_icon.dart';
 
 const _maxLength = 512;
 
@@ -379,7 +380,7 @@ class _CompanionMemoryPageState extends ConsumerState<CompanionMemoryPage> with 
         style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
       ),
       actions: [
-        IconButton(tooltip: l10n.companionMemoryAdd, icon: const Icon(AppIcons.add), onPressed: _busy ? null : _edit),
+        IconButton(tooltip: l10n.companionMemoryAdd, icon: const DshIcon(AppIcons.add), onPressed: _busy ? null : _edit),
       ],
       slivers: [
         CompanionUnderBar(
@@ -531,7 +532,7 @@ class _Memory extends StatelessWidget {
             shape: const RoundedRectangleBorder(borderRadius: AppShape.radiusMd),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 132),
-            icon: Icon(AppIcons.more, size: 18, color: colors.textTertiary),
+            icon: DshIcon(AppIcons.more, size: 18, color: colors.textTertiary),
             onSelected: (action) => action == 'edit' ? onEdit!() : onForget(),
             itemBuilder: (context) => [
               if (onEdit != null) PopupMenuItem(value: 'edit', child: Text(l10n.companionMemoryEdit)),

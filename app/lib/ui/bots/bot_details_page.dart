@@ -27,6 +27,7 @@ import 'bot_sheets.dart';
 import 'duplicate_bot_row.dart';
 import 'memory_card.dart';
 import 'working_folder_sheet.dart';
+import '../theme/dsh_icon.dart';
 
 class BotDetailsPage extends ConsumerWidget {
   const BotDetailsPage({super.key, required this.botId});
@@ -280,7 +281,7 @@ class BotDetailsPage extends ConsumerWidget {
                   ListPageRow(
                     leading: BounceToggleIcon(
                       active: main,
-                      child: Icon(
+                      child: DshIcon(
                         main ? AppIcons.favoriteActive : AppIcons.favorite,
                         size: 20,
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -298,7 +299,7 @@ class BotDetailsPage extends ConsumerWidget {
                 child: TextButton.icon(
                   style: TextButton.styleFrom(foregroundColor: DshColors.of(context).danger),
                   onPressed: () => _delete(context, ref, bot),
-                  icon: const Icon(AppIcons.delete, size: 19),
+                  icon: const DshIcon(AppIcons.delete, size: 19),
                   label: Text(l10n.botsDeleteBot),
                 ),
               ),

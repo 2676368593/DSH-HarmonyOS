@@ -21,6 +21,7 @@ import '../../usage/usage_stats.dart';
 import '../settings/index/settings_pages.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// How long the toast stays unless a key is used.
 const usageNoticeDuration = Duration(seconds: 8);
@@ -167,7 +168,7 @@ SnackBar _wideUsageNoticeBar(
               color: scheme.primary.withValues(alpha: isDark ? 0.16 : 0.10),
               borderRadius: AppShape.radiusSm,
             ),
-            child: Icon(AppIcons.privacy, size: 17, color: scheme.primary),
+            child: DshIcon(AppIcons.privacy, size: 17, color: scheme.primary),
           ),
           const SizedBox(width: 12),
           Expanded(child: text),

@@ -15,6 +15,7 @@ import '../settings/settings_widgets.dart' show SettingsSection;
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 String get voiceScribePageTitle => appL10n.voiceScribeTitle;
 
@@ -123,7 +124,7 @@ class _VoiceScribeSettingsPageState extends ConsumerState<VoiceScribeSettingsPag
             if (widget.source.kind != HostKind.relay && widget.source.client.carrier is DshHttpCarrier)
               IconButton(
                 tooltip: appL10n.voiceScribeRefresh,
-                icon: const Icon(AppIcons.refresh),
+                icon: const DshIcon(AppIcons.refresh),
                 onPressed: enabled ? () => unawaited(_controller.refresh()) : null,
               ),
           ],

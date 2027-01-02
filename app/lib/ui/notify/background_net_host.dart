@@ -12,6 +12,7 @@ import '../chat/chat_header.dart';
 import '../settings/background_guide_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Put it once inside the home route (the home shell does). It tells the controller when the
 /// app leaves the screen and comes back, and shows the line in the root overlay while the chat
@@ -205,7 +206,7 @@ class BackgroundLinePill extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
+                DshIcon(
                   key: const ValueKey('background-net-glyph'),
                   icon,
                   size: 16,

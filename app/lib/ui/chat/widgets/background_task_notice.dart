@@ -9,6 +9,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../secret_mask.dart';
 import 'stream_row.dart';
+import '../../theme/dsh_icon.dart';
 
 /// A Host-identified tool-jobs inbox message, separate from human prompts.
 /// Body text is display-only: no Markdown, links, reply chips or task routing.
@@ -77,7 +78,7 @@ class _BackgroundTaskNoticeState extends State<BackgroundTaskNotice> {
                 ),
                 child: Row(
                   children: [
-                    const StreamLead(child: Icon(AppIcons.jobs, size: 16)),
+                    const StreamLead(child: DshIcon(AppIcons.jobs, size: 16)),
                     const SizedBox(width: StreamRow.gap),
                     Expanded(child: Text(title)),
                     if (hasDetails) ...[const SizedBox(width: StreamRow.gap), StreamChevron(open: _expanded)],

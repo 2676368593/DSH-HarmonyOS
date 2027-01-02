@@ -21,6 +21,7 @@ import '../theme/theme.dart';
 import '../workspace/text_prompt.dart';
 import 'hive_bits.dart';
 import 'hive_member_config_sheet.dart' show HiveMemberEditOutcome, showConfigureHiveMemberSheet;
+import '../theme/dsh_icon.dart';
 
 /// How the talk is set: in bubbles, or down the page. The same in every room.
 class RoomTalkStylePick extends ConsumerWidget {
@@ -77,7 +78,7 @@ class RoomDeleteButton extends StatelessWidget {
           child: Row(
             spacing: 10,
             children: [
-              Icon(icon, size: 15, color: danger),
+              DshIcon(icon, size: 15, color: danger),
               Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: danger)),
             ],
           ),
@@ -291,7 +292,7 @@ class _HiveSeatActionsSheetState extends State<_HiveSeatActionsSheet> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(top: 1),
-                          child: Icon(AppIcons.error, size: 15, color: dsh.danger),
+                          child: DshIcon(AppIcons.error, size: 15, color: dsh.danger),
                         ),
                         Expanded(
                           child: Text(
@@ -330,7 +331,7 @@ class _HiveSeatActionsSheetState extends State<_HiveSeatActionsSheet> {
                 children: [
                   ListPageRow(
                     key: const ValueKey('room-seat-configure'),
-                    leading: Icon(AppIcons.configure, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                    leading: DshIcon(AppIcons.configure, size: 18, color: theme.colorScheme.onSurfaceVariant),
                     title: l10n.roomSeatConfigure,
                     subtitle: l10n.roomSeatConfigureAbout,
                     subtitleMaxLines: 2,
@@ -338,7 +339,7 @@ class _HiveSeatActionsSheetState extends State<_HiveSeatActionsSheet> {
                   ),
                   ListPageRow(
                     key: const ValueKey('room-seat-rename'),
-                    leading: Icon(AppIcons.rename, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                    leading: DshIcon(AppIcons.rename, size: 18, color: theme.colorScheme.onSurfaceVariant),
                     title: l10n.roomSeatRename,
                     value: _busy == 'rename' ? null : _displayName,
                     onTap: _busy == null ? () => unawaited(_rename()) : null,
@@ -346,7 +347,7 @@ class _HiveSeatActionsSheetState extends State<_HiveSeatActionsSheet> {
                   ),
                   ListPageRow(
                     key: const ValueKey('room-seat-rebind-fresh'),
-                    leading: Icon(AppIcons.refresh, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                    leading: DshIcon(AppIcons.refresh, size: 18, color: theme.colorScheme.onSurfaceVariant),
                     title: l10n.roomSeatRebind,
                     subtitle: l10n.roomSeatRebindAbout,
                     subtitleMaxLines: 2,
@@ -358,7 +359,7 @@ class _HiveSeatActionsSheetState extends State<_HiveSeatActionsSheet> {
                   if (candidates.isNotEmpty)
                     ListPageRow(
                       key: const ValueKey('room-seat-rebind-agent'),
-                      leading: Icon(AppIcons.swap, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                      leading: DshIcon(AppIcons.swap, size: 18, color: theme.colorScheme.onSurfaceVariant),
                       title: l10n.roomSeatRebindAgent,
                       subtitle: l10n.roomSeatRebindAgentAbout,
                       subtitleMaxLines: 2,
@@ -366,7 +367,7 @@ class _HiveSeatActionsSheetState extends State<_HiveSeatActionsSheet> {
                     ),
                   ListPageRow(
                     key: const ValueKey('room-seat-remove'),
-                    leading: Icon(AppIcons.removeMember, size: 18, color: theme.colorScheme.error),
+                    leading: DshIcon(AppIcons.removeMember, size: 18, color: theme.colorScheme.error),
                     title: l10n.roomSeatRemove,
                     danger: true,
                     onTap: _busy == null ? () => unawaited(_confirmRemove()) : null,

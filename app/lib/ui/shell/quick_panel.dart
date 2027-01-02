@@ -17,6 +17,7 @@ import '../session/conversation_panel.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'drawer/drawer_destination.dart';
+import '../theme/dsh_icon.dart';
 
 /// A destination as 快捷入口 and its settings show it, by the name and the
 /// glyph its other ways in use.
@@ -170,7 +171,7 @@ class _Row extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               child: Row(
                 children: [
-                  Icon(destination.icon, size: 20, color: theme.colorScheme.onSurfaceVariant),
+                  DshIcon(destination.icon, size: 20, color: theme.colorScheme.onSurfaceVariant),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(

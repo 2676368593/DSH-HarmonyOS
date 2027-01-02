@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/l10n.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Shared feedback for the card and full-screen image, including small tiles.
 class MediaImageFeedback extends StatelessWidget {
@@ -31,7 +32,7 @@ class MediaImageFeedback extends StatelessWidget {
                 if (loading)
                   SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2, color: color))
                 else
-                  Icon(AppIcons.imageBroken, size: 22, color: color),
+                  DshIcon(AppIcons.imageBroken, size: 22, color: color),
                 const SizedBox(height: 8),
                 Text(
                   error ?? context.l10n.mediaImageLoading,

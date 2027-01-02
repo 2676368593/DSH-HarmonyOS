@@ -16,6 +16,7 @@ import '../shell/drawer/drawer_destination.dart';
 import '../shell/quick_panel.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 Future<void> showQuickPanelItems(BuildContext context) =>
     showAppSheet<void>(context, isScrollControlled: true, builder: (_) => const QuickPanelItemsSheet());
@@ -64,7 +65,7 @@ class _QuickPanelItemsSheetState extends ConsumerState<QuickPanelItemsSheet> {
         key: ValueKey(destination),
         checked: ticked,
         child: ListPageRow(
-          leading: Icon(
+          leading: DshIcon(
             ticked ? AppIcons.checkboxOn : AppIcons.checkboxOff,
             size: 22,
             color: ticked ? scheme.primary : colors.textTertiary,
@@ -76,7 +77,7 @@ class _QuickPanelItemsSheetState extends ConsumerState<QuickPanelItemsSheet> {
               label: l10n.shellDragToReorder,
               child: SizedBox.square(
                 dimension: 32,
-                child: Icon(AppIcons.dragHandle, size: 20, color: colors.textTertiary),
+                child: DshIcon(AppIcons.dragHandle, size: 20, color: colors.textTertiary),
               ),
             ),
           ),

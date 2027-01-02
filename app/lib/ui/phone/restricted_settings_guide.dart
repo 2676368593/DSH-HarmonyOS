@@ -13,6 +13,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'phone_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// ROM families with their own way to "允许受限制的设置".
 enum RomFamily {
@@ -313,7 +314,7 @@ class GuideDiagram extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 100),
-                child: Icon(AppIcons.forward, size: 20, color: muted),
+                child: DshIcon(AppIcons.forward, size: 20, color: muted),
               ),
               Expanded(
                 child: Column(
@@ -374,7 +375,7 @@ class _MiniPhone extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(6, 2, 4, 4),
           child: Row(
             children: [
-              Icon(AppIcons.back, size: 13, color: scheme.onSurfaceVariant),
+              DshIcon(AppIcons.back, size: 13, color: scheme.onSurfaceVariant),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
@@ -387,7 +388,7 @@ class _MiniPhone extends StatelessWidget {
               _Ring(
                 on: menuHighlight,
                 circle: true,
-                child: Icon(
+                child: DshIcon(
                   AppIcons.moreVertical,
                   size: 14,
                   color: menuHighlight ? scheme.primary : scheme.onSurfaceVariant,
@@ -521,7 +522,7 @@ class _MiniRow extends StatelessWidget {
           child: Row(
             children: [
               Expanded(child: text),
-              if (chevron) Icon(AppIcons.disclosure, size: 12, color: color),
+              if (chevron) DshIcon(AppIcons.disclosure, size: 12, color: color),
               if (toggle)
                 DecoratedBox(
                   decoration: ShapeDecoration(

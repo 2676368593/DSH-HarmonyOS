@@ -17,6 +17,7 @@ import '../../state/hosts_state.dart';
 import '../shell/page_frame.dart' show GlassIconButton;
 import '../theme/app_icons.dart';
 import 'discard_guard.dart';
+import '../theme/dsh_icon.dart';
 
 export '../../state/ask_ai.dart' show AskAiTopic;
 
@@ -111,7 +112,7 @@ class AskAiLink extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(AppIcons.askAi, size: size),
+          DshIcon(AppIcons.askAi, size: size),
           const SizedBox(width: gap),
           Flexible(child: Text(label ?? context.l10n.riskAskAi, textAlign: TextAlign.center)),
         ],

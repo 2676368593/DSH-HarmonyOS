@@ -227,7 +227,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
-                  child: Icon(AppIcons.error, size: 13, color: dsh.warning),
+                  child: DshIcon(AppIcons.error, size: 13, color: dsh.warning),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
@@ -279,7 +279,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(AppIcons.timeline, size: 28, color: dsh.textTertiary.withValues(alpha: 0.6)),
+                          DshIcon(AppIcons.timeline, size: 28, color: dsh.textTertiary.withValues(alpha: 0.6)),
                           const SizedBox(height: 10),
                           Text(l10n.chatTimelineChronicleEmpty, style: TextStyle(color: dsh.textTertiary)),
                         ],
@@ -726,7 +726,7 @@ class _CardHeader extends StatelessWidget {
           ...trailing,
           if (onTap != null) ...[
             const SizedBox(width: 2),
-            Icon(AppIcons.disclosure, size: 12, color: dsh.textTertiary),
+            DshIcon(AppIcons.disclosure, size: 12, color: dsh.textTertiary),
           ],
         ],
       ),
@@ -1025,7 +1025,7 @@ class _ReportLine extends StatelessWidget {
             const SizedBox(width: 6),
             if (report.workedMs > 0) Text(_compactSpan(report.workedMs), style: tiny),
             const SizedBox(width: 2),
-            Icon(AppIcons.disclosure, size: 11, color: dsh.textTertiary),
+            DshIcon(AppIcons.disclosure, size: 11, color: dsh.textTertiary),
           ],
         ),
       ),
@@ -1102,7 +1102,7 @@ class _ReportCard extends StatelessWidget {
                   Text(l10n.chatTimelineCalls(report.toolCount), style: tiny),
                   if (entry.notes > 0) ...[
                     const SizedBox(width: 6),
-                    Icon(AppIcons.chat, size: 11, color: dsh.textTertiary),
+                    DshIcon(AppIcons.chat, size: 11, color: dsh.textTertiary),
                     const SizedBox(width: 2),
                     Text('${entry.notes}', style: tiny),
                   ],
@@ -1367,7 +1367,7 @@ class _DiscussionCard extends StatelessWidget {
             height: 22,
             child: Row(
               children: [
-                Icon(AppIcons.chat, size: 13, color: _talkColor(context)),
+                DshIcon(AppIcons.chat, size: 13, color: _talkColor(context)),
                 const SizedBox(width: 5),
                 Text(
                   l10n.chatTimelineChronicleDiscussions,
@@ -1408,7 +1408,7 @@ class _DiscussionCard extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 3),
                         child: Transform.flip(
                           flipX: true,
-                          child: Icon(AppIcons.reply, size: 12, color: dsh.textTertiary),
+                          child: DshIcon(AppIcons.reply, size: 12, color: dsh.textTertiary),
                         ),
                       ),
                       const SizedBox(width: 6),

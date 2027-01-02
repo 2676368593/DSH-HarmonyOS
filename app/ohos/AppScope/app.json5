@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "com.ztiehan.dshapp",
     "vendor": "ccch1mneyyy",
-    "versionCode": 1000000,
-    "versionName": "2.3.0",
+    "versionCode": 1100002,
+    "versionName": "1.1.0",
     "icon": "$media:layered_image",
     "alternateIcons": [
       {

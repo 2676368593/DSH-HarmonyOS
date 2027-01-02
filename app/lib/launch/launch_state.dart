@@ -312,6 +312,14 @@ class LaunchController extends ChangeNotifier {
         snapshot.icon?.dispose();
         return null;
       }
+      // OHOS: the native launch page (Index.ets) plays the built-in film from
+      // the first window frame, before Flutter is up. Don't mount the Flutter
+      // launch overlay on top of it (which would hold the poster until the
+      // engine is ready, then replay the film).
+      if (custom == null && BuiltinLaunch.nativeFilm) {
+        snapshot.icon?.dispose();
+        return null;
+      }
       // DSHOS: with no launch screen of their own, the built-in launch film
       // is the default motion (no launch_custom preference is written).
       final builtin = custom == null ? await BuiltinLaunch.prepare() : null;

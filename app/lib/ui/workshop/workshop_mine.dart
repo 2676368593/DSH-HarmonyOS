@@ -35,6 +35,7 @@ import 'workshop_mine_text.dart';
 import 'workshop_publish_page.dart';
 import 'workshop_text.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Reads the person's submissions again (pull to refresh on the 我的投稿 tab).
 /// Completes when the read settles; a failure stays in the controllers' state
@@ -508,7 +509,7 @@ class _CreatorStatsCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(AppIcons.workshop, size: 15, color: colors.textTertiary),
+                  DshIcon(AppIcons.workshop, size: 15, color: colors.textTertiary),
                   const SizedBox(width: 6),
                   Text(
                     l10n.workshopMineCreatorStats,

@@ -17,6 +17,7 @@ import '../theme/shapes.dart';
 import '../theme/surfaces.dart';
 import 'companion_bond.dart';
 import 'companion_orb.dart';
+import '../theme/dsh_icon.dart';
 
 /// The top of her panel and of her page: she floats in her ball on the water, and how close you
 /// are is the pearls on it beside her.
@@ -147,7 +148,7 @@ class CompanionPanelTiles extends StatelessWidget {
                     child: Column(
                       spacing: 7,
                       children: [
-                        Icon(tile.icon, size: 20, color: theme.colorScheme.onSurface.withValues(alpha: 0.86)),
+                        DshIcon(tile.icon, size: 20, color: theme.colorScheme.onSurface.withValues(alpha: 0.86)),
                         Text(
                           tile.label,
                           maxLines: 1,
@@ -252,12 +253,12 @@ class CompanionRosterRow extends StatelessWidget {
               if (active)
                 Padding(
                   padding: const EdgeInsets.only(left: 8),
-                  child: Icon(AppIcons.selected, size: 18, color: scheme.primary),
+                  child: DshIcon(AppIcons.selected, size: 18, color: scheme.primary),
                 ),
               if (onMore case final more?)
                 IconButton(
                   tooltip: context.l10n.companionMenu,
-                  icon: Icon(AppIcons.more, size: 20, color: scheme.onSurfaceVariant),
+                  icon: DshIcon(AppIcons.more, size: 20, color: scheme.onSurfaceVariant),
                   onPressed: more,
                 ),
             ],

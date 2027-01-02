@@ -14,6 +14,7 @@ import 'session_deletion.dart';
 import '../../common/pressable.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Replaces the brand row: 全选 on the 20 line, the count centred on the
 /// drawer, 完成 where 新对话 was (same 36 pill, same 10 edge: the drawer's
@@ -275,7 +276,7 @@ class _ActionKey extends StatelessWidget {
                   if (busy)
                     SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2, color: color))
                   else
-                    Icon(icon, size: 22, color: color),
+                    DshIcon(icon, size: 22, color: color),
                   const SizedBox(height: 2),
                   Text(
                     label,

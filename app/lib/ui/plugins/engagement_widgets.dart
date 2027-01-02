@@ -10,6 +10,7 @@ import '../common/brief_notice.dart';
 import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Display order of the 6 reaction tags on plugin detail sheets.
 const pluginReactionOrder = <String>['stable', 'adapted', 'useful', 'polished', 'fun', 'cute'];
@@ -88,13 +89,13 @@ class EngagementInlineRow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (downloads > 0) ...[
-          Icon(AppIcons.downloads, size: 12, color: colors.textTertiary),
+          DshIcon(AppIcons.downloads, size: 12, color: colors.textTertiary),
           const SizedBox(width: 3),
           Text(formatCompactCount(downloads, locale: locale), style: textStyle),
         ],
         if (downloads > 0 && likes > 0) const SizedBox(width: 10),
         if (likes > 0) ...[
-          Icon(liked ? AppIcons.postLikeActive : AppIcons.postLike, size: 12, color: likeColor),
+          DshIcon(liked ? AppIcons.postLikeActive : AppIcons.postLike, size: 12, color: likeColor),
           const SizedBox(width: 3),
           Text(
             formatCompactCount(likes, locale: locale),
@@ -122,7 +123,7 @@ class EngagementDownloadsBadge extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(AppIcons.downloads, size: 14, color: colors.textTertiary),
+        DshIcon(AppIcons.downloads, size: 14, color: colors.textTertiary),
         const SizedBox(width: 4),
         Text(
           '${formatCompactCount(downloads, locale: locale)} ${l10n.marketStatsDownloads}',
@@ -207,7 +208,7 @@ class EngagementLikeButton extends ConsumerWidget {
                   child: CircularProgressIndicator(strokeWidth: 1.8, strokeCap: StrokeCap.round, color: heartColor),
                 )
               else
-                Icon(liked ? AppIcons.postLikeActive : AppIcons.postLike, size: 16, color: heartColor),
+                DshIcon(liked ? AppIcons.postLikeActive : AppIcons.postLike, size: 16, color: heartColor),
               const SizedBox(width: 6),
               Text(
                 label,
@@ -453,7 +454,7 @@ class MarketSortBar extends StatelessWidget {
                 Expanded(child: Text(marketSortLabel(l10n, option))),
                 if (option == selected) ...[
                   const SizedBox(width: 12),
-                  Icon(AppIcons.selected, size: 16, color: scheme.primary),
+                  DshIcon(AppIcons.selected, size: 16, color: scheme.primary),
                 ],
               ],
             ),
@@ -466,14 +467,14 @@ class MarketSortBar extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(AppIcons.manageFolders, size: 13, color: fg),
+              DshIcon(AppIcons.manageFolders, size: 13, color: fg),
               const SizedBox(width: 4),
               Text(
                 marketSortLabel(l10n, selected),
                 style: theme.textTheme.labelMedium?.copyWith(color: fg, height: 1.2),
               ),
               const SizedBox(width: 2),
-              Icon(AppIcons.expand, size: 12, color: fg),
+              DshIcon(AppIcons.expand, size: 12, color: fg),
             ],
           ),
         ),

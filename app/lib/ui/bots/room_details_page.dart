@@ -28,6 +28,7 @@ import 'memory_card.dart';
 import 'working_folder_sheet.dart';
 import 'room_relay_limit_sheet.dart';
 import 'room_chat_page.dart' show GroupApprovalCard;
+import '../theme/dsh_icon.dart';
 
 class RoomDetailsPage extends ConsumerWidget {
   const RoomDetailsPage({super.key, required this.roomId});
@@ -326,7 +327,7 @@ class RoomDetailsPage extends ConsumerWidget {
                 child: TextButton.icon(
                   style: TextButton.styleFrom(foregroundColor: dsh.danger),
                   onPressed: () => _delete(context, ref, room),
-                  icon: const Icon(AppIcons.delete, size: 19),
+                  icon: const DshIcon(AppIcons.delete, size: 19),
                   label: Text(l10n.botsDeleteGroup),
                 ),
               ),

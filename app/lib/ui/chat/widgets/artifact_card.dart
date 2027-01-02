@@ -29,6 +29,7 @@ import '../artifact_preview.dart';
 import '../../common/expand_reveal.dart';
 import 'change_card.dart' show copyPath;
 import 'chat_card.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 一轮结束时的**产物卡**:这一轮交付(`present`)或生成的文件。
 ///
@@ -350,7 +351,7 @@ class _ArtifactTileState extends ConsumerState<ArtifactTile> {
                         tooltip: l10n.chatMoreActions,
                         iconSize: 20,
                         color: dsh.textTertiary,
-                        icon: const Icon(AppIcons.more),
+                        icon: const DshIcon(AppIcons.more),
                         onPressed: _menu,
                       ),
               ),
@@ -412,7 +413,7 @@ class ArtifactThumb extends ConsumerWidget {
   }
 
   Widget _icon(BuildContext context) => Center(
-    child: Icon(artifactIcon(artifact.kind), size: size * 0.5, color: artifactColor(context, artifact.kind)),
+    child: DshIcon(artifactIcon(artifact.kind), size: size * 0.5, color: artifactColor(context, artifact.kind)),
   );
 }
 

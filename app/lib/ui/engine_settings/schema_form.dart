@@ -36,6 +36,7 @@ import 'field_row.dart';
 import 'field_sheets.dart';
 import 'schema_fields.dart';
 import 'bitset_field.dart';
+import '../common/jelly_switch.dart';
 
 export '../../state/engine_settings/schema_sections.dart'
     show SchemaFieldSpec, SchemaFormSection, hasFormFields, schemaSections;
@@ -244,7 +245,7 @@ class SchemaFieldView extends ConsumerWidget {
             badge: badge,
             enabled: enabled,
             onTap: change == null ? null : () => change(!on),
-            trailing: Switch.adaptive(value: on, onChanged: change),
+            trailing: JellySwitch(value: on, onChanged: change),
           ),
         );
 

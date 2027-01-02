@@ -16,6 +16,7 @@ import '../common/app_sheet.dart';
 import '../common/scroll_edge_fade.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「选择消息」: every prompt and reply with a round check; returns the picked
 /// `ChatItem.key`s (null when dismissed).
@@ -441,7 +442,7 @@ class _CheckDot extends StatelessWidget {
           side: picked ? BorderSide.none : BorderSide(color: scheme.outline.withValues(alpha: 0.6), width: 1.5),
         ),
       ),
-      child: picked ? Icon(AppIcons.selected, size: 16, color: scheme.surface) : null,
+      child: picked ? DshIcon(AppIcons.selected, size: 16, color: scheme.surface) : null,
     );
   }
 }

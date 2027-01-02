@@ -14,6 +14,7 @@ import '../../common/sheet_title_bar.dart';
 import '../../settings/settings_widgets.dart' show SettingsTile;
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The ways a message can land on a running DSH turn.
 const allSendModes = {SendMode.steer, SendMode.interrupt, SendMode.queue};
@@ -145,7 +146,7 @@ class SendModeToolbar extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   spacing: 6,
                                   children: [
-                                    Icon(icon, size: 16, color: iconColor),
+                                    DshIcon(icon, size: 16, color: iconColor),
                                     Text(
                                       label,
                                       maxLines: 1,

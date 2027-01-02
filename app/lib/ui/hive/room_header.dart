@@ -8,6 +8,7 @@ import '../theme/theme.dart';
 import 'hive_bits.dart';
 import 'hive_comb.dart';
 import 'hive_recipient.dart';
+import '../theme/dsh_icon.dart';
 
 /// The top of a room: back, what it is about and how far it is, and everybody in it. A tap on
 /// its name opens what else there is to know; everybody, held, is the dial that picks whom the
@@ -155,7 +156,7 @@ class RoomHeader extends StatelessWidget {
                         ? Padding(
                             key: const ValueKey('room-dial-empty'),
                             padding: const EdgeInsets.all(4),
-                            child: Icon(AppIcons.addMember, size: 19, color: scheme.onSurfaceVariant),
+                            child: DshIcon(AppIcons.addMember, size: 19, color: scheme.onSurfaceVariant),
                           )
                         : HiveMarkStack(roomMarks(room), key: const ValueKey('all'), size: 27),
                   ),

@@ -6,6 +6,7 @@ import '../../l10n/l10n.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'pressable.dart';
+import '../theme/dsh_icon.dart';
 
 /// iOS-style search: a filled capsule, no outline. The glass and the clear
 /// key each take a 44 slot, so the field keeps its size with or without text.
@@ -76,7 +77,7 @@ class SearchCapsule extends StatelessWidget {
           hintText: hint,
           hintStyle: style.copyWith(color: dsh.textTertiary),
           contentPadding: EdgeInsets.zero,
-          prefixIcon: Icon(AppIcons.search, size: 20, color: dsh.textTertiary),
+          prefixIcon: DshIcon(AppIcons.search, size: 20, color: dsh.textTertiary),
           prefixIconConstraints: BoxConstraints.tightFor(width: slot, height: height),
           suffixIcon: ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
@@ -101,7 +102,7 @@ class SearchCapsule extends StatelessWidget {
                         child: SizedBox(
                           width: slot,
                           height: height,
-                          child: Icon(AppIcons.clear, size: 18, color: dsh.textTertiary),
+                          child: DshIcon(AppIcons.clear, size: 18, color: dsh.textTertiary),
                         ),
                       ),
                     ),
@@ -143,7 +144,7 @@ class SearchCapsuleButton extends StatelessWidget {
               SizedBox(
                 width: SearchCapsule.slot,
                 height: height,
-                child: Icon(AppIcons.search, size: 20, color: dsh.textTertiary),
+                child: DshIcon(AppIcons.search, size: 20, color: dsh.textTertiary),
               ),
               // The field's own gap between its glass and the text.
               const SizedBox(width: SearchCapsule.textGap),

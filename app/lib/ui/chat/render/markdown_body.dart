@@ -36,6 +36,7 @@ import 'math_syntax.dart';
 import 'stream_repair.dart';
 import 'table_syntax.dart';
 import 'windows_markdown_paths.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 流式光标的占位符(私用区码位)。拼在正文末尾,由 [InlinePattern] 换成
 /// 光标 —— 这样光标跟着最后一段文字走,而不是孤零零掉到正文下面。
@@ -613,7 +614,7 @@ class MarkdownBody extends StatefulWidget {
               alignment: PlaceholderAlignment.middle,
               child: Padding(
                 padding: const EdgeInsetsDirectional.only(end: TaskBox.gap),
-                child: Icon(
+                child: DshIcon(
                   checked ? AppIcons.checkboxOn : AppIcons.checkboxOff,
                   size: TaskBox.size,
                   color: checked ? colors.primary : colors.onSurfaceVariant,

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../feel/feel.dart';
 import '../theme/theme.dart';
 import 'pressable.dart';
+import '../theme/dsh_icon.dart';
 
 /// 磁贴网格:默认两列,列宽相等,同一行的磁贴等高(按较高的那块),
 /// 行距与列距相同([spacing])。最后一行不满时空位留白,列宽不变。
@@ -121,7 +122,7 @@ class FeatureCard extends StatelessWidget {
               art ??
               DecoratedBox(
                 decoration: ShapeDecoration(color: fill, shape: const CircleBorder()),
-                child: Icon(icon, size: 19, color: ink),
+                child: DshIcon(icon, size: 19, color: ink),
               ),
         ),
         const Spacer(),

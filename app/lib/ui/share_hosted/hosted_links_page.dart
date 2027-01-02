@@ -21,6 +21,7 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// 「11 月 24 日到期」「永久有效」「已过期」.
 String hostedExpiryText(HostedLink link, DateTime now) => linkExpiryText(link.expiresAt, now);
@@ -214,7 +215,7 @@ class HostedLinkRow extends StatelessWidget {
       tooltip: tooltip,
       visualDensity: VisualDensity.compact,
       color: colors.textTertiary,
-      icon: Icon(icon, size: 20),
+      icon: DshIcon(icon, size: 20),
       onPressed: onPressed,
     );
     return ListPageRow(

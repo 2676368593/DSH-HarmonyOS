@@ -33,6 +33,7 @@ import '../features/schedules_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'header_schedule_format.dart';
+import '../theme/dsh_icon.dart';
 
 /// Rebuilds the moment a time on screen would read differently (a distance
 /// drops a unit, a day turns over).
@@ -174,7 +175,7 @@ class _HeaderScheduleCapState extends ConsumerState<HeaderScheduleCap> with _Ret
                   color: scheme.onSurface.withValues(alpha: alpha),
                   shape: const CircleBorder(),
                 ),
-                child: Icon(AppIcons.scheduled, size: 18, color: scheme.onSurfaceVariant),
+                child: DshIcon(AppIcons.scheduled, size: 18, color: scheme.onSurfaceVariant),
               ),
             ),
           ),

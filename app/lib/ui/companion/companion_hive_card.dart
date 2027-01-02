@@ -32,6 +32,7 @@ import '../theme/theme.dart';
 import 'companion_keys.dart' show CompanionChanging, companionFade;
 import 'companion_log_rows.dart' show CompanionLogPane;
 import 'companion_talk.dart' show CompanionTalk;
+import '../theme/dsh_icon.dart';
 
 class CompanionHiveCard extends ConsumerStatefulWidget {
   const CompanionHiveCard({super.key, required this.room, this.onStage = false, this.onAskCompanion});
@@ -148,7 +149,7 @@ class _CompanionHiveCardState extends ConsumerState<CompanionHiveCard> {
                     turns: _open ? 0.5 : 0,
                     duration: AppMotion.of(context, AppMotion.collapse),
                     curve: AppMotion.collapseCurve,
-                    child: Icon(AppIcons.expand, size: 14, color: quiet),
+                    child: DshIcon(AppIcons.expand, size: 14, color: quiet),
                   ),
                 ),
             ],
@@ -283,7 +284,7 @@ class _CompanionHiveCardState extends ConsumerState<CompanionHiveCard> {
                       onTap: () => unawaited(showAddHiveMemberSheet(context, room: live, model: model)),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 9),
-                        child: Icon(AppIcons.add, size: 17, color: Theme.of(context).colorScheme.primary),
+                        child: DshIcon(AppIcons.add, size: 17, color: Theme.of(context).colorScheme.primary),
                       ),
                     ),
                 ],

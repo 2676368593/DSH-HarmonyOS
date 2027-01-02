@@ -13,6 +13,7 @@ import '../../theme/theme.dart';
 import 'hue_slider.dart';
 import 'theme_studio_controller.dart';
 import 'theme_studio_controls.dart';
+import '../../theme/dsh_icon.dart';
 
 typedef _Token = ({String key, String zh, String en, String useZh, String useEn});
 
@@ -500,7 +501,7 @@ class _ColorRow extends StatelessWidget {
                 : IconButton(
                     key: ValueKey('theme-color-clear-$id'),
                     tooltip: AppLocale.usesEnglishFallback ? 'Follow the default' : '恢复默认',
-                    icon: Icon(AppIcons.clear, size: 18, color: scheme.onSurfaceVariant),
+                    icon: DshIcon(AppIcons.clear, size: 18, color: scheme.onSurfaceVariant),
                     onPressed: () => onChanged(null),
                   ),
           ),

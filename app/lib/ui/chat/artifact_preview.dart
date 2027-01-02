@@ -54,6 +54,7 @@ import '../web/web_view_page.dart' show RendererGone;
 import 'media/media_video_viewer.dart' show MediaVideoViewerPage;
 import 'preview/page_server.dart';
 import 'preview/zip_listing.dart';
+import '../theme/dsh_icon.dart';
 
 part 'preview/rich_previews.dart';
 
@@ -589,7 +590,7 @@ class _ArtifactPreviewPageState extends ConsumerState<ArtifactPreviewPage> {
           IconButton(
             tooltip: l10n.commonShare,
             onPressed: _busy ? null : () => _act(ArtifactAction.share),
-            icon: Icon(ArtifactAction.share.icon),
+            icon: DshIcon(ArtifactAction.share.icon),
           ),
         ],
       );
@@ -695,7 +696,7 @@ class PreviewNotice extends StatelessWidget {
         child: GlassSurface(
           tier: GlassTier.card,
           circle: true,
-          child: Center(child: Icon(icon, size: 28, color: theme.colorScheme.onSurfaceVariant)),
+          child: Center(child: DshIcon(icon, size: 28, color: theme.colorScheme.onSurfaceVariant)),
         ),
       );
     }
@@ -1818,7 +1819,7 @@ class _Waiting extends StatelessWidget {
             const SizedBox(height: 12),
             TextButton.icon(
               onPressed: onOpen,
-              icon: const Icon(AppIcons.openExternal, size: 18),
+              icon: const DshIcon(AppIcons.openExternal, size: 18),
               label: Text(l10n.viewArtifactPhoneOpen),
             ),
           ],
@@ -1954,7 +1955,7 @@ class _PdfPageState extends State<_PdfPage> {
         builder: (context, snapshot) {
           final bytes = snapshot.data;
           if (bytes == null || bytes.isEmpty) {
-            return snapshot.hasError ? const Center(child: Icon(AppIcons.imageBroken)) : const SizedBox.expand();
+            return snapshot.hasError ? const Center(child: DshIcon(AppIcons.imageBroken)) : const SizedBox.expand();
           }
           return Image(
             image: _image ??= MemoryImage(bytes),

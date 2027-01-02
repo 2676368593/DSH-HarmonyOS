@@ -14,6 +14,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'agent_channel_sheet.dart';
 import 'channel_bits.dart';
+import '../../theme/dsh_icon.dart';
 
 class AgentRouteChip extends ConsumerWidget {
   const AgentRouteChip({super.key, required this.backendId, this.height = 26});
@@ -61,7 +62,7 @@ class AgentRouteChip extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 4,
                 children: [
-                  Icon(active == null ? AppIcons.account : AppIcons.apiKey, size: 13, color: ink),
+                  DshIcon(active == null ? AppIcons.account : AppIcons.apiKey, size: 13, color: ink),
                   Flexible(
                     child: Text(
                       label,
@@ -71,7 +72,7 @@ class AgentRouteChip extends ConsumerWidget {
                       style: theme.textTheme.labelMedium?.copyWith(color: ink, height: 1.2),
                     ),
                   ),
-                  Icon(AppIcons.disclosure, size: 12, color: colors.textTertiary),
+                  DshIcon(AppIcons.disclosure, size: 12, color: colors.textTertiary),
                 ],
               ),
             ),

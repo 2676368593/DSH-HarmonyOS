@@ -34,6 +34,7 @@ import '../common/sheet_title_bar.dart';
 import '../common/sliding_number.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 class DeepSeekImportPane extends ConsumerStatefulWidget {
   const DeepSeekImportPane({super.key, required this.workspaceId});
@@ -270,7 +271,7 @@ class _ChooseView extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 1),
-                      child: Icon(AppIcons.error, size: 16, color: dsh.danger),
+                      child: DshIcon(AppIcons.error, size: 16, color: dsh.danger),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -449,7 +450,7 @@ class _Phases extends StatelessWidget {
                       : Colors.transparent,
                   border: Border.all(color: i <= current ? colors.primary : colors.outlineVariant, width: 1.5),
                 ),
-                child: i < current ? Icon(AppIcons.done, size: 11, color: colors.onPrimary) : null,
+                child: i < current ? DshIcon(AppIcons.done, size: 11, color: colors.onPrimary) : null,
               ),
               const SizedBox(width: 6),
               AnimatedDefaultTextStyle(
@@ -498,7 +499,7 @@ class _DoneView extends StatelessWidget {
               width: 56,
               height: 56,
               decoration: BoxDecoration(shape: BoxShape.circle, color: dsh.successContainer),
-              child: Icon(AppIcons.done, size: 26, color: dsh.success),
+              child: DshIcon(AppIcons.done, size: 26, color: dsh.success),
             ),
           ),
           const SizedBox(height: 14),

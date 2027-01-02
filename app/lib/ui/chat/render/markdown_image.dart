@@ -27,6 +27,7 @@ import '../artifact_preview.dart';
 import '../media/media_paths.dart';
 import '../widgets/image_actions.dart';
 import '../widgets/image_gallery.dart' show ViewerImage;
+import '../../theme/dsh_icon.dart';
 
 /// Largest workspace image a reply downloads from a remote Host just to show
 /// it inline (the Host's own image limit is 20 MiB).
@@ -927,7 +928,7 @@ class _ImagePlaceholder extends StatelessWidget {
               ),
             ),
           ),
-          child: Center(child: Icon(AppIcons.image, size: 22, color: dsh.textTertiary)),
+          child: Center(child: DshIcon(AppIcons.image, size: 22, color: dsh.textTertiary)),
         ),
       ),
     );
@@ -968,7 +969,7 @@ class _ImageError extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(AppIcons.imageBroken, size: 20, color: dsh.textTertiary),
+            DshIcon(AppIcons.imageBroken, size: 20, color: dsh.textTertiary),
             const SizedBox(width: 10),
             Flexible(
               child: Column(

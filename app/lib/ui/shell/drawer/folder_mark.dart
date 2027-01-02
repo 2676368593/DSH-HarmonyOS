@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../state/drawer_view_state.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Emoji a folder can wear (the editor's second row).
 const folderEmoji = ['📁', '💼', '🧪', '📚', '🛠️', '💡', '🎯', '⭐', '🎨'];
@@ -36,9 +37,9 @@ class FolderMarkGlyph extends StatelessWidget {
         style: TextStyle(fontSize: size * 0.82, height: 1, fontFamilyFallback: emojiFontFallback),
       );
     } else if (tint case final t?) {
-      glyph = Icon(AppIcons.folderMark, size: size, color: colors.onIdentity[t % colors.onIdentity.length]);
+      glyph = DshIcon(AppIcons.folderMark, size: size, color: colors.onIdentity[t % colors.onIdentity.length]);
     } else {
-      glyph = Icon(AppIcons.folder, size: size, color: Theme.of(context).colorScheme.onSurfaceVariant);
+      glyph = DshIcon(AppIcons.folder, size: size, color: Theme.of(context).colorScheme.onSurfaceVariant);
     }
     return SizedBox.square(
       dimension: size,

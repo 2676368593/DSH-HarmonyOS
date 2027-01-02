@@ -16,6 +16,7 @@ import '../../chat/widgets/attachments.dart' show AttachButton;
 import '../../chat/widgets/user_bubble.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
 
 enum StudioPreviewPage { chat, newChat }
 
@@ -318,7 +319,7 @@ class _Header extends StatelessWidget {
         tier: GlassTier.chrome,
         style: glass,
         circle: true,
-        child: Center(child: Icon(icon, size: 22, color: colors.onSurface)),
+        child: Center(child: DshIcon(icon, size: 22, color: colors.onSurface)),
       ),
     );
     return Padding(

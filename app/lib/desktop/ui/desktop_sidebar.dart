@@ -47,6 +47,7 @@ import '../this_computer.dart';
 import 'desktop_bits.dart';
 import 'desktop_layout_state.dart';
 import 'desktop_title_bar.dart';
+import '../../ui/theme/dsh_icon.dart';
 
 class DesktopSidebar extends ConsumerWidget {
   const DesktopSidebar({
@@ -298,7 +299,7 @@ class _NavRow extends StatelessWidget {
             left: iconLeft,
             top: 0,
             bottom: 0,
-            child: Icon(icon, size: 18, color: selected ? theme.colorScheme.onSurface : colors.textTertiary),
+            child: DshIcon(icon, size: 18, color: selected ? theme.colorScheme.onSurface : colors.textTertiary),
           ),
           Positioned(
             left: iconLeft + 18 + 12,
@@ -703,7 +704,7 @@ class _UpdatePill extends ConsumerWidget {
                           ),
                         )
                       else
-                        Icon(AppIcons.checkUpdate, size: 15, color: scheme.primary),
+                        DshIcon(AppIcons.checkUpdate, size: 15, color: scheme.primary),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -717,7 +718,7 @@ class _UpdatePill extends ConsumerWidget {
                           ),
                         ),
                       ),
-                      Icon(AppIcons.pageNext, size: 14, color: scheme.primary.withValues(alpha: 0.72)),
+                      DshIcon(AppIcons.pageNext, size: 14, color: scheme.primary.withValues(alpha: 0.72)),
                     ],
                   ),
                 ),

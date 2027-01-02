@@ -30,6 +30,7 @@ import 'hive_bits.dart';
 import 'hive_doing.dart';
 import 'hive_tint.dart';
 import 'room_live.dart' show roomSpan;
+import '../theme/dsh_icon.dart';
 
 /// Where [room] stands: what waits for the person, what is held up, and what got done, the
 /// latest first. A line each, a mark in front that says which of the three it is.
@@ -151,7 +152,7 @@ class _Line extends StatelessWidget {
           height: 20,
           child: Center(
             child: mark == null
-                ? Icon(AppIcons.done, size: 13, color: HiveTint.of(context).honeyInk)
+                ? DshIcon(AppIcons.done, size: 13, color: HiveTint.of(context).honeyInk)
                 : DecoratedBox(
                     decoration: ShapeDecoration(shape: const CircleBorder(), color: mark),
                     child: const SizedBox.square(dimension: 6),

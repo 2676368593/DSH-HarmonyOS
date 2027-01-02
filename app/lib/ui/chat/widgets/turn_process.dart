@@ -12,6 +12,7 @@ import '../../theme/theme.dart';
 import '../chat_rows.dart';
 import 'stream_row.dart';
 import 'tool_images.dart';
+import '../../theme/dsh_icon.dart';
 
 /// 一轮结束后收起的过程:一行安静的摘要,点开在下面按原样列出思考、
 /// 工具调用和中间消息,左边一道细线表示"属于这一轮"([StreamThread])。
@@ -185,7 +186,7 @@ class _TurnProcessState extends State<TurnProcess> with SingleTickerProviderStat
               onTap: _toggle,
               child: Row(
                 children: [
-                  StreamLead(child: Icon(AppIcons.completed, size: 18, color: DshColors.of(context).textTertiary)),
+                  StreamLead(child: DshIcon(AppIcons.completed, size: 18, color: DshColors.of(context).textTertiary)),
                   const SizedBox(width: StreamRow.gap),
                   Expanded(
                     child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: StreamRow.label(context)),

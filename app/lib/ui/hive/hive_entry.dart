@@ -16,6 +16,7 @@ import '../theme/theme.dart';
 import 'hive_bits.dart';
 import 'hive_map.dart' show HiveTint;
 import 'hive_page.dart';
+import '../theme/dsh_icon.dart';
 
 class HiveEntry extends ConsumerWidget {
   const HiveEntry({super.key});
@@ -43,7 +44,7 @@ class HiveEntry extends ConsumerWidget {
           child: Row(
             spacing: 12,
             children: [
-              Icon(AppIcons.hive, size: 24, color: HiveTint.of(context).honey),
+              DshIcon(AppIcons.hive, size: 24, color: HiveTint.of(context).honey),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +62,7 @@ class HiveEntry extends ConsumerWidget {
                 ),
               ),
               HiveMarkStack(marks, size: 22),
-              Icon(AppIcons.disclosure, size: 15, color: DshColors.of(context).textTertiary),
+              DshIcon(AppIcons.disclosure, size: 15, color: DshColors.of(context).textTertiary),
             ],
           ),
         ),

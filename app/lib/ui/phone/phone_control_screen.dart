@@ -53,6 +53,8 @@ import 'phone_widgets.dart';
 import 'restricted_settings_guide.dart';
 import 'screen_text_sheet.dart';
 import 'skydive/skydive_lab_page.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 extension PhoneConfirmModeText on PhoneConfirmMode {
   String get label => switch (this) {
@@ -201,7 +203,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                             subtitle: mode.detail,
                             chevron: false,
                             trailing: mode == current
-                                ? Icon(AppIcons.selected, size: 22, color: Theme.of(sheet).colorScheme.primary)
+                                ? DshIcon(AppIcons.selected, size: 22, color: Theme.of(sheet).colorScheme.primary)
                                 : const SizedBox.square(dimension: 22),
                             onTap: () => Navigator.pop(sheet, mode),
                           ),
@@ -394,7 +396,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                   dimension: 22,
                   child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round),
                 )
-              : Switch(value: status.enabled, onChanged: feelToggle(toggle)),
+              : JellySwitch(value: status.enabled, onChanged: feelToggle(toggle)),
         ),
         if (state.policies?.unlocks.isNotEmpty ?? false)
           Padding(
@@ -604,7 +606,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                                 label: l10n.commonRetry,
                                 onPressed: _dismissSaving ? null : () => unawaited(_retryAutoDismiss()),
                               )
-                            : Switch(
+                            : JellySwitch(
                                 key: const ValueKey('phone-auto-dismiss-switch'),
                                 value: dismiss,
                                 onChanged: feelToggle(_dismissSaving ? null : (value) => unawaited(_setAutoDismiss(value))),
@@ -667,7 +669,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
         subtitle: l10n.phoneIosReturnHint,
         subtitleMaxLines: 3,
         onTap: () => unawaited(_setReturn(!returnAfterDone)),
-        trailing: Switch.adaptive(
+        trailing: JellySwitch(
           value: returnAfterDone,
           onChanged: feelToggle((value) => unawaited(_setReturn(value))),
         ),
@@ -689,7 +691,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                 ? l10n.phoneControlReady
                 : l10n.phoneIosNeedsSetup,
           ),
-          trailing: Switch.adaptive(
+          trailing: JellySwitch(
             value: status.enabled,
             onChanged: feelToggle(state.loaded ? (value) => unawaited(setEnabled(value)) : null),
           ),
@@ -858,7 +860,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
             spot: Spots.phoneAutoCollapse,
             subtitle: context.l10n.phoneAutoCollapseHint,
             onTap: () => unawaited(_setAutoCollapse(!overlay.autoCollapse)),
-            trailing: Switch.adaptive(
+            trailing: JellySwitch(
               value: overlay.autoCollapse,
               onChanged: feelToggle((v) => unawaited(_setAutoCollapse(v))),
             ),
@@ -870,7 +872,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
             spot: Spots.phoneEdgeGlow,
             subtitle: context.l10n.phoneEdgeGlowHint,
             onTap: () => unawaited(_setEdgeGlow(!overlay.edgeGlow)),
-            trailing: Switch.adaptive(
+            trailing: JellySwitch(
               value: overlay.edgeGlow,
               onChanged: feelToggle((v) => unawaited(_setEdgeGlow(v))),
             ),
@@ -887,7 +889,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                 : context.l10n.phoneSystemIslandHint,
             subtitleMaxLines: 3,
             onTap: island.vendor ? () => unawaited(_setSystemIsland(!overlay.systemIsland)) : null,
-            trailing: Switch.adaptive(
+            trailing: JellySwitch(
               value: islandOn,
               onChanged: feelToggle(island.vendor ? (v) => unawaited(_setSystemIsland(v)) : null),
             ),
@@ -899,7 +901,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
             spot: Spots.phoneReturn,
             subtitle: context.l10n.phoneReturnAfterDoneHint,
             onTap: () => unawaited(_setReturn(!returnAfterDone)),
-            trailing: Switch.adaptive(value: returnAfterDone, onChanged: feelToggle((v) => unawaited(_setReturn(v)))),
+            trailing: JellySwitch(value: returnAfterDone, onChanged: feelToggle((v) => unawaited(_setReturn(v)))),
           ),
         ),
       ],
@@ -916,7 +918,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
           titleMaxLines: 2,
           trailing: enabled == null
               ? null
-              : Switch(
+              : JellySwitch(
                   key: const ValueKey('phone-local-ocr-switch'),
                   value: enabled,
                   onChanged: feelToggle(_ocrSaving ? null : (value) => unawaited(_setLocalOcr(value))),

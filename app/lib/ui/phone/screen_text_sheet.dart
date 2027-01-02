@@ -8,6 +8,7 @@ import '../common/brief_notice.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'phone_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Shows what 「读一下当前屏幕」 got back: the text form the model would see, in
 /// a code well, or why reading failed.
@@ -57,7 +58,7 @@ class ScreenTextSheet extends StatelessWidget {
             actions: [
               IconButton(
                 tooltip: l10n.commonCopy,
-                icon: const Icon(AppIcons.copy),
+                icon: const DshIcon(AppIcons.copy),
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: text));
                   if (context.mounted) showBriefNotice(context, l10n.commonCopied);

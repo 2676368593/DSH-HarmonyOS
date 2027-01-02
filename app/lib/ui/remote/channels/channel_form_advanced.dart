@@ -26,6 +26,7 @@ import '../../settings/settings_widgets.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'channel_draft.dart';
+import '../../theme/dsh_icon.dart';
 
 /// At most this many channels to fall back to: more only hides a broken one longer.
 const _fallbackLimit = 2;
@@ -87,7 +88,7 @@ class _ChannelAdvancedSectionState extends State<ChannelAdvancedSection> {
             turns: _open ? 0.5 : 0,
             duration: AppMotion.of(context, AppMotion.collapse),
             curve: AppMotion.collapseCurve,
-            child: const Icon(AppIcons.expand, size: 18),
+            child: const DshIcon(AppIcons.expand, size: 18),
           ),
           onTap: () => setState(() => _open = !_open),
         ),
@@ -267,7 +268,7 @@ class _Pairs extends StatelessWidget {
                       IconButton(
                         tooltip: l10n.commonDelete,
                         visualDensity: VisualDensity.compact,
-                        icon: const Icon(AppIcons.close, size: 18),
+                        icon: const DshIcon(AppIcons.close, size: 18),
                         onPressed: enabled ? () => draft.removePair(pairs, pair) : null,
                       ),
                     ],

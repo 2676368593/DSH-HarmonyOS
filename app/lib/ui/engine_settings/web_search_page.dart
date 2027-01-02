@@ -16,6 +16,7 @@ import '../theme/theme.dart';
 import 'field_row.dart';
 import 'namespace_copy.dart';
 import 'schema_form.dart';
+import '../common/jelly_switch.dart';
 
 /// Provider ids the switch writes, by `web` field and position.
 const webSearchProviders = {
@@ -115,7 +116,7 @@ class _ApiSwitch extends ConsumerWidget {
                 toggle(!api);
               }
             : null,
-        trailing: Switch.adaptive(value: api, onChanged: feelToggle(enabled ? toggle : null)),
+        trailing: JellySwitch(value: api, onChanged: feelToggle(enabled ? toggle : null)),
       ),
     );
   }

@@ -33,6 +33,7 @@ import '../widgets/message_actions.dart' show copyMessage;
 import 'media_card.dart';
 import 'media_format.dart';
 import 'media_image_feedback.dart';
+import '../../theme/dsh_icon.dart';
 
 /// The viewer's measured geometry; `test/media/media_card_test.dart` (viewer).
 abstract final class MediaViewerMetrics {
@@ -522,7 +523,7 @@ class _ActionCapsule extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(icon, size: 20, color: fg),
+                          DshIcon(icon, size: 20, color: fg),
                           const SizedBox(height: 2),
                           Text(
                             label,

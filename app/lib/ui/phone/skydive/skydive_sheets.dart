@@ -32,7 +32,7 @@ class _ModeSheet extends ConsumerWidget {
                   subtitleMaxLines: 2,
                   chevron: false,
                   trailing: s.mode == mode
-                      ? Icon(AppIcons.selected, size: 20, color: Theme.of(context).colorScheme.primary)
+                      ? DshIcon(AppIcons.selected, size: 20, color: Theme.of(context).colorScheme.primary)
                       : null,
                   onTap: () => Navigator.pop(context, mode),
                 ),

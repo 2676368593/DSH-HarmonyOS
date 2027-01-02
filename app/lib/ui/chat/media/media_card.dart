@@ -49,6 +49,7 @@ import 'media_grid.dart';
 import 'media_image_feedback.dart';
 import 'media_viewer.dart';
 import 'media_video_viewer.dart';
+import '../../theme/dsh_icon.dart';
 
 /// What the chat lends a card: generate again, or take a picture back into
 /// generation mode. Null fields leave their actions out.
@@ -363,7 +364,7 @@ class _MediaCellState extends ConsumerState<MediaCell> {
               decoration: BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
               child: Padding(
                 padding: EdgeInsets.all(10),
-                child: Icon(AppIcons.play, size: 28, color: Colors.white),
+                child: DshIcon(AppIcons.play, size: 28, color: Colors.white),
               ),
             ),
           ),
@@ -586,7 +587,7 @@ class _StateBox extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (!cancelled) ...[
-                  Icon(AppIcons.warning, size: 20, color: dsh.textTertiary),
+                  DshIcon(AppIcons.warning, size: 20, color: dsh.textTertiary),
                   const SizedBox(height: 8),
                 ],
                 label,
@@ -768,7 +769,7 @@ class _MediaActionRowState extends ConsumerState<MediaActionRow> {
       style: style,
       icon: busy
           ? SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: muted))
-          : Icon(icon),
+          : DshIcon(icon),
     );
     final regenerate = actions?.regenerate;
     final failed = _meta.status == MediaStatus.failed;

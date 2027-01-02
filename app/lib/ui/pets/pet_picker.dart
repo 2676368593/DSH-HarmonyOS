@@ -27,6 +27,7 @@ import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'pet_sprite.dart';
+import '../theme/dsh_icon.dart';
 
 /// Names for the picker before a pack has loaded (and for 不显示).
 Map<String, String> get petNames => {
@@ -257,7 +258,7 @@ class _ImportOption extends StatelessWidget {
               child: Center(
                 child: busy
                     ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : Icon(AppIcons.add, size: 22, color: scheme.onSurfaceVariant),
+                    : DshIcon(AppIcons.add, size: 22, color: scheme.onSurfaceVariant),
               ),
             ),
           ),

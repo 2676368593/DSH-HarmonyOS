@@ -15,6 +15,8 @@ import '../common/risk_notice.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import 'phone_widgets.dart';
+import '../theme/dsh_icon.dart';
+import '../common/jelly_switch.dart';
 
 String androidShellErrorText(L10n l10n, String code) => switch (code) {
   'disabled' => l10n.androidShellErrorDisabled,
@@ -252,7 +254,7 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
               icon: AppIcons.terminal,
               title: l10n.androidShellEnable,
               titleMaxLines: 2,
-              trailing: Switch(
+              trailing: JellySwitch(
                 key: const ValueKey('android-shell-enable'),
                 value: _status.enabled,
                 onChanged: feelToggle(
@@ -294,7 +296,7 @@ class _AndroidShellPageState extends ConsumerState<AndroidShellPage> {
                 inMutuallyExclusiveGroup: true,
                 child: ListPageRow(
                   key: ValueKey('android-shell-backend-${option.name}'),
-                  leading: Icon(backend == option ? AppIcons.radioOn : AppIcons.radioOff),
+                  leading: DshIcon(backend == option ? AppIcons.radioOn : AppIcons.radioOff),
                   title: switch (option) {
                     AndroidShellBackend.shizuku => 'Shizuku',
                     AndroidShellBackend.adb => l10n.androidShellAdb,

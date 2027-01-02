@@ -10,6 +10,7 @@ import '../../l10n/l10n.dart';
 import '../common/app_sheet.dart';
 import '../common/sheet_title_bar.dart';
 import '../settings/settings_widgets.dart';
+import '../common/jelly_switch.dart';
 
 /// A new name for one of her moves: the dialog owns its field.
 class CompanionLabelDialog extends StatefulWidget {
@@ -120,7 +121,7 @@ class _CompanionAdaptSheetState extends State<CompanionAdaptSheet> {
                     tinted: false,
                     title: l10n.companionAdaptAuto,
                     chevron: false,
-                    trailing: Switch(
+                    trailing: JellySwitch(
                       value: _auto ?? true,
                       onChanged: feelToggle(
                         _auto == null

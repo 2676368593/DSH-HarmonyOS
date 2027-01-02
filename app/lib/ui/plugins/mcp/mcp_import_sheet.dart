@@ -19,6 +19,7 @@ import '../../common/sheet_title_bar.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import 'custom_mcp_errors.dart';
+import '../../theme/dsh_icon.dart';
 
 /// Shows the import sheet; true when something was imported.
 Future<bool> showMcpImportSheet(BuildContext context) async =>
@@ -331,7 +332,7 @@ class _ResultRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(padding: const EdgeInsets.only(top: 2), child: Icon(icon, size: 18, color: color)),
+          Padding(padding: const EdgeInsets.only(top: 2), child: DshIcon(icon, size: 18, color: color)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

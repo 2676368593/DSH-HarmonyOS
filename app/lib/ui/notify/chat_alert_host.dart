@@ -16,6 +16,7 @@ import '../bots/bot_alerts.dart';
 import '../common/discard_guard.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Put it once inside the home route (the home shell does). It keeps the
 /// alert controller alive, feeds it the app lifecycle and whether the chat is
@@ -295,7 +296,7 @@ class AlertBanner extends StatelessWidget {
             children: [
               DecoratedBox(
                 decoration: ShapeDecoration(color: bg, shape: const CircleBorder()),
-                child: SizedBox.square(dimension: 32, child: Icon(icon, size: 18, color: fg)),
+                child: SizedBox.square(dimension: 32, child: DshIcon(icon, size: 18, color: fg)),
               ),
               const SizedBox(width: 12),
               Expanded(

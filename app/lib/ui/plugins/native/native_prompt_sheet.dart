@@ -13,6 +13,8 @@ import '../../common/list_page_row.dart';
 import '../../common/sheet_title_bar.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 /// Opens a modal sheet collecting 1–3 structured fields for [prompt].
 /// Returns the validated field values map on submit, or null when cancelled.
@@ -157,7 +159,7 @@ class _NativePromptSheetState extends State<_NativePromptSheet> {
                   children: [
                     Row(
                       children: [
-                        Icon(icon, size: 14, color: colors.textTertiary),
+                        DshIcon(icon, size: 14, color: colors.textTertiary),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
@@ -240,7 +242,7 @@ class _NativePromptSheetState extends State<_NativePromptSheet> {
                 key: ValueKey('native-prompt-field-${field.name}'),
                 title: field.label,
                 onTap: () => set(!value),
-                trailing: Switch.adaptive(value: value, onChanged: feelToggle(set)),
+                trailing: JellySwitch(value: value, onChanged: feelToggle(set)),
               ),
             ),
           ],

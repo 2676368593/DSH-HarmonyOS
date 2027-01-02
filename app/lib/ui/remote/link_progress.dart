@@ -5,6 +5,7 @@ import '../../l10n/l10n.dart';
 import '../../state/hosts_state.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// Step-by-step connect progress: 连接服务器 → 验证主机指纹 → 启动 DSH →
 /// 建立隧道 → 登录, each done / running / failed / waiting, with the error
@@ -69,8 +70,8 @@ class _StepRow extends StatelessWidget {
     final scheme = theme.colorScheme;
     final colors = DshColors.of(context);
     final Widget mark = switch (state) {
-      _StepState.done => Icon(AppIcons.success, size: 20, color: colors.success),
-      _StepState.failed => Icon(AppIcons.stepFailed, size: 20, color: colors.danger),
+      _StepState.done => DshIcon(AppIcons.success, size: 20, color: colors.success),
+      _StepState.failed => DshIcon(AppIcons.stepFailed, size: 20, color: colors.danger),
       _StepState.running => SizedBox.square(
         dimension: 20,
         child: Padding(
@@ -78,7 +79,7 @@ class _StepRow extends StatelessWidget {
           child: CircularProgressIndicator(strokeWidth: 2.2, color: scheme.primary),
         ),
       ),
-      _StepState.waiting => Icon(AppIcons.pending, size: 20, color: colors.textDisabled),
+      _StepState.waiting => DshIcon(AppIcons.pending, size: 20, color: colors.textDisabled),
     };
     final textColor = switch (state) {
       _StepState.waiting => colors.textTertiary,
@@ -161,7 +162,7 @@ class _LinkErrorBoxState extends State<LinkErrorBox> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 1),
-                  child: Icon(security ? AppIcons.securityWarning : AppIcons.error, size: 18, color: fg),
+                  child: DshIcon(security ? AppIcons.securityWarning : AppIcons.error, size: 18, color: fg),
                 ),
                 const SizedBox(width: 10),
                 Expanded(

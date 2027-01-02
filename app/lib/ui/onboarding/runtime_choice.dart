@@ -14,6 +14,7 @@ import '../common/pressable.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'onboarding_scaffold.dart';
+import '../theme/dsh_icon.dart';
 
 /// Where DSH runs, or 酒馆 without it.
 enum RuntimeOption { local, remote, tavern }
@@ -227,7 +228,7 @@ class RuntimeOptionCard extends StatelessWidget {
                   ),
                   child: SizedBox.square(
                     dimension: glyph,
-                    child: Icon(icon, size: 22, color: scheme.onSurfaceVariant),
+                    child: DshIcon(icon, size: 22, color: scheme.onSurfaceVariant),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -259,7 +260,7 @@ class RuntimeOptionCard extends StatelessWidget {
                 const SizedBox(width: 12),
                 AnimatedSwitcher(
                   duration: duration,
-                  child: Icon(
+                  child: DshIcon(
                     selected ? AppIcons.radioOn : AppIcons.radioOff,
                     key: ValueKey(selected),
                     size: mark,

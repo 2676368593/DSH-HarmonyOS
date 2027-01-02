@@ -15,6 +15,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'onboarding_scaffold.dart';
 import '../common/brief_notice.dart';
+import '../theme/dsh_icon.dart';
 
 /// Removes whitespace a copy/paste may have picked up; keys never contain spaces.
 String normalizeApiKey(String raw) => raw.replaceAll(RegExp(r'\s'), '');
@@ -221,12 +222,12 @@ class _ApiKeyPageState extends ConsumerState<ApiKeyPage> with FieldPaste<ApiKeyP
               else
                 IconButton(
                   tooltip: l10n.shellClearField,
-                  icon: const Icon(AppIcons.close, size: 20),
+                  icon: const DshIcon(AppIcons.close, size: 20),
                   onPressed: _controller.clear,
                 ),
               IconButton(
                 tooltip: _obscure ? l10n.shellShow : l10n.commonHide,
-                icon: Icon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
+                icon: DshIcon(_obscure ? AppIcons.showSecret : AppIcons.hideSecret, size: 20),
                 onPressed: () => setState(() => _obscure = !_obscure),
               ),
               const SizedBox(width: 4),
@@ -243,7 +244,7 @@ class _ApiKeyPageState extends ConsumerState<ApiKeyPage> with FieldPaste<ApiKeyP
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 1),
-              child: Icon(
+              child: DshIcon(
                 warning == null ? AppIcons.lock : AppIcons.info,
                 size: 15,
                 color: warning == null ? colors.textTertiary : colors.warning,
@@ -280,7 +281,7 @@ class _ApiKeyPageState extends ConsumerState<ApiKeyPage> with FieldPaste<ApiKeyP
               ),
             ),
             const SizedBox(width: 12),
-            Icon(AppIcons.openLink, size: 18, color: colors.textTertiary),
+            DshIcon(AppIcons.openLink, size: 18, color: colors.textTertiary),
           ],
         ),
       ),

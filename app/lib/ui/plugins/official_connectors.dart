@@ -20,6 +20,7 @@ import '../theme/theme.dart';
 import 'connector_accounts.dart';
 import 'plugin_actions.dart';
 import 'plugin_detail_sheet.dart';
+import '../common/jelly_switch.dart';
 
 enum OfficialConnector {
   feishu('feishu'),
@@ -170,7 +171,7 @@ class _OfficialConnectorsCardState extends ConsumerState<OfficialConnectorsCard>
     if (installing || (bundle != null && _switching.contains(bundle.name))) {
       trailing = const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 1.8));
     } else if (bundle != null) {
-      trailing = Switch.adaptive(value: bundle.enabled, onChanged: (on) => _switch(bundle, on));
+      trailing = JellySwitch(value: bundle.enabled, onChanged: (on) => _switch(bundle, on));
     } else if (!host.safeMode && !host.installRefused) {
       trailing = OutlinedButton(
         style: OutlinedButton.styleFrom(

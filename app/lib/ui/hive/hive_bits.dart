@@ -19,6 +19,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'hive_doing.dart';
 import 'hive_tint.dart';
+import '../theme/dsh_icon.dart';
 
 /// How long ago [time] was at [now], both in milliseconds.
 String hiveAgo(L10n l10n, int time, int now) {
@@ -93,7 +94,7 @@ class HiveGlyph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => agent == HiveCell.you
-      ? Icon(AppIcons.account, size: size, color: Theme.of(context).colorScheme.onSurfaceVariant)
+      ? DshIcon(AppIcons.account, size: size, color: Theme.of(context).colorScheme.onSurfaceVariant)
       : AgentGlyph(id: agent, label: name, size: size);
 }
 
@@ -443,7 +444,7 @@ class _HiveInputState extends State<HiveInput> {
                       duration: AppMotion.of(context, AppMotion.quick),
                       curve: AppMotion.std,
                       decoration: ShapeDecoration(shape: const CircleBorder(), color: ready ? scheme.primary : well),
-                      child: Icon(
+                      child: DshIcon(
                         AppIcons.send,
                         size: widget.height * 0.44,
                         color: ready ? scheme.onPrimary : DshColors.of(context).textTertiary,
@@ -549,7 +550,7 @@ class HiveChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               spacing: 5,
               children: [
-                if (icon case final icon?) Icon(icon, size: 13, color: scheme.onSurfaceVariant),
+                if (icon case final icon?) DshIcon(icon, size: 13, color: scheme.onSurfaceVariant),
                 Flexible(
                   child: Text(
                     label,
@@ -640,7 +641,7 @@ class _HiveStepsState extends State<HiveSteps> {
                       ),
                     ),
                   ),
-                  if (steps.length > 1) Icon(AppIcons.expand, size: 11, color: colors.textTertiary),
+                  if (steps.length > 1) DshIcon(AppIcons.expand, size: 11, color: colors.textTertiary),
                 ],
               ),
             ),
@@ -658,7 +659,7 @@ class _HiveStepsState extends State<HiveSteps> {
                           SizedBox.square(
                             dimension: 12,
                             child: index < at
-                                ? Icon(AppIcons.done, size: 12, color: tint.honeyInk)
+                                ? DshIcon(AppIcons.done, size: 12, color: tint.honeyInk)
                                 : Center(
                                     child: DecoratedBox(
                                       decoration: BoxDecoration(

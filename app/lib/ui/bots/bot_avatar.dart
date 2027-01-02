@@ -13,6 +13,7 @@ import '../fx/bot_avatar/bot_avatar.dart' as fx;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'bot_format.dart';
+import '../theme/dsh_icon.dart';
 
 /// The Bot's color for the current theme.
 Color botInk(BuildContext context, String color) =>
@@ -161,7 +162,7 @@ class RoomAvatar extends StatelessWidget {
             color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.07),
             shape: const CircleBorder(),
           ),
-          child: Icon(AppIcons.groupChat, size: size * 0.5, color: DshColors.of(context).textTertiary),
+          child: DshIcon(AppIcons.groupChat, size: size * 0.5, color: DshColors.of(context).textTertiary),
         ),
       );
     }

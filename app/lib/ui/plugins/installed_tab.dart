@@ -21,6 +21,7 @@ import 'plugin_actions.dart';
 import 'plugin_detail_sheet.dart';
 import 'plugin_widgets.dart';
 import 'plugins_screen.dart';
+import '../common/jelly_switch.dart';
 
 /// 「已安装」: third-party bundles of the profile, then DSH's own optional
 /// and on-demand bundles. Infrastructure bundles (dsh-base, web-app, ...)
@@ -231,7 +232,7 @@ class BundleTile extends ConsumerWidget {
         },
       );
     } else if (switchable || readOnly && (bundle.installed || bundle.optional)) {
-      trailing = Switch.adaptive(
+      trailing = JellySwitch(
         value: bundle.enabled,
         onChanged: feelToggle(
           readOnly

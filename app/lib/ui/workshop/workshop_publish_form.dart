@@ -43,6 +43,7 @@ import 'workshop_publish_preview.dart';
 import 'workshop_publish_text.dart';
 import 'workshop_text.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// The page's frame at every step: the title, one column, and the step's
 /// primary button (when it has one) pinned above the keyboard.
@@ -818,7 +819,7 @@ class WorkshopPublishRights extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(
+                      DshIcon(
                         ticked ? AppIcons.checkboxOn : AppIcons.checkboxOff,
                         size: 22,
                         color: ticked ? theme.colorScheme.primary : colors.textTertiary,

@@ -54,6 +54,7 @@ import 'hive_tint.dart';
 import 'room_entries.dart';
 import 'room_live.dart' show roomSpan;
 import 'room_made.dart';
+import '../theme/dsh_icon.dart';
 
 /// The column the marks stand in, and the air between it and the words.
 const _mark = 28.0, _markGap = 10.0;
@@ -894,7 +895,7 @@ class _Turn extends StatelessWidget {
     turns: open ? 0.5 : 0,
     duration: AppMotion.of(context, AppMotion.collapse),
     curve: AppMotion.collapseCurve,
-    child: Icon(AppIcons.expand, size: 11, color: DshColors.of(context).textTertiary),
+    child: DshIcon(AppIcons.expand, size: 11, color: DshColors.of(context).textTertiary),
   );
 }
 

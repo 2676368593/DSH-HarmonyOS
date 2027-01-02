@@ -28,6 +28,8 @@ import '../../theme/theme.dart';
 import '../settings_widgets.dart';
 import 'media_shared.dart';
 import 'media_url_sheet.dart';
+import '../../theme/dsh_icon.dart';
+import '../../common/jelly_switch.dart';
 
 /// The plugin's `keyRef` / credential-name pattern.
 const _credentialRefPattern = r'^[A-Za-z_][A-Za-z0-9_]{0,127}$';
@@ -174,7 +176,7 @@ class _MediaServiceDetailBody extends ConsumerWidget {
       child: EngineFieldRow(
         title: l10n.engineFieldEnabled,
         subtitle: l10n.mediaSettingsEnabledHint,
-        trailing: Switch.adaptive(
+        trailing: JellySwitch(
           value: service.enabled,
           onChanged: feelToggle(editable ? (on) => unawaited(save(service.copyWith(enabled: on))) : null),
         ),
@@ -211,7 +213,7 @@ class _MediaServiceDetailBody extends ConsumerWidget {
         child: EngineFieldRow(
           title: title,
           subtitle: note,
-          trailing: Switch.adaptive(
+          trailing: JellySwitch(
             value: on,
             onChanged: feelToggle(
               editable && !last ? (value) => unawaited(save(service.withModel(id, on: value))) : null,
@@ -455,7 +457,7 @@ class _MediaServiceDetailBody extends ConsumerWidget {
             child: TextButton.icon(
               style: TextButton.styleFrom(foregroundColor: colors.danger),
               onPressed: editable ? () => unawaited(_delete(context, ref, service, services, title)) : null,
-              icon: const Icon(AppIcons.delete, size: 19),
+              icon: const DshIcon(AppIcons.delete, size: 19),
               label: Text(l10n.mediaSettingsDelete),
             ),
           ),

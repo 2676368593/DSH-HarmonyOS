@@ -36,6 +36,7 @@ import 'reset_outcome.dart';
 import 'root_maintenance_banner.dart';
 import 'log_view.dart';
 import 'workspace_recovery_settings.dart';
+import '../theme/dsh_icon.dart';
 
 /// `rN-dsh…-HASH` → `rN · HASH8`; anything else is shown as is.
 String shortRuntimeVersion(String? v) {
@@ -385,7 +386,7 @@ class _Capsule extends StatelessWidget {
                               padding: const EdgeInsets.all(2.5),
                               child: CircularProgressIndicator(strokeWidth: 2, color: fg),
                             )
-                          : Icon(icon, size: 20, color: fg),
+                          : DshIcon(icon, size: 20, color: fg),
                     ),
                     const SizedBox(width: 6),
                     Flexible(
@@ -591,7 +592,7 @@ class _RelocationNote extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(AppIcons.warning, size: 20, color: colors.warning),
+          DshIcon(AppIcons.warning, size: 20, color: colors.warning),
           const SizedBox(width: 10),
           Expanded(
             child: Text(

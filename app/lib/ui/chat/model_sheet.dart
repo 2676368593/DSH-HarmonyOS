@@ -31,6 +31,7 @@ import '../providers/providers_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'composer.dart';
+import '../theme/dsh_icon.dart';
 
 /// 模型名的短写:去掉重复的厂商路径(`deepseek/deepseek-…`)和 "DeepSeek-" 前缀,连字符换空格,
 /// 首字母大写。`DeepSeek-V4-Pro` → `V4 Pro`;`deepseek/deepseek-v4.1-flash` → `V4.1 Flash`。
@@ -283,7 +284,7 @@ class ModelChip extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Flexible(child: chipLabel),
-                  Icon(AppIcons.expand, size: _chevron, color: theme.colorScheme.onSurfaceVariant),
+                  DshIcon(AppIcons.expand, size: _chevron, color: theme.colorScheme.onSurfaceVariant),
                 ],
               ),
             ),
@@ -618,7 +619,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
             if (active && catalog != null && !view.readOnly && officialCatalogUnavailable(catalog))
               TextButton.icon(
                 onPressed: () => ref.invalidate(modelCatalogProvider),
-                icon: const Icon(AppIcons.retry),
+                icon: const DshIcon(AppIcons.retry),
                 label: Text('OpenAI · ${l10n.engineSubscriptionModelsFailed} · ${l10n.commonRetry}'),
               ),
             body,
@@ -763,7 +764,7 @@ class ManageModelsLink extends StatelessWidget {
           children: [
             Text(l10n.nearbyManageModels),
             const SizedBox(width: 2),
-            const Icon(AppIcons.disclosure, size: 14),
+            const DshIcon(AppIcons.disclosure, size: 14),
           ],
         ),
       ),
@@ -1101,7 +1102,7 @@ class _CheckMark extends StatelessWidget {
               duration: AppMotion.of(context, AppMotion.quick),
               child: DecoratedBox(
                 decoration: ShapeDecoration(color: colors.primary, shape: const CircleBorder()),
-                child: Icon(AppIcons.selected, size: 14, color: colors.onPrimary),
+                child: DshIcon(AppIcons.selected, size: 14, color: colors.onPrimary),
               ),
             ),
           ),

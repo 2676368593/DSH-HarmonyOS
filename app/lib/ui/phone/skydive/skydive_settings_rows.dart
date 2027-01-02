@@ -202,7 +202,7 @@ class _SwitchRow extends StatelessWidget {
       subtitle: subtitle,
       subtitleMaxLines: 4,
       onTap: onChanged == null ? null : () => onChanged!(!value),
-      trailing: Switch(key: switchKey, value: value, onChanged: feelToggle(onChanged)),
+      trailing: JellySwitch(key: switchKey, value: value, onChanged: feelToggle(onChanged)),
     ),
   );
 }

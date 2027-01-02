@@ -17,6 +17,7 @@ import '../theme/theme.dart';
 import 'bot_avatar.dart';
 import 'room_chat_page.dart';
 import 'bot_creation_scope.dart';
+import '../theme/dsh_icon.dart';
 
 /// DS Bot's limit on members of one group.
 const roomMaxMembers = 12;
@@ -176,7 +177,7 @@ class _NewRoomSheetState extends ConsumerState<NewRoomSheet> {
                                         ],
                                       ),
                                     ),
-                                    Icon(
+                                    DshIcon(
                                       _picked.contains(bot.id) ? AppIcons.radioOn : AppIcons.radioOff,
                                       size: 22,
                                       color: _picked.contains(bot.id) ? theme.colorScheme.primary : dsh.textTertiary,

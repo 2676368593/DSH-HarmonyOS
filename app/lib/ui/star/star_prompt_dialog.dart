@@ -27,6 +27,7 @@ import '../../state/star_prompt.dart';
 import '../common/app_dialog.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import '../theme/dsh_icon.dart';
 
 /// What the dialog was left with (null: back, or a tap outside).
 enum StarPromptChoice {
@@ -184,7 +185,7 @@ class StarPromptDialog extends StatelessWidget {
                   key: const ValueKey('star-go'),
                   style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10)),
                   onPressed: () => Navigator.pop(context, StarPromptChoice.star),
-                  icon: Icon(AppIcons.starProject, size: scale.scale(18)),
+                  icon: DshIcon(AppIcons.starProject, size: scale.scale(18)),
                   label: Text(l10n.starPromptStar, textAlign: TextAlign.center),
                 ),
                 const SizedBox(height: 6),

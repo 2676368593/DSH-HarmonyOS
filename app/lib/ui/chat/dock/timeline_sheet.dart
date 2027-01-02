@@ -35,6 +35,7 @@ import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../run_info.dart' show formatSpan;
 import 'timeline_bar.dart';
+import '../../theme/dsh_icon.dart';
 
 part 'timeline_chronicle_view.dart';
 part 'timeline_detail.dart';
@@ -584,7 +585,7 @@ class _OverviewState extends State<_Overview> {
       if (blocked.isNotEmpty)
         facts(
           items: blocked,
-          glyph: Icon(AppIcons.error, size: 12, color: dsh.warning),
+          glyph: DshIcon(AppIcons.error, size: 12, color: dsh.warning),
           label: l10n.chatTimelineBlocked,
           color: dsh.warning,
           text: (t) => t.note.isEmpty ? t.title : '${t.title} · ${t.note}',
@@ -593,7 +594,7 @@ class _OverviewState extends State<_Overview> {
       if (asks.isNotEmpty)
         facts(
           items: asks,
-          glyph: Icon(AppIcons.info, size: 12, color: colors.primary),
+          glyph: DshIcon(AppIcons.info, size: 12, color: colors.primary),
           label: l10n.chatTimelineAsk,
           color: colors.primary,
           text: (s) => s,
@@ -676,7 +677,7 @@ class _OverviewState extends State<_Overview> {
                                       iconSize: 18,
                                       tooltip: l10n.chatTimelineActions,
                                       onPressed: onActions,
-                                      icon: Icon(AppIcons.more, color: dsh.textTertiary),
+                                      icon: DshIcon(AppIcons.more, color: dsh.textTertiary),
                                     ),
                                   ),
                               ],
@@ -876,7 +877,7 @@ class _Fact extends StatelessWidget {
           const SizedBox(width: 4),
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Icon(AppIcons.disclosure, size: 11, color: dsh.textTertiary),
+            child: DshIcon(AppIcons.disclosure, size: 11, color: dsh.textTertiary),
           ),
         ],
       ],
@@ -1009,7 +1010,7 @@ class _TaskRow extends StatelessWidget {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(AppIcons.chat, size: 12, color: dsh.textTertiary),
+                                  DshIcon(AppIcons.chat, size: 12, color: dsh.textTertiary),
                                   const SizedBox(width: 2),
                                   Text('${notes.length}', style: tiny),
                                 ],
@@ -1052,7 +1053,7 @@ class _TaskRow extends StatelessWidget {
                               turns: open ? 0.5 : 0,
                               duration: duration,
                               curve: AppMotion.glide,
-                              child: Icon(AppIcons.expand, size: 12, color: dsh.textTertiary.withValues(alpha: 0.75)),
+                              child: DshIcon(AppIcons.expand, size: 12, color: dsh.textTertiary.withValues(alpha: 0.75)),
                             ),
                           ],
                         ],
@@ -1157,7 +1158,7 @@ class _StatusGlyph extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final dsh = DshColors.of(context);
     final Widget glyph = switch (status) {
-      'done' => Icon(AppIcons.done, size: 15, color: dsh.success),
+      'done' => DshIcon(AppIcons.done, size: 15, color: dsh.success),
       'active' => Stack(
         alignment: Alignment.center,
         children: [
@@ -1173,8 +1174,8 @@ class _StatusGlyph extends StatelessWidget {
           ),
         ],
       ),
-      'paused' => Icon(AppIcons.paused, size: 15, color: dsh.textTertiary),
-      'blocked' => Icon(AppIcons.error, size: 15, color: dsh.warning),
+      'paused' => DshIcon(AppIcons.paused, size: 15, color: dsh.textTertiary),
+      'blocked' => DshIcon(AppIcons.error, size: 15, color: dsh.warning),
       _ => CustomPaint(
         size: const Size.square(14),
         painter: _Ring(value: 0, color: dsh.textTertiary.withValues(alpha: 0.8)),
@@ -1651,7 +1652,7 @@ class _NoteComposerState extends State<_NoteComposer> {
                 builder: (context, value, _) => FilledButton.icon(
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
                   onPressed: value.text.trim().isEmpty ? null : _send,
-                  icon: const Icon(AppIcons.send, size: 18),
+                  icon: const DshIcon(AppIcons.send, size: 18),
                   label: Text(l10n.chatTimelineNoteSend),
                 ),
               ),
@@ -1686,7 +1687,7 @@ class _ActionChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 13, color: colors.primary),
+              DshIcon(icon, size: 13, color: colors.primary),
               const SizedBox(width: 4),
               Text(label, style: theme.textTheme.labelMedium!.copyWith(color: colors.primary)),
             ],
@@ -1723,7 +1724,7 @@ class _MoreToggle extends StatelessWidget {
               turns: forward ? 0 : (open ? 0.25 : 0),
               duration: AppMotion.of(context, AppMotion.standard),
               curve: AppMotion.glide,
-              child: Icon(AppIcons.disclosure, size: 12, color: color),
+              child: DshIcon(AppIcons.disclosure, size: 12, color: color),
             ),
             const SizedBox(width: 4),
             Flexible(
@@ -1809,7 +1810,7 @@ class _Thread extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Transform.flip(flipX: true, child: Icon(AppIcons.reply, size: 12, color: dsh.textTertiary)),
+                    child: Transform.flip(flipX: true, child: DshIcon(AppIcons.reply, size: 12, color: dsh.textTertiary)),
                   ),
                   const SizedBox(width: 6),
                   Expanded(

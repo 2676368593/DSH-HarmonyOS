@@ -10,6 +10,7 @@ import '../settings/index/spots.dart' show SettingSpot;
 import '../theme/theme.dart';
 import 'app_sheet.dart' show groupTitleStyle;
 import 'overview_card.dart' show OverviewChevron;
+import '../theme/dsh_icon.dart';
 
 /// 列表页的行:
 ///
@@ -114,7 +115,7 @@ class ListPageRow extends StatelessWidget {
         leading ??
         (icon == null
             ? null
-            : Icon(icon, size: 20, color: iconColor ?? (danger ? colors.danger : scheme.onSurfaceVariant)));
+            : DshIcon(icon, size: 20, color: iconColor ?? (danger ? colors.danger : scheme.onSurfaceVariant)));
     final resolvedTitle = title ?? spot!.title(context.l10n);
     final resolvedTitleStyle =
         titleStyle ??

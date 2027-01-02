@@ -20,6 +20,7 @@ import 'hive_tint.dart';
 import 'room_entries.dart';
 import 'room_rows.dart';
 import 'room_slack.dart';
+import '../theme/dsh_icon.dart';
 
 class RoomTalk extends StatefulWidget {
   const RoomTalk({
@@ -240,7 +241,7 @@ class _ToNow extends StatelessWidget {
                         theme.textTheme.labelLarge!.copyWith(color: ink, fontWeight: FontWeight.w600),
                       ),
                     ),
-                  Icon(AppIcons.scrollToBottom, size: 15, color: ink),
+                  DshIcon(AppIcons.scrollToBottom, size: 15, color: ink),
                 ],
               ),
             ),

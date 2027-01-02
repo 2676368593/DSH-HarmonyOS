@@ -28,6 +28,7 @@ import '../settings/search/settings_search_page.dart';
 import '../settings/settings_screen.dart';
 import 'feature_catalog.dart';
 import 'feature_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens DSH Web on a target; tests swap it for a recorder.
 typedef DshWebOpener = void Function(BuildContext context, WidgetRef ref, DshWebTarget target);
@@ -200,7 +201,7 @@ class FeatureTileFor extends ConsumerWidget {
               padding: EdgeInsets.zero,
               iconSize: FeatureCard.cornerIcon,
               onPressed: enabled ? onOpenWeb : null,
-              icon: Icon(AppIcons.webApp, color: scheme.onSurfaceVariant),
+              icon: DshIcon(AppIcons.webApp, color: scheme.onSurfaceVariant),
             ),
       onTap: onOpen,
     );

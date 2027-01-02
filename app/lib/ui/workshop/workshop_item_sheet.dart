@@ -34,6 +34,7 @@ import 'workshop_publish_text.dart' show workshopLicenseText;
 import 'workshop_text.dart';
 import 'workshop_theme_preview_sheet.dart';
 import 'workshop_widgets.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens [item]'s detail. [onReport] shows 举报 in the title row.
 Future<void> showWorkshopItemSheet(BuildContext context, WorkshopItemState item, {ValueChanged<WorkshopEntry>? onReport}) {
@@ -217,7 +218,7 @@ class _WorkshopItemSheetState extends ConsumerState<WorkshopItemSheet> {
             if (widget.onReport case final report? when !gone)
               IconButton(
                 tooltip: l10n.workshopReport,
-                icon: Icon(AppIcons.report, size: 20, color: colors.textTertiary),
+                icon: DshIcon(AppIcons.report, size: 20, color: colors.textTertiary),
                 onPressed: () => report(item.entry),
               ),
           ],
@@ -485,7 +486,7 @@ class _Action extends StatelessWidget {
           OutlinedButton.icon(
             key: const ValueKey('workshop-theme-preview-button'),
             style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
-            icon: const Icon(AppIcons.preview, size: 18),
+            icon: const DshIcon(AppIcons.preview, size: 18),
             label: Text(l10n.workshopThemePreviewAction, maxLines: 1, overflow: TextOverflow.ellipsis),
             onPressed: preview,
           ),

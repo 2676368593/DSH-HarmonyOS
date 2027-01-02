@@ -32,6 +32,7 @@ import 'companion_keys.dart' show companionFade;
 import 'companion_log_entries.dart';
 import 'companion_log_rows.dart';
 import 'companion_talk.dart';
+import '../theme/dsh_icon.dart';
 
 /// Opens the live appearance editor for 伙伴小屋.
 Future<void> showCompanionAppearanceSheet(BuildContext context, {String? companionName}) => showAppSheet<void>(
@@ -428,7 +429,7 @@ class _BackdropKindCard extends StatelessWidget {
                     width: 26,
                     height: 26,
                     decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.24), shape: BoxShape.circle),
-                    child: Icon(icon, size: 14, color: Colors.white.withValues(alpha: 0.92)),
+                    child: DshIcon(icon, size: 14, color: Colors.white.withValues(alpha: 0.92)),
                   ),
                 ),
               ),
@@ -554,7 +555,7 @@ class _CustomImageControls extends StatelessWidget {
               Expanded(
                 child: FilledButton.tonalIcon(
                   onPressed: picking ? null : onPick,
-                  icon: Icon(AppIcons.gallery, size: 17),
+                  icon: DshIcon(AppIcons.gallery, size: 17),
                   label: Text(hasImage ? l10n.companionBackdropChangeImage : l10n.companionBackdropPickImage),
                   style: FilledButton.styleFrom(
                     shape: const StadiumBorder(),
@@ -766,7 +767,7 @@ class _AccentDotChoice extends StatelessWidget {
               child: AnimatedSwitcher(
                 duration: duration,
                 child: selected
-                    ? Icon(AppIcons.selected, key: const ValueKey('on'), size: 15, color: onDot)
+                    ? DshIcon(AppIcons.selected, key: const ValueKey('on'), size: 15, color: onDot)
                     : const SizedBox.shrink(key: ValueKey('off')),
               ),
             ),

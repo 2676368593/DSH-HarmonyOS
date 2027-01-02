@@ -30,6 +30,7 @@ import 'hive_member_config_sheet.dart';
 import 'hive_mode_badge.dart';
 import 'hive_page.dart' show hiveClockProvider;
 import 'room_actions.dart';
+import '../theme/dsh_icon.dart';
 
 /// Whether somebody may still be asked into [room] from here.
 bool roomTakesMembers(HiveModel model, HiveRoom room) =>
@@ -241,7 +242,7 @@ class _RoomMemberRowState extends State<RoomMemberRow> {
                             ),
                             // The one thing it is set up with that must be seen without asking.
                             if (!you && !_open && agentModeIsBypass(mode))
-                              Icon(
+                              DshIcon(
                                 AppIcons.permissionRisky,
                                 size: 13,
                                 color: colors.warning,
@@ -268,7 +269,7 @@ class _RoomMemberRowState extends State<RoomMemberRow> {
                       visualDensity: VisualDensity.compact,
                       color: scheme.onSurfaceVariant,
                       onPressed: feelTap(widget.onSayTo!),
-                      icon: const Icon(AppIcons.reply),
+                      icon: const DshIcon(AppIcons.reply),
                     ),
                   if (!you)
                     IconButton(
@@ -282,7 +283,7 @@ class _RoomMemberRowState extends State<RoomMemberRow> {
                         turns: _open ? 0.5 : 0,
                         duration: AppMotion.of(context, AppMotion.collapse),
                         curve: AppMotion.collapseCurve,
-                        child: const Icon(AppIcons.expand),
+                        child: const DshIcon(AppIcons.expand),
                       ),
                     ),
                 ],
@@ -328,7 +329,7 @@ class _RoomMemberRowState extends State<RoomMemberRow> {
                         padding: EdgeInsets.zero,
                         color: scheme.onSurfaceVariant,
                         onPressed: feelTap(widget.onManage!),
-                        icon: const Icon(AppIcons.more),
+                        icon: const DshIcon(AppIcons.more),
                       ),
                   ],
                 ),
@@ -418,7 +419,7 @@ class RoomAddMemberButton extends StatelessWidget {
                 agent: '',
                 name: '',
                 size: 36,
-                mark: Icon(AppIcons.add, size: 16, color: scheme.primary),
+                mark: DshIcon(AppIcons.add, size: 16, color: scheme.primary),
               ),
               Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.primary)),
             ],
